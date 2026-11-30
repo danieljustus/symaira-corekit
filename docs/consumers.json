@@ -107,10 +107,10 @@
     },
     {
       "repo": "danieljustus/symaira-eraseme",
-      "checkout_commit": "f1ef17dd91aa098afbe7ea2c9a1912f3572cad56",
+      "checkout_commit": "61a8afefdcfb26fe993f00c437175edd0421a556",
       "consumer_release": {
-        "tag": "v0.20.0",
-        "commit": "f1ef17dd91aa098afbe7ea2c9a1912f3572cad56"
+        "tag": "v0.21.0",
+        "commit": "61a8afefdcfb26fe993f00c437175edd0421a556"
       },
       "go_status": "retired",
       "pins": [],
@@ -118,15 +118,15 @@
         "status": "git",
         "package": "symaira-core-version",
         "version": "0.0.0",
-        "revision": "d314b43572613ae6adacdcb40f2b67e40bfee19f",
-        "tag": "v0.28.0",
+        "revision": "8244ab337ca651047c3caa69f12e8429d6a40933",
+        "tag": "v0.28.2",
         "manifest_paths": [
           "Cargo.toml",
           "crates/symeraseme-core/Cargo.toml"
         ],
         "release": {
-          "tag": "v0.28.0",
-          "commit": "d314b43572613ae6adacdcb40f2b67e40bfee19f"
+          "tag": "v0.28.2",
+          "commit": "8244ab337ca651047c3caa69f12e8429d6a40933"
         },
         "release_source": "corekit",
         "registry": {
@@ -137,13 +137,13 @@
             "status": "verified",
             "report": "evidence/standalone.json",
             "artifact": "evidence/artifact/symeraseme",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/var/folders/7v/7bpq0fjn44lflpxdylsx8qs40000gn/T/ev-home-xl8koibc ./evidence/artifact/symeraseme version",
+            "command": "env -i PATH=/usr/bin:/bin HOME=/Volumes/1TB_NVMe_SN850X/Dev/Symaira_Dev/builds/symaira-eraseme/.worktrees/sweep/tmp/ev-home-mgxtejhz ./evidence/artifact/symeraseme version",
             "result": {
               "exit_code": 0,
-              "stdout": "symeraseme 0.20.0\n",
+              "stdout": "symeraseme 0.21.0\n",
               "stderr": ""
             },
-            "report_sha256": "577b6400fdd405fdc55d3a5b6b79e106f4a90b846ec10b9f50bde94242e7378c"
+            "report_sha256": "a81587e99ec1c535ee25d668caf027456eedffeaf9b87ed1459cf6e8c113c90e"
           }
         }
       }
