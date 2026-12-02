@@ -6,23 +6,55 @@ import SwiftUI
 ///
 /// Six of the client apps style their text fields inline today, each with its own
 /// padding and border. This is the one place that decision should live.
+///
+/// The style owns the focus ring. Never add a second `.focused()` to a field that
+/// carries `.symaira`: the two focus bindings compete and focus moves fail
+/// (GUIDELINES FORM-2, reported by `gui-review.py`). Choose one owner — the
+/// native field with plain `.symaira`, the host's focus state with
+/// `.symaira(isFocused:)`, or the style itself with `.symaira(focus:)`, which
+/// also focuses the field when the chrome is tapped.
 public struct SymairaTextFieldStyle: TextFieldStyle {
     private let focusOverride: Bool?
+    private let focusBinding: FocusState<Bool>.Binding?
 
     /// Use the native field's keyboard focus to drive the focus ring.
     public init() {
         focusOverride = nil
+        focusBinding = nil
     }
 
     /// Override the focus ring, for example with the host's `@FocusState`.
     public init(isFocused: Bool) {
         focusOverride = isFocused
+        focusBinding = nil
     }
 
+    /// Own the field's focus: the ring follows the binding and a tap on the
+    /// chrome sets it, so the field focuses from its whole hit area.
+    public init(focus: FocusState<Bool>.Binding) {
+        focusOverride = nil
+        focusBinding = focus
+    }
+
+    /// The chrome. A `focus:` binding also owns `.focused()` and the chrome tap,
+    /// so the host applies neither of them itself.
+    @ViewBuilder
     public func _body(configuration: TextField<Self._Label>) -> some View {
-        configuration
+        let chrome =
+            configuration
             .textFieldStyle(.plain)
-            .modifier(SymairaTextFieldChrome(focusOverride: focusOverride))
+            .modifier(SymairaTextFieldChrome(focusOverride: focusBinding?.wrappedValue ?? focusOverride))
+        if let focusBinding {
+            #if os(iOS)
+            chrome
+                .focused(focusBinding)
+                .simultaneousGesture(TapGesture().onEnded { focusBinding.wrappedValue = true })
+            #else
+            chrome.focused(focusBinding)
+            #endif
+        } else {
+            chrome
+        }
     }
 }
 
@@ -58,7 +90,23 @@ private struct SymairaTextFieldChrome: ViewModifier {
         )
         .background(shape.fill(fill))
         .overlay(shape.stroke(border, lineWidth: borderWidth))
+        // The whole chrome, not only the inner plain field, is the field's hit
+        // area: on iOS a tap on the padding otherwise does not focus the field.
+        .contentShape(shape)
         .opacity(isEnabled ? 1 : 0.55)
+        #if os(iOS)
+        // Simultaneous, so a tap inside the text keeps the field's own editing
+        // gestures while a tap on the padding focuses the field (#522).
+        .simultaneousGesture(TapGesture().onEnded { focusField() })
+        #endif
+    }
+
+    /// Focus the field from a tap on the chrome. Only the style's own focus
+    /// tracking can be written here; a host-owned ring stays read-only, and the
+    /// style's `focus:` binding attaches its own tap for that case.
+    private func focusField() {
+        guard isEnabled, focusOverride == nil else { return }
+        hasKeyboardFocus = true
     }
 
     private var isFocused: Bool { focusOverride ?? hasKeyboardFocus }
@@ -91,6 +139,11 @@ extension TextFieldStyle where Self == SymairaTextFieldStyle {
     /// Symaira text field chrome with an explicit focus state.
     public static func symaira(isFocused: Bool) -> SymairaTextFieldStyle {
         SymairaTextFieldStyle(isFocused: isFocused)
+    }
+
+    /// Symaira text field chrome that owns the field's focus binding (#522).
+    public static func symaira(focus: FocusState<Bool>.Binding) -> SymairaTextFieldStyle {
+        SymairaTextFieldStyle(focus: focus)
     }
 }
 

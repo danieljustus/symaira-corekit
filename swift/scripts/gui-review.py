@@ -123,6 +123,11 @@ PROGRESS_WINDOW = 3
 # Consume comments and complete single-line literals in source order so a
 # closing quote cannot be paired with the opening quote of the next literal.
 COPY_TOKENS = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"((?:[^"\\\n]|\\.)*)"')
+# FORM-2: the style owns the focus ring; a second .focused() on the same field
+# competes with it. `.symaira(isFocused:)` and `.symaira(focus:)` are the
+# supported spellings and are not matched here.
+FIELD_STYLE = re.compile(r"\.textFieldStyle\(\s*\.symaira\s*\)")
+FIELD_FOCUS = re.compile(r"\.focused\(")
 # A `// gui-review: allow RULE[,RULE] reason` marker on the finding's line or the
 # line above turns the finding into `info` and lists it separately.
 ALLOW_MARKER = re.compile(r"//\s*gui-review:\s*allow\b(?P<tail>.*)$")
@@ -141,7 +146,7 @@ SEVERITY_RANK = {"info": 0, "warn": 1, "error": 2}
 COMPILED_LINE_RULES = [(r, s, re.compile(p), m) for r, s, p, m in LINE_RULES]
 COMPILED_PROJECT_RULES = [(r, s, re.compile(p, re.MULTILINE), m) for r, s, p, m in PROJECT_RULES]
 # Findings produced by the checks below that have no LINE_RULES entry.
-INLINE_RULES = {"COPY-3", "ICON-2", "ICON-4", "STATE-1"}
+INLINE_RULES = {"COPY-3", "ICON-2", "ICON-4", "FORM-2", "STATE-1"}
 # Rule ids a `gui-review: allow` marker may name: everything this tool reports.
 KNOWN_RULES = (
     {rule for rule, *_ in LINE_RULES}
@@ -190,6 +195,29 @@ def menu_label_icons(text: str):
             continue
         for icon in re.finditer(r'\bSymairaIconView\s*\(', masked[start + 1:end_label]):
             yield start + 1 + icon.start()
+
+
+def field_focus_conflicts(lines: list[str]):
+    """Yield the 1-based line of each `.symaira` field that also carries `.focused(`.
+
+    The chain is the line with the style plus its continuation lines (each starts
+    with `.`) and, when the style line is itself a continuation, its head line.
+    A `.focused()` anywhere in that statement competes with the style's own
+    focus binding (FORM-2).
+    """
+    for index, line in enumerate(lines):
+        if not FIELD_STYLE.search(line):
+            continue
+        start = index
+        while start > 0 and lines[start - 1].lstrip().startswith("."):
+            start -= 1
+        if start < index:
+            start -= 1
+        end = index
+        while end + 1 < len(lines) and lines[end + 1].lstrip().startswith("."):
+            end += 1
+        if any(FIELD_FOCUS.search(lines[i]) for i in range(max(start, 0), end + 1)):
+            yield index + 1
 
 
 def allow_markers(lines: list[str], display: str):
@@ -276,6 +304,17 @@ def review_text(text: str, display: str) -> list[dict]:
                         "message": "icon-only label without accessibilityLabel nearby",
                     }
                 )
+    findings.extend(
+        {
+            "file": display,
+            "line": line,
+            "rule": "FORM-2",
+            "severity": "warn",
+            "message": "textFieldStyle(.symaira) and .focused() on the same field; the style owns the ring — "
+            "use .symaira(isFocused: focus == .field) or .symaira(focus:)",
+        }
+        for line in field_focus_conflicts(lines)
+    )
     allowed, marker_findings = allow_markers(lines, display)
     findings.extend(marker_findings)
     for finding in findings:
@@ -470,12 +509,48 @@ struct Fixture: View {
     }
     if allowed_severities != {"info"}:
         problems.append(f"allowed findings must be info (a 0-error gate ignores them), got {allowed_severities}")
+    field_cases = [
+        ('TextField("Endpoint", text: $endpoint).textFieldStyle(.symaira).focused($focus, equals: .endpoint)', 1),
+        (
+            'TextField("Endpoint", text: $endpoint)\n'
+            "    .focused($focus, equals: .endpoint)\n"
+            "    .textFieldStyle(.symaira)",
+            1,
+        ),
+        (
+            'TextField("Endpoint", text: $endpoint)\n'
+            "    .textFieldStyle(.symaira)\n"
+            "    .focused($focus, equals: .endpoint)",
+            1,
+        ),
+        (
+            'TextField("Endpoint", text: $endpoint)\n'
+            "    .accessibilityIdentifier(\"endpoint\")\n"
+            "    .textFieldStyle(.symaira)",
+            0,
+        ),
+        (
+            'TextField("Endpoint", text: $endpoint).textFieldStyle(.symaira(isFocused: focus == .endpoint))'
+            ".focused($focus, equals: .endpoint)",
+            0,
+        ),
+        ('TextField("Endpoint", text: $endpoint).textFieldStyle(.symaira(focus: $endpointFocused))', 0),
+        (
+            'TextField("Name", text: $name).textFieldStyle(.symaira)\n'
+            'TextField("Host", text: $host).focused($focus, equals: .host)',
+            0,
+        ),
+    ]
+    for source, expected_count in field_cases:
+        hits = [f for f in review_text(source, "field.swift") if f["rule"] == "FORM-2"]
+        if len(hits) != expected_count:
+            problems.append(f"field fixture {source!r}: expected {expected_count}, got {len(hits)}")
     if problems:
         print("self-test FAILED\n" + "\n".join(problems))
         return 1
     print(
         f"self-test passed: {len(found)} findings on the fixture, {len(project)} project-level absences,"
-        f" {len(allow_cases)} allow-marker cases"
+        f" {len(allow_cases)} allow-marker and {len(field_cases)} text-field focus cases"
     )
     return 0
 

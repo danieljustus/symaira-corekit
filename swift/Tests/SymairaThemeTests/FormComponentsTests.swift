@@ -24,6 +24,41 @@ final class FormComponentsTests: XCTestCase {
         XCTAssertNotNil(focused)
     }
 
+    /// #522(c): the style can own the focus binding, so a tap on the chrome can
+    /// focus the field instead of the consumer adding its own tap gesture.
+    func testTextFieldStyleAcceptsAFocusBinding() {
+        ThemeRenderHost.render(FocusBoundTextField(), size: CGSize(width: 320, height: 80))
+    }
+
+    #if os(macOS)
+    /// FORM-2: `.symaira(isFocused:)` is the supported way to drive the ring from
+    /// the host's focus state. The ring must appear without a first responder,
+    /// which is what makes it a usable replacement for a second `.focused()` (#522).
+    func testTextFieldFocusOverrideDrawsTheRingWithoutKeyboardFocus() throws {
+        for scheme in [ColorScheme.light, .dark] {
+            func stroke(isFocused: Bool) throws -> CGFloat {
+                let host = ThemeRenderHost.render(
+                    HStack(spacing: 0) {
+                        TextField("Endpoint", text: .constant(""))
+                            .textFieldStyle(.symaira(isFocused: isFocused))
+                            .frame(width: 240)
+                        SymairaTokens.focus.frame(width: 20, height: 20)
+                    }
+                    .frame(width: 300, height: 100)
+                    .background(SymairaTheme.surfaceOpaque(for: scheme))
+                    .environment(\.colorScheme, scheme),
+                    size: CGSize(width: 300, height: 100))
+                let image = try bitmap(of: host)
+                try capture(image, name: "field-override-\(isFocused)-\(scheme)")
+                let scale = CGFloat(image.pixelsHigh) / host.bounds.height
+                return CGFloat(try focusStrokePixels(in: image)) / scale
+            }
+            XCTAssertEqual(try stroke(isFocused: false), 0, "Ring without focus in \(scheme)")
+            XCTAssertEqual(try stroke(isFocused: true), 4, accuracy: 1, "2 pt ring in \(scheme)")
+        }
+    }
+    #endif
+
     #if os(macOS)
     func testTextFieldDrawsFocusRingWhenTextEntryGainsFocus() async throws {
         for scheme in [ColorScheme.light, .dark] {
@@ -258,5 +293,15 @@ final class FormComponentsTests: XCTestCase {
             XCTAssertEqual(SymairaTone.informative.foreground(for: scheme), SymairaTone.neutral.foreground(for: scheme))
         }
         XCTAssertEqual(SymairaTone.informative.foreground, SymairaTone.neutral.foreground)
+    }
+}
+
+/// A styled field whose focus is owned by the style (#522).
+private struct FocusBoundTextField: View {
+    @FocusState private var focus: Bool
+
+    var body: some View {
+        TextField("Endpoint", text: .constant(""))
+            .textFieldStyle(.symaira(focus: $focus))
     }
 }

@@ -233,7 +233,14 @@ Six lines, kept in the pull request or issue:
   placeholder shows an example or the default ("Auto-detect", "Default
   (~/Library/…)"). Use `SymairaTextField(_:text:prompt:)` for an `ink3`
   placeholder, or pass `prompt: Text(…).foregroundColor(SymairaTokens.ink3)`
-  to a native field that needs a different initializer.
+  to a native field that needs a different initializer. The style owns the focus
+  ring: a field that needs SwiftUI focus control uses
+  `.symaira(isFocused: focus == .field)` or `.symaira(focus: $isFocused)` and
+  never a second `.focused()` on the same field, whose two bindings compete and
+  fail focus moves (`gui-review.py` FORM-2). The chrome is the field's whole hit
+  area, so a tap on its padding focuses the field on iOS with plain `.symaira`
+  and with `.symaira(focus:)`; `.symaira(isFocused:)` stays read-only, there the
+  consumer keeps its own tap.
 - **FORM-3** Validate inline below the field (`.caption` in `critical`) and
   move focus to the first error on submit; never block paste.
 - **FORM-4** Secrets use `SecureField`, are stored through `SymairaKeychain`,
@@ -476,8 +483,8 @@ Severity: `error` violates a non-negotiable or the token contract; `warn`
 violates a rule that has an existing shared replacement; `info` marks a
 judgment call or a project-level absence.
 
-**Mechanical** (`scripts/gui-review.py`): COLOR-1, TYPE-1, ICON-1, ICON-2, ICON-4, FORM-5,
-STATE-1, ACTION-1, COPY-3, MOTION-1, MOTION-4, MOTION-6, NATIVE-1, SHELL-1, and
+**Mechanical** (`scripts/gui-review.py`): COLOR-1, TYPE-1, ICON-1, ICON-2, ICON-4, FORM-2,
+FORM-5, STATE-1, ACTION-1, COPY-3, MOTION-1, MOTION-4, MOTION-6, NATIVE-1, SHELL-1, and
 project-level absences KEY-1, SHELL-7, SHELL-9, POINTER-2, POINTER-3. REVIEW-1
 reports an unusable `gui-review: allow` marker.
 Run `scripts/check-strings.py` separately for COPY-1 catalog coverage.
