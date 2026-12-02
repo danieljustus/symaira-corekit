@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// Shared page geometry. Placeholder states reserve the same content height.
+/// Shared page geometry. Loading and error reserve the same content height; the empty
+/// state treats it as a minimum so a long message is never clipped.
 public enum SymairaPageLayout {
     public static let stateHeight: CGFloat = 240 * SymairaMetrics.platformScale
     public static let toolbarHeight: CGFloat = 44 * SymairaMetrics.platformScale
@@ -144,7 +145,8 @@ public struct SymairaPageState<Value, Loaded: View>: View {
     }
 }
 
-/// Empty result using exactly the loading/error content budget, with an optional next action.
+/// Empty result using the loading/error content budget as a minimum, with an optional next action.
+/// A message that needs more room grows the block instead of being truncated (STATE-2).
 public struct SymairaPageEmpty<Actions: View>: View {
     private let icon: SymairaIcon
     private let title: String
@@ -159,7 +161,7 @@ public struct SymairaPageEmpty<Actions: View>: View {
     }
 
     public var body: some View {
-        SymairaPageStateFrame {
+        SymairaPageStateFrame(budget: .minimum) {
             // The next action of an empty page is a page action, not a tool (CTRL-1).
             SymairaEmptyState(icon: icon, title: title, message: message) { actions }
                 .symairaControlTier(.page)
@@ -174,15 +176,24 @@ extension SymairaPageEmpty where Actions == EmptyView {
 }
 
 /// A single implementation prevents loading, error and empty geometry from drifting.
-/// Scales with Dynamic Type while keeping the same budget across states.
+/// Loading and error keep one fixed budget so a state change never shifts the toolbar;
+/// the empty state may grow past it when its message needs the room (STATE-2).
+/// Scales with Dynamic Type.
 struct SymairaPageStateFrame<Content: View>: View {
+    /// `fixed` reserves exactly one state height; `minimum` lets a long empty-state message grow.
+    enum Budget {
+        case fixed
+        case minimum
+    }
+
     @ScaledMetric private var height = SymairaPageLayout.stateHeight
+    var budget: Budget = .fixed
     @ViewBuilder let content: Content
 
     var body: some View {
         content
             .frame(maxWidth: .infinity)
-            .frame(height: height)
+            .frame(minHeight: height, maxHeight: budget == .fixed ? height : nil)
             // A container element keeps the state identifier from replacing the retry button's own.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("symaira.page.state")

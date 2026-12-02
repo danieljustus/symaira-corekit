@@ -119,9 +119,34 @@ final class PageScaffoldTests: XCTestCase {
     }
     #endif
 
-    private func height(_ view: some View) throws -> CGFloat {
+    /// #532: a long empty-state message grows the block instead of being clipped to the state height.
+    func testEmptyStateGrowsWithItsMessageAtPhoneWidth() throws {
+        let title = "Keine Lernkarten"
+        let message = """
+            Noch keine Lernkarten in diesem Fach. Lege eine erste Karte an oder importiere einen Stapel, damit \
+            dieses Fach gefüllt wird; die Wiederholungen richten sich danach, wie sicher du die Karten beantwortest. \
+            Wähle dazu einen Kurs aus dem Katalog oder erstelle oder importiere einen eigenen in der Werkstatt. \
+            Smart lernen wählt dann aus, was du übst, und plant die nächsten Wiederholungen für dich.
+            """
+        let framed = try height(SymairaPageEmpty(icon: .info, title: title, message: message), width: 393)
+        let content = try height(SymairaEmptyState(icon: .info, title: title, message: message), width: 393)
+        XCTAssertGreaterThan(
+            content, SymairaPageLayout.stateHeight, "The fixture message must need more than the shared state budget")
+        XCTAssertEqual(framed, content, accuracy: 1, "The empty state must not clip its message")
+    }
+
+    /// #532: loading and error keep the fixed budget, so a state change does not shift the toolbar.
+    func testLoadingAndErrorKeepTheFixedStateHeightAtPhoneWidth() throws {
+        for state in [SymairaPageLoadState<Int>.idle, .loading, .failed("You are offline. Reconnect and retry.")] {
+            let view = SymairaPageState(
+                state: state, loading: "Loading requests…", retry: {}, loaded: { _ in Text("Loaded") })
+            XCTAssertEqual(try height(view, width: 393), SymairaPageLayout.stateHeight, accuracy: 1)
+        }
+    }
+
+    private func height(_ view: some View, width: CGFloat = 600) throws -> CGFloat {
         let renderer = ImageRenderer(content: view)
-        renderer.proposedSize = ProposedViewSize(width: 600, height: nil)
+        renderer.proposedSize = ProposedViewSize(width: width, height: nil)
         #if os(macOS)
         return try XCTUnwrap(renderer.nsImage).size.height
         #else

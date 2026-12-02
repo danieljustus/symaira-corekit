@@ -212,6 +212,8 @@ public struct SymairaEmptyState<Actions: View>: View {
                 .multilineTextAlignment(.center)
                 .topoProtected()
                 .frame(maxWidth: SymairaMetrics.proseMeasure)
+                // The message says how the empty thing gets filled (STATE-2); never clip it to one line.
+                .fixedSize(horizontal: false, vertical: true)
             actions
                 .topoProtected()
                 .padding(.top, SymairaSpacing.xSmall)

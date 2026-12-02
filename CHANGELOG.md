@@ -9,6 +9,9 @@ The GitHub Releases page is the authoritative source for complete release notes.
   (E30 C, FORM-1). `SymairaFormSection` stays as a deprecated alias and its
   message now names both contexts, so following it no longer nests a
   self-scrolling `Form` in a page (#520).
+- Swift design kit: `SymairaPageEmpty` grows with a long message instead of
+  truncating it at the shared state height on iPhone widths; loading and error
+  keep the fixed height (#532, STATE-2).
 - Swift design kit: `SymairaPage`'s toolbar and state frame carry their
   accessibility identifiers on a container element, so toolbar controls and the
   retry button keep their product identifiers (#526).
