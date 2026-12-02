@@ -41,6 +41,10 @@ the releases of the former `symaira-appkit` repository.
   (`contentShape`), so a tap on the padding focuses the field on iOS (#522).
 
 ### Fixed
+- `SymairaPageEmpty` no longer truncates a message longer than about two lines
+  on iPhone widths (#532, STATE-2): the empty state uses the shared state height
+  as a minimum and its message wraps fully; loading and error keep the fixed
+  height so a state change does not shift the toolbar.
 - `SymairaPage` no longer copies `symaira.page.toolbar` onto its controls
   (#526): the toolbar is an accessibility container, so a Button or Menu inside
   keeps its own identifier. `SymairaPageStateFrame` got the same fix, so
