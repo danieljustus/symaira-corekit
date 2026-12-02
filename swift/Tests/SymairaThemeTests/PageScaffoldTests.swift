@@ -81,6 +81,44 @@ final class PageScaffoldTests: XCTestCase {
         XCTAssertEqual(SymairaMetrics.contentActionHorizontalPadding, 20 * SymairaMetrics.platformScale)
     }
 
+    #if os(macOS)
+    /// #526: the toolbar identifier stays on one container; each control keeps its own identifier.
+    func testPageToolbarKeepsControlIdentifiers() throws {
+        guard
+            let elements = AccessibilityTree.elements(
+                of: SymairaPage(title: "Requests", scrolls: false) {
+                    Button("Refresh") {}
+                        .symairaButtonStyle(.primary)
+                        .accessibilityIdentifier("product.refresh")
+                    Menu("More") { Button("Archive") {} }
+                        .accessibilityIdentifier("product.more")
+                } content: {
+                    Text("Content").frame(height: 80)
+                })
+        else { throw XCTSkip("The test process exposes no accessibility tree.") }
+
+        XCTAssertEqual(elements.filter { $0.identifier == "product.refresh" }.count, 1)
+        XCTAssertEqual(elements.filter { $0.identifier == "product.more" }.count, 1)
+        let toolbar = elements.filter { $0.identifier == "symaira.page.toolbar" }
+        XCTAssertEqual(toolbar.count, 1, "The toolbar identifier must not be copied onto its controls")
+        XCTAssertEqual(toolbar.first?.role, "AXGroup")
+    }
+
+    /// #526, same container pattern: the state frame identifier must not replace the retry button's.
+    func testPageStateRetryKeepsItsIdentifier() throws {
+        guard
+            let elements = AccessibilityTree.elements(
+                of: SymairaPageState<Int, Text>(
+                    state: .failed("Offline"), loading: "Loading", retry: {}, loaded: { _ in Text("Loaded") }))
+        else { throw XCTSkip("The test process exposes no accessibility tree.") }
+
+        XCTAssertEqual(elements.filter { $0.identifier == "symaira.page.retry" }.count, 1)
+        let state = elements.filter { $0.identifier == "symaira.page.state" }
+        XCTAssertEqual(state.count, 1, "The state identifier must not be copied onto its actions")
+        XCTAssertEqual(state.first?.role, "AXGroup")
+    }
+    #endif
+
     private func height(_ view: some View) throws -> CGFloat {
         let renderer = ImageRenderer(content: view)
         renderer.proposedSize = ProposedViewSize(width: 600, height: nil)

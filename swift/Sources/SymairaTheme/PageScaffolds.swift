@@ -60,6 +60,9 @@ public struct SymairaPage<Toolbar: View, Content: View>: View {
                 HStack(spacing: SymairaSpacing.medium) { toolbar }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(height: toolbarHeight)
+                    // A container element carries the toolbar identifier; without it SwiftUI pushes the
+                    // identifier down and replaces every control's own identifier (product buttons, menus).
+                    .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("symaira.page.toolbar")
                     .symairaControlTier(.page)
                     .symairaFocusSection()
@@ -180,6 +183,8 @@ struct SymairaPageStateFrame<Content: View>: View {
         content
             .frame(maxWidth: .infinity)
             .frame(height: height)
+            // A container element keeps the state identifier from replacing the retry button's own.
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("symaira.page.state")
     }
 }
