@@ -317,10 +317,14 @@ Six lines, kept in the pull request or issue:
   (Google Sans Flex `opsz` 18 only for the wordmark, display and screen titles;
   Figtree for every other text: headings, metrics, running text, labels and
   captions); no `.font(.system(size:))` and no
-  `.font(.headline)` or other system text styles.
+  `.font(.headline)` or other system text styles. Running text users read at
+  length (lessons, articles, reading panes) is `.symairaText(.reading)`:
+  Figtree 16 / 450 on the `body` line height, its inline labels
+  `.readingEmphasized` (600), both following the `body` Dynamic Type curve;
+  UI text stays `body`/`bodyEmphasized`.
 - **TYPE-2** Numbers that update use tabular digits (`SymairaTypography.stat`,
   `.readout`, or `.monospacedDigit()`); numeric table columns align trailing.
-- **TYPE-3** Weights: Figtree body and captions 450, labels and buttons 550,
+- **TYPE-3** Weights: Figtree body, reading and captions 450, labels and buttons 550,
   emphasis and section labels 600, sub-headings 650, headings and metrics 700;
   Google Sans Flex display and titles 700; no other weights.
 - **TYPE-4** Small gray text (secondary text, captions) goes through
@@ -328,7 +332,7 @@ Six lines, kept in the pull request or issue:
   a muted foreground: the role opens tracking by +0.01em in dark appearance.
   Never disable text antialiasing.
 - **TYPE-5** Wrapped text keeps the line height of its role (DESIGN.md
-  `lineHeight`: body 1.5, caption 1.4), which `.font(role)` and `.symairaText(_:)`
+  `lineHeight`: body and reading 1.5, caption 1.4), which `.font(role)` and `.symairaText(_:)`
   apply themselves; single lines and controls keep their height. Do not add
   `.lineSpacing` to role-styled text.
 - **ICON-1** Icons are `SymairaIcon` cases through `SymairaIconView`,

@@ -24,6 +24,13 @@ Google Sans Flex 1.252) as `.lineSpacing`, so wrapped body text sits 1.5 × the
 point size apart while single lines and controls keep their height (TYPE-5).
 A role without a line height leaves a surrounding `.lineSpacing` alone.
 
+`SymairaTypography.reading` (`.symairaText(.reading)`, Figtree 16 / 450, line
+height 1.5) is long-form running text — lessons, articles, reading panes;
+`readingEmphasized` (600) marks an inline lead-in inside it. Both carry the
+`body` Dynamic Type text style and start one step above `body` (13.5 pt) while
+paragraphs stay inside `SymairaMetrics.proseMeasure`, which then holds about 60
+characters. UI labels and rows keep `body`/`bodyEmphasized`.
+
 On iOS the base size of every role is multiplied by `SymairaMetrics.textScale`,
 which is 1, so body text is 13.5 pt at the default size as on macOS (IOS-7);
 17 pt (v0.28.0) and 15 pt (v0.28.1) read as oversized in dense Symaira screens
@@ -59,7 +66,7 @@ product and host still compile with deployment target iOS 17. The runner
 verifies both the bundle's minimum OS/device families and Mach-O minimum OS.
 
 The runner builds the real local package, records a source manifest, mounts
-15 shared roles plus four modifier/tabular samples, and changes `.large` to
+17 shared roles plus four modifier/tabular samples, and changes `.large` to
 `.accessibility5` and back in the same process. It checks measured layout,
 restoration, resolved family/weights/effective optical size and equal-width
 digits. Core Text omits default axes, so effective axes combine reported

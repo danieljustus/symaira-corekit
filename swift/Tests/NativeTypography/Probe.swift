@@ -60,6 +60,7 @@ struct Probe: View {
         ("heading", SymairaTypography.heading), ("subheading", SymairaTypography.subheading),
         ("body", SymairaTypography.body), ("bodyEmphasized", SymairaTypography.bodyEmphasized),
         ("bodyMedium", SymairaTypography.bodyMedium), ("label", SymairaTypography.label),
+        ("reading", SymairaTypography.reading), ("readingEmphasized", SymairaTypography.readingEmphasized),
         ("callout", SymairaTypography.callout), ("caption", SymairaTypography.caption),
         ("micro", SymairaTypography.micro), ("readout", SymairaTypography.readout),
         ("stat", SymairaTypography.stat), ("mono", SymairaTypography.mono),

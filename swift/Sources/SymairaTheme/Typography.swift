@@ -41,6 +41,16 @@ public enum SymairaTypography {
     public static let bodyMedium = SymairaFont.font(size: 13.5, weight: 550, relativeTo: .body, family: .text)
         .lineHeight(1.5)
 
+    /// Running text users read at length (lessons, articles, reading panes). One step above
+    /// ``body`` so a paragraph holds at `SymairaMetrics.proseMeasure`: Figtree 16 / 450,
+    /// line height 1.5, Dynamic Type follows `.body` like every other role.
+    public static let reading = SymairaFont.font(size: 16, weight: 450, relativeTo: .body, family: .text)
+        .lineHeight(1.5)
+
+    /// Inline label inside ``reading`` running text (a lead-in, a highlighted term). Figtree 16 / 600.
+    public static let readingEmphasized = SymairaFont.font(size: 16, weight: 600, relativeTo: .body, family: .text)
+        .lineHeight(1.5)
+
     /// Badge, pill, button and control label text. Figtree 12.5 / 550, line height 1.4.
     public static let label = SymairaFont.font(size: 12.5, weight: 550, relativeTo: .caption, family: .text)
         .lineHeight(1.4)
@@ -87,6 +97,10 @@ public enum SymairaTextRole: Sendable {
     case body
     case bodyEmphasized
     case callout
+    /// Running text users read at length — same ink as ``body``, one size step larger.
+    case reading
+    /// Inline label inside ``reading`` text.
+    case readingEmphasized
     /// Secondary running text — same size as ``callout``, lower contrast.
     case secondary
     case caption
@@ -103,6 +117,8 @@ public enum SymairaTextRole: Sendable {
         case .subheading: SymairaTypography.subheading
         case .body: SymairaTypography.body
         case .bodyEmphasized: SymairaTypography.bodyEmphasized
+        case .reading: SymairaTypography.reading
+        case .readingEmphasized: SymairaTypography.readingEmphasized
         case .callout, .secondary: SymairaTypography.callout
         case .caption: SymairaTypography.caption
         case .sectionLabel: SymairaTypography.micro
@@ -114,7 +130,7 @@ public enum SymairaTextRole: Sendable {
     /// Foreground colour for this role in the given appearance.
     public func foreground(for colorScheme: ColorScheme) -> Color {
         switch self {
-        case .display, .title, .heading, .subheading, .body, .bodyEmphasized, .mono:
+        case .display, .title, .heading, .subheading, .body, .bodyEmphasized, .reading, .readingEmphasized, .mono:
             SymairaTheme.foregroundPrimary(for: colorScheme)
         case .callout:
             SymairaTheme.foregroundPrimary(for: colorScheme)

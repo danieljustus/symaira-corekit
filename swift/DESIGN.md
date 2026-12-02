@@ -101,9 +101,11 @@ never depend on a sibling checkout.
 - Keep running text within `SymairaMetrics.proseMeasure` (about 71 to 73
   characters); `SymairaMetrics.readableContentWidth` is the page column for cards,
   forms and lists, and grids and dashboards may choose a wider product-owned budget.
-- Type roles carry the token line heights for wrapped text (body 1.5), and on iOS
+- Type roles carry the token line heights for wrapped text (body and reading 1.5), and on iOS
   body text is 13.5 pt at the default Dynamic Type size, as on macOS
-  (GUIDELINES TYPE-5, IOS-7).
+  (GUIDELINES TYPE-5, IOS-7). Long-form running text uses `SymairaTypography.reading`
+  (16 pt Figtree 450, same 1.5 line height, still inside `proseMeasure`), not a
+  product-local font size.
 
 - On tvOS, use the focus engine and a native top tab bar rather than pointer
   hover or the macOS workspace. Keep topography off dense content. Keyboard

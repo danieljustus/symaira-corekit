@@ -14,6 +14,7 @@ FIXTURE = ROOT / "Tests/NativeTypography"
 WEIGHTS = {
     "display": 700, "title": 700, "heading": 700, "subheading": 650,
     "body": 450, "bodyEmphasized": 600, "bodyMedium": 550, "label": 550,
+    "reading": 450, "readingEmphasized": 600,
     "callout": 450, "caption": 450, "micro": 600, "readout": 700, "stat": 700,
     "modifier-body": 450, "modifier-title": 700, "tabular-1": 700, "tabular-8": 700,
 }

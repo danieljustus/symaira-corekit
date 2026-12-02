@@ -200,8 +200,8 @@ public enum SymairaMetrics {
     /// text inside it keeps to ``proseMeasure``.
     public static let readableContentWidth: CGFloat = 760 * platformScale
     /// Measure of running text (LAYOUT-2): about 71 to 73 characters of 13.5 pt Figtree, inside
-    /// the 45 to 75 characters the type literature recommends. A full page column would hold
-    /// about 115.
+    /// the 45 to 75 characters the type literature recommends (the 16 pt ``SymairaTypography/reading``
+    /// role holds about 60). A full page column would hold about 115.
     public static let proseMeasure: CGFloat = 440 * platformScale
     public static let glassGroupSpacing: CGFloat = 12 * platformScale
     /// One height for every segmented control, the 36 pt of the extra-large native controls.

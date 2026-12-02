@@ -112,6 +112,17 @@ typography:
     fontSize: 13.5px
     fontWeight: 600
     lineHeight: 1.5
+  # Langes Lesen (Lektionen, Artikel): eine Stufe über body, gleiche Zeilenhöhe.
+  reading:
+    fontFamily: Figtree
+    fontSize: 16px
+    fontWeight: 450
+    lineHeight: 1.5
+  reading-emphasized:
+    fontFamily: Figtree
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 1.5
   label:
     fontFamily: Figtree
     fontSize: 12.5px
@@ -376,7 +387,7 @@ Jede Rolle gibt es hell (Standardwert) und dunkel (Suffix `-dark`). Code nutzt i
 - **Dunkelmodus:** Kleine graue Sekundärtexte (Captions, Sekundärtext neben Bedienelementen) bekommen im Dunkelmodus +0.01em Laufweite, damit helle Glyphen auf dunklem Grund nicht zusammenlaufen. Apple: `SymairaTextRole.secondary`/`.caption` über `.symairaText(_:)`. Web: `--sym-tracking-quiet` (hell 0, dunkel 0.01em) in `.sym-type-caption` und `.sym-text-quiet`.
 - **Antialiasing:** Graustufen statt Subpixel. Web: `tokens.css` setzt `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` auf `body`. Apple: macOS (seit 10.14) und iOS glätten Schrift bereits in Graustufen; nichts deaktivieren (`CGContext.setShouldAntialias(false)` o. ä. ist verboten).
 - **Ziffern** in Messwerten tabellarisch (`tnum` bzw. `.monospacedDigit()`).
-- **Rollen:** Die Namen im Front Matter sind die Apple-Rollen in kebab-case (`body-emphasized` = `SymairaTypography.bodyEmphasized`). `display` setzt den Seitentitel von `SymairaPage`, `title` Überschriften in Onboarding und Sheets. `micro` ist das Gruppenlabel (`.sectionLabel`, Versalien vom Aufrufer). `body-lg` gibt es nur im Web (Eingabebox). Monospace nutzt auf Apple die System-Monospace in Textstilgröße (`mono` = `.body`, `monoSmall` = `.caption`) mit Systemzeilenabstand.
+- **Rollen:** Die Namen im Front Matter sind die Apple-Rollen in kebab-case (`body-emphasized` = `SymairaTypography.bodyEmphasized`). `display` setzt den Seitentitel von `SymairaPage`, `title` Überschriften in Onboarding und Sheets. `reading` ist Fließtext, den Nutzer am Stück lesen (Lektionen, Artikel): 16 pt Figtree 450 auf der Zeilenhöhe von `body`, darin `reading-emphasized` (600) für Zwischenlabels; beide folgen der Dynamic-Type-Kurve von `.body`. `micro` ist das Gruppenlabel (`.sectionLabel`, Versalien vom Aufrufer). `body-lg` gibt es nur im Web (Eingabebox). Monospace nutzt auf Apple die System-Monospace in Textstilgröße (`mono` = `.body`, `monoSmall` = `.caption`) mit Systemzeilenabstand.
 - **Zeilenhöhe:** Die `lineHeight`-Werte gelten auf allen Plattformen. Apple setzt sie über `.font(role)` bzw. `.symairaText(_:)` als zusätzlichen Zeilenabstand über der natürlichen Zeilenhöhe der Schrift (Figtree 1,2, Google Sans Flex 1,25). Einzeilige Texte und Bedienelemente bleiben gleich hoch.
 - **Zeilenlänge:** Fließtext höchstens etwa 75 Zeichen (Refactoring UI 45–75, Practical UI 40–80). Apple: `SymairaMetrics.proseMeasure` (440pt, Figtree 13,5pt ≈ 71–73 Zeichen); die Seitenspalte `readableContentWidth` trägt Karten, Formulare und Listen, nicht Absätze.
 - **Dynamic Type:** Größen skalieren relativ zum zugehörigen Textstil. Auf iOS gilt dieselbe Skala wie auf macOS (`SymairaMetrics.textScale` = 1), Fließtext also 13,5pt bei Standardgröße; die 17pt der Apple-Richtlinien (0.28.0) und 15pt (0.28.1) wirkten in dichten Symaira-Ansichten zu groß (#523, #525). tvOS nutzt den Plattformfaktor 2.

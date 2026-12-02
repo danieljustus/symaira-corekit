@@ -12,6 +12,8 @@ final class TypographyTests: XCTestCase {
             SymairaTypography.heading,
             SymairaTypography.subheading,
             SymairaTypography.body,
+            SymairaTypography.reading,
+            SymairaTypography.readingEmphasized,
             SymairaTypography.caption,
             SymairaTypography.micro,
             SymairaTypography.mono,
@@ -70,6 +72,7 @@ final class TypographyTests: XCTestCase {
             ("heading", SymairaTypography.heading), ("subheading", SymairaTypography.subheading),
             ("body", SymairaTypography.body), ("body-medium", SymairaTypography.bodyMedium),
             ("body-emphasized", SymairaTypography.bodyEmphasized), ("label", SymairaTypography.label),
+            ("reading", SymairaTypography.reading), ("reading-emphasized", SymairaTypography.readingEmphasized),
             ("callout", SymairaTypography.callout), ("caption", SymairaTypography.caption),
             ("micro", SymairaTypography.micro), ("readout", SymairaTypography.readout),
             ("stat", SymairaTypography.stat),
@@ -115,6 +118,30 @@ final class TypographyTests: XCTestCase {
         XCTAssertNotEqual(SymairaTypography.bodyMedium, SymairaTypography.bodyEmphasized)
     }
 
+    /// #531: `reading` is long-form running text — one size step above `body`, same 1.5 line
+    /// height, same `.body` Dynamic Type curve; `readingEmphasized` differs only in weight.
+    func testReadingRoleSitsOneStepAboveBody() throws {
+        guard case .bundled(let family, let size, let weight, let textStyle) = SymairaTypography.reading.source else {
+            return XCTFail("reading must use a bundled font")
+        }
+        XCTAssertEqual(family, SymairaFont.Family.text)
+        XCTAssertEqual(size, 16)
+        XCTAssertEqual(weight, 450)
+        XCTAssertEqual(SymairaTypography.reading.lineHeight, 1.5)
+        XCTAssertEqual(textStyle, .body, "reading follows the body Dynamic Type curve like the other roles")
+
+        guard
+            case .bundled(_, let emphasizedSize, let emphasizedWeight, let emphasizedStyle) =
+                SymairaTypography.readingEmphasized.source
+        else { return XCTFail("readingEmphasized must use a bundled font") }
+        XCTAssertEqual(emphasizedSize, size)
+        XCTAssertEqual(emphasizedWeight, 600)
+        XCTAssertEqual(emphasizedStyle, textStyle)
+        XCTAssertEqual(SymairaTypography.readingEmphasized.lineHeight, 1.5)
+        XCTAssertNotEqual(SymairaTypography.reading, SymairaTypography.readingEmphasized)
+        XCTAssertNotEqual(SymairaTypography.reading, SymairaTypography.body)
+    }
+
     func testMonospacedRolesDifferFromTheirProportionalCounterparts() {
         XCTAssertNotEqual(SymairaTypography.mono, SymairaTypography.body)
         XCTAssertNotEqual(SymairaTypography.monoSmall, SymairaTypography.caption)
@@ -124,8 +151,21 @@ final class TypographyTests: XCTestCase {
         XCTAssertEqual(SymairaTextRole.display.font, SymairaTypography.display)
         XCTAssertEqual(SymairaTextRole.body.font, SymairaTypography.body)
         XCTAssertEqual(SymairaTextRole.bodyEmphasized.font, SymairaTypography.bodyEmphasized)
+        XCTAssertEqual(SymairaTextRole.reading.font, SymairaTypography.reading)
+        XCTAssertEqual(SymairaTextRole.readingEmphasized.font, SymairaTypography.readingEmphasized)
         XCTAssertEqual(SymairaTextRole.sectionLabel.font, SymairaTypography.micro)
         XCTAssertEqual(SymairaTextRole.mono.font, SymairaTypography.mono)
+    }
+
+    /// Reading text keeps the primary ink of `body`, so long passages do not fade out.
+    func testReadingRoleCarriesThePrimaryInk() {
+        for scheme in [ColorScheme.light, .dark] {
+            XCTAssertEqual(SymairaTextRole.reading.foreground(for: scheme), SymairaTheme.foregroundPrimary(for: scheme))
+            XCTAssertEqual(
+                SymairaTextRole.readingEmphasized.foreground(for: scheme),
+                SymairaTheme.foregroundPrimary(for: scheme))
+            XCTAssertEqual(SymairaTextRole.reading.tracking(for: scheme), 0)
+        }
     }
 
     func testCalloutAndSecondaryShareASizeButNotAColour() {
@@ -163,7 +203,8 @@ final class TypographyTests: XCTestCase {
         XCTAssertEqual(SymairaTextRole.secondary.tracking(for: .dark), 12.5 * 0.01, accuracy: 0.0001)
         XCTAssertEqual(SymairaTextRole.caption.tracking(for: .dark), 11.5 * 0.01, accuracy: 0.0001)
         let unchanged: [SymairaTextRole] = [
-            .display, .title, .heading, .subheading, .body, .bodyEmphasized, .callout, .sectionLabel, .mono, .monoSmall,
+            .display, .title, .heading, .subheading, .body, .bodyEmphasized, .reading, .readingEmphasized, .callout,
+            .sectionLabel, .mono, .monoSmall,
         ]
         for role in unchanged {
             XCTAssertEqual(role.tracking(for: .dark), role.tracking, "\(role) must not change tracking in dark")
@@ -213,6 +254,7 @@ final class TypographyTests: XCTestCase {
         let text = [
             SymairaTypography.heading, SymairaTypography.subheading, SymairaTypography.readout, SymairaTypography.stat,
             SymairaTypography.body, SymairaTypography.bodyEmphasized, SymairaTypography.bodyMedium,
+            SymairaTypography.reading, SymairaTypography.readingEmphasized,
             SymairaTypography.label, SymairaTypography.callout, SymairaTypography.caption, SymairaTypography.micro,
         ]
         for role in brand { XCTAssertEqual(family(role), .brand) }
@@ -272,6 +314,7 @@ final class TypographyTests: XCTestCase {
         let sample = "Erste Zeile des Hinweises\nZweite Zeile des Hinweises"
         for (role, size, lineHeight) in [
             (SymairaTypography.body, 13.5, 1.5), (SymairaTypography.caption, 11.5, 1.4),
+            (SymairaTypography.reading, 16, 1.5),
         ] as [(SymairaFontRole, CGFloat, CGFloat)] {
             guard case .bundled(let family, _, let weight, _) = role.source else { return XCTFail("bundled role") }
             let plain = Font(SymairaFont.ctFont(size: size, weight: weight, family: family))
@@ -290,6 +333,7 @@ final class TypographyTests: XCTestCase {
             SymairaTypography.subheading, SymairaTypography.body, SymairaTypography.bodyEmphasized,
             SymairaTypography.bodyMedium, SymairaTypography.label, SymairaTypography.callout,
             SymairaTypography.caption, SymairaTypography.micro, SymairaTypography.readout,
+            SymairaTypography.reading, SymairaTypography.readingEmphasized,
             SymairaTypography.stat, SymairaTypography.mono, SymairaTypography.monoSmall,
         ]
         for role in roles {
