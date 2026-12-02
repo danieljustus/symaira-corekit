@@ -13,6 +13,15 @@ reported once under `## project`.
 Point it at product sources. Scanning `Sources/SymairaTheme` itself is noise:
 the library defines the raw colors and legacy aliases that products must not
 use.
+
+A finding that is correct for the screen but unavoidable is marked in the source,
+on the finding's line or the line above, naming the rule and a reason:
+
+    // gui-review: allow COLOR-1 board squares are fixed and do not follow the theme
+
+An allow marker without a reason, or one naming a rule the tool does not report,
+suppresses nothing and is itself a REVIEW-1 finding. Allowed findings stay
+visible as `info`, so they do not fail `--fail-on error`.
 """
 
 from __future__ import annotations
@@ -114,6 +123,10 @@ PROGRESS_WINDOW = 3
 # Consume comments and complete single-line literals in source order so a
 # closing quote cannot be paired with the opening quote of the next literal.
 COPY_TOKENS = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"((?:[^"\\\n]|\\.)*)"')
+# A `// gui-review: allow RULE[,RULE] reason` marker on the finding's line or the
+# line above turns the finding into `info` and lists it separately.
+ALLOW_MARKER = re.compile(r"//\s*gui-review:\s*allow\b(?P<tail>.*)$")
+RULE_ID = re.compile(r"^[A-Z][A-Z0-9]*-[0-9]+$")
 
 # (rule, severity, pattern, message) -- reported once when no file in the root matches
 PROJECT_RULES = [
@@ -127,6 +140,14 @@ PROJECT_RULES = [
 SEVERITY_RANK = {"info": 0, "warn": 1, "error": 2}
 COMPILED_LINE_RULES = [(r, s, re.compile(p), m) for r, s, p, m in LINE_RULES]
 COMPILED_PROJECT_RULES = [(r, s, re.compile(p, re.MULTILINE), m) for r, s, p, m in PROJECT_RULES]
+# Findings produced by the checks below that have no LINE_RULES entry.
+INLINE_RULES = {"COPY-3", "ICON-2", "ICON-4", "STATE-1"}
+# Rule ids a `gui-review: allow` marker may name: everything this tool reports.
+KNOWN_RULES = (
+    {rule for rule, *_ in LINE_RULES}
+    | {rule for rule, *_ in PROJECT_RULES}
+    | INLINE_RULES
+)
 
 
 def swift_files(root: Path):
@@ -169,6 +190,42 @@ def menu_label_icons(text: str):
             continue
         for icon in re.finditer(r'\bSymairaIconView\s*\(', masked[start + 1:end_label]):
             yield start + 1 + icon.start()
+
+
+def allow_markers(lines: list[str], display: str):
+    """Return (allowed by line, marker findings).
+
+    `allowed` maps a finding line to the (rule ids, reason) a marker permits; a
+    marker covers its own line and the line below. An unusable marker (no rule
+    id, an unknown rule id, no reason) permits nothing and is reported as
+    REVIEW-1 so it cannot hide a finding by accident.
+    """
+    allowed: dict[int, tuple[set[str], str]] = {}
+    problems: list[dict] = []
+    for index, line in enumerate(lines, start=1):
+        match = ALLOW_MARKER.search(line)
+        if not match:
+            continue
+        tail = match.group("tail").strip()
+        head, _, rest = tail.partition(" ")
+        rules = [part.strip() for part in head.split(",") if part.strip()]
+        reason = rest.strip()
+        unknown = [rule for rule in rules if rule not in KNOWN_RULES]
+        message = None
+        if not rules:
+            message = "gui-review: allow marker names no rule"
+        elif unknown:
+            message = f"gui-review: allow marker names an unknown rule ({', '.join(unknown)})"
+        elif not reason:
+            message = "gui-review: allow marker without a reason (say why the rule is acceptable)"
+        if message:
+            problems.append({"file": display, "line": index, "rule": "REVIEW-1",
+                             "severity": "warn", "message": message})
+            continue
+        for target in (index, index + 1):
+            known, earlier = allowed.get(target, (set(), reason))
+            allowed[target] = (known | set(rules), earlier or reason)
+    return allowed, problems
 
 
 def review_text(text: str, display: str) -> list[dict]:
@@ -219,6 +276,14 @@ def review_text(text: str, display: str) -> list[dict]:
                         "message": "icon-only label without accessibilityLabel nearby",
                     }
                 )
+    allowed, marker_findings = allow_markers(lines, display)
+    findings.extend(marker_findings)
+    for finding in findings:
+        permit = allowed.get(finding["line"])
+        if permit and finding["rule"] in permit[0]:
+            finding["severity"] = "info"
+            finding["allowed"] = True
+            finding["reason"] = permit[1]
     return findings
 
 
@@ -244,13 +309,26 @@ def review_roots(roots: list[Path]) -> tuple[list[dict], list[dict], int]:
 
 def render_text(findings: list[dict], project: list[dict], scanned: int) -> str:
     out: list[str] = []
+    allowed = [item for item in findings if item.get("allowed")]
     by_file: dict[str, list[dict]] = {}
     for item in findings:
+        if item.get("allowed"):
+            continue
         by_file.setdefault(item["file"], []).append(item)
     for file in sorted(by_file):
         out.append(f"## {file}")
         for item in sorted(by_file[file], key=lambda i: (i["line"], i["rule"])):
             out.append(f"{file}:{item['line']} - {item['rule']} {item['severity']} {item['message']}")
+        out.append("")
+    if allowed:
+        # Still clickable and still visible: an allow marker lowers severity, it
+        # does not hide the finding.
+        out.append("## allowed")
+        for item in sorted(allowed, key=lambda i: (i["file"], i["line"], i["rule"])):
+            out.append(
+                f"{item['file']}:{item['line']} - {item['rule']} info {item['message']}"
+                f" — allowed: {item['reason']}"
+            )
         out.append("")
     if project:
         out.append("## project")
@@ -260,9 +338,10 @@ def render_text(findings: list[dict], project: list[dict], scanned: int) -> str:
     counts = {level: 0 for level in SEVERITY_RANK}
     for item in findings + project:
         counts[item["severity"]] += 1
+    allowed_note = f", {len(allowed)} allowed" if allowed else ""
     out.append(
         f"{scanned} Swift files scanned, {len(by_file)} with findings: "
-        f"{counts['error']} error, {counts['warn']} warn, {counts['info']} info"
+        f"{counts['error']} error, {counts['warn']} warn, {counts['info']} info{allowed_note}"
     )
     return "\n".join(out)
 
@@ -362,10 +441,42 @@ struct Fixture: View {
         hits = [f for f in review_text(source, "copy.swift") if f["rule"] == "COPY-3"]
         if len(hits) != expected_count:
             problems.append(f"copy fixture {source!r}: expected {expected_count}, got {len(hits)}")
+    allow_cases = [
+        # (source, rule ids that must stay reported, rule ids that must be allowed)
+        ("Color(hex: 0xEBECD0) // gui-review: allow COLOR-1 board squares are fixed", [], ["COLOR-1"]),
+        ("// gui-review: allow COLOR-1 board squares are fixed\nColor(hex: 0xEBECD0)", [], ["COLOR-1"]),
+        (
+            'Color(hex: 0xEBECD0) // gui-review: allow COLOR-1,TYPE-1 board content\n'
+            'Text("x").font(.system(size: 12))',
+            [],
+            ["COLOR-1", "TYPE-1"],
+        ),
+        ("Color(hex: 0xEBECD0) // gui-review: allow COLOR-1", ["COLOR-1", "REVIEW-1"], []),
+        ("Color(hex: 0xEBECD0) // gui-review: allow TYPE-1 board squares are fixed", ["COLOR-1"], []),
+        ("Color(hex: 0xEBECD0) // gui-review: allow board squares are fixed", ["COLOR-1", "REVIEW-1"], []),
+        ("// gui-review: allow COLOR-1 one line too far\n\nColor(hex: 0xEBECD0)", ["COLOR-1"], []),
+    ]
+    for source, reported_rules, allowed_rules in allow_cases:
+        case_findings = review_text(source, "allow.swift")
+        reported = sorted(f["rule"] for f in case_findings if not f.get("allowed"))
+        allowed_found = sorted(f["rule"] for f in case_findings if f.get("allowed"))
+        if reported != sorted(reported_rules) or allowed_found != sorted(allowed_rules):
+            problems.append(
+                f"allow fixture {source!r}: expected reported {sorted(reported_rules)} /"
+                f" allowed {sorted(allowed_rules)}, got {reported} / {allowed_found}"
+            )
+    allowed_severities = {
+        f["severity"] for f in review_text(allow_cases[0][0], "allow.swift") if f.get("allowed")
+    }
+    if allowed_severities != {"info"}:
+        problems.append(f"allowed findings must be info (a 0-error gate ignores them), got {allowed_severities}")
     if problems:
         print("self-test FAILED\n" + "\n".join(problems))
         return 1
-    print(f"self-test passed: {len(found)} findings on the fixture, {len(project)} project-level absences")
+    print(
+        f"self-test passed: {len(found)} findings on the fixture, {len(project)} project-level absences,"
+        f" {len(allow_cases)} allow-marker cases"
+    )
     return 0
 
 

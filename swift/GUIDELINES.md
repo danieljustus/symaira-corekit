@@ -478,8 +478,26 @@ judgment call or a project-level absence.
 
 **Mechanical** (`scripts/gui-review.py`): COLOR-1, TYPE-1, ICON-1, ICON-2, ICON-4, FORM-5,
 STATE-1, ACTION-1, COPY-3, MOTION-1, MOTION-4, MOTION-6, NATIVE-1, SHELL-1, and
-project-level absences KEY-1, SHELL-7, SHELL-9, POINTER-2, POINTER-3.
+project-level absences KEY-1, SHELL-7, SHELL-9, POINTER-2, POINTER-3. REVIEW-1
+reports an unusable `gui-review: allow` marker.
 Run `scripts/check-strings.py` separately for COPY-1 catalog coverage.
+
+**Allow marker.** A finding that is correct for the screen and cannot follow the
+rule — board squares whose colors are fixed, a glyph sized to its square — is
+marked in the source; it is never silenced by editing the report. The marker sits
+on the finding's line or the line above, names one or more comma-separated rule
+ids and gives a reason:
+
+```swift
+// gui-review: allow COLOR-1,TYPE-1 board squares and glyphs are fixed by the game
+let square = Color(hex: 0xEBECD0)
+```
+
+A marker without a reason, without a rule id, or with a rule id this tool does
+not report suppresses nothing and is itself a REVIEW-1 warn finding. Allowed
+findings are reported as `info` under `## allowed` in the text report (and carry
+`"allowed": true` plus `"reason"` in `--format json`), so they stay visible and
+do not fail `--fail-on error`. Project-level absences cannot be allowed.
 
 **Manual checklist** (one pass per screen):
 
