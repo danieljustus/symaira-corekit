@@ -9,7 +9,12 @@ description: >-
 
 inputs:
   github-token:
-    description: Token with contents, pull-requests and actions write access.
+    description: >-
+      Token with contents, pull-requests and actions write access. It also
+      enables auto-merge, and GitHub performs the merge as this token's actor.
+      A merge made for GITHUB_TOKEN starts no workflow, so the default branch
+      gets no push CI run; pass a GitHub App installation token to get one
+      (docs/consumer-dependabot.md in symaira-corekit).
     default: ${{ github.token }}
   ssh-key:
     description: >-
@@ -104,4 +109,10 @@ runs:
         GH_TOKEN: ${{ inputs.github-token }}
         PR_URL: ${{ github.event.pull_request.html_url }}
         METHOD: ${{ inputs.merge-method }}
-      run: gh pr merge "$PR_URL" --auto "--$METHOD"
+        WORKFLOW_TOKEN: ${{ inputs.github-token == github.token }}
+      run: |
+        set -euo pipefail
+        if [ "$WORKFLOW_TOKEN" = "true" ]; then
+          echo "::warning::Auto-merge runs as GITHUB_TOKEN, so the merge starts no push CI run on the default branch; pass a GitHub App token as github-token (docs/consumer-dependabot.md in symaira-corekit)"
+        fi
+        gh pr merge "$PR_URL" --auto "--$METHOD"

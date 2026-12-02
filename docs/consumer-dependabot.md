@@ -25,6 +25,13 @@ setup each consumer repository carries; [ADR 0002](adr/0002-rust-distribution-gi
    `GITHUB_TOKEN` starts no workflow; the deploy-key push makes the pull
    request's own CI run on the synced commit. The repository's required status
    checks decide the merge; any other dependency update is left for review.
+   GitHub performs the auto-merge as the actor that enabled it. With the
+   default `GITHUB_TOKEN` that merge starts no workflow either, so the default
+   branch head carries no push CI run until the next human push, and gates
+   that read the head's check runs (release workflows, audits) see none. Pass
+   a GitHub App installation token as `github-token` to avoid that (see
+   [Push CI after the merge](#push-ci-after-the-merge)); the action warns
+   while it runs with `GITHUB_TOKEN`.
 4. **Deploy key** `corekit-dependabot-sync` (write access, this repository
    only) whose private half is the Dependabot secret
    `COREKIT_SYNC_DEPLOY_KEY`. Workflows started by Dependabot read only
@@ -115,3 +122,29 @@ rm -rf "$d"
 The repository needs "Allow auto-merge" enabled and a ruleset or branch
 protection with required status checks; without one, `gh pr merge --auto`
 merges at once.
+
+### Push CI after the merge
+
+A merge performed for a GitHub App starts the default branch's `push`
+workflows; one performed for `GITHUB_TOKEN` does not. Once per owner, create a
+GitHub App with repository permissions Contents: read and write, Pull
+requests: read and write, Actions: read and write, install it on the consumer
+repositories, and store its client ID and private key as the Dependabot
+secrets `COREKIT_APP_CLIENT_ID` and `COREKIT_APP_PRIVATE_KEY`. The job then
+mints a short-lived installation token for this repository and passes it on:
+
+```yaml
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.COREKIT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.COREKIT_APP_PRIVATE_KEY }}
+      - uses: danieljustus/symaira-corekit/.github/actions/dependabot-corekit@<full-sha> # vX.Y.Z
+        with:
+          github-token: ${{ steps.app-token.outputs.token }}
+          ssh-key: ${{ secrets.COREKIT_SYNC_DEPLOY_KEY }}
+```
+
+Without the App the action keeps working; only the push CI run on the merged
+head is missing.
