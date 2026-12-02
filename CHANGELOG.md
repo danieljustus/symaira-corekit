@@ -34,6 +34,11 @@ The GitHub Releases page is the authoritative source for complete release notes.
   default `GITHUB_TOKEN`, because that merge starts no push CI run on the
   default branch; `docs/consumer-dependabot.md` shows how to pass a GitHub App
   installation token instead (#521).
+- Rust: `rust-toolchain.toml` moves to 1.100.1 and the Unix-only `nix`
+  dependency of `symaira-core-fs` moves from 0.30.1 to an exact 0.32.0 pin,
+  which also changes the lockfile dependency closure; the frozen FS/SEC and
+  SQLite evidence is re-registered with byte-identical Go observations
+  (`docs/rust-port/evidence/frozen-reregistration-20261202.json`, #527, #518).
 - CI: CodeQL actions 4.39.5.
 
 ## v0.28.2 — 2026-11-28
