@@ -140,8 +140,9 @@ Six lines, kept in the pull request or issue:
   noun and the ellipsis character; never a bare `ProgressView()`.
 - **STATE-2** Empty: `SymairaEmptyState(icon:title:message:actions:)` with a
   title that names what is missing, a message that says how it gets filled,
-  and at most one action that does exactly that. A nested empty section may
-  use one muted caption line instead.
+  and at most one action that does exactly that. The message always wraps
+  fully: `SymairaPageEmpty` grows past the shared state height instead of
+  truncating it. A nested empty section may use one muted caption line instead.
 - **STATE-3** Error: `SymairaNotice(message:tone:onDismiss:)` with
   `.critical`, or the empty-state layout with a Retry action; the message names
   the cause and the next step.
