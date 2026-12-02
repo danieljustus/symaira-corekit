@@ -263,6 +263,80 @@ final class ComponentsTests: XCTestCase {
                 .environment(\.isEnabled, false)
         )
     }
+
+    // MARK: - Toolbar items (#530)
+
+    /// The marker is the only signal SwiftUI gives a button that its bar already draws the
+    /// capsule; it is off everywhere else and set by `.symairaToolbarItem()`.
+    func testToolbarItemMarkerTogglesTheEnvironment() {
+        XCTAssertFalse(EnvironmentValues().symairaToolbarItem)
+        var seen: [Bool] = []
+        ThemeRenderHost.render(SymairaToolbarItemProbe { seen.append($0) })
+        XCTAssertEqual(seen.last, false)
+        ThemeRenderHost.render(SymairaToolbarItemProbe { seen.append($0) }.symairaToolbarItem())
+        XCTAssertEqual(seen.last, true)
+    }
+
+    /// In a bar that draws the capsule the style contributes the label only: no padding, no
+    /// minimum height, no fill — otherwise a second capsule sits inside the system one.
+    func testToolbarItemStyleDrawsNoSurfaceBeyondItsLabel() throws {
+        var label = CGSize.zero
+        var marked = CGSize.zero
+        ThemeRenderHost.render(
+            VStack {
+                Text("Fertig")
+                    .font(SymairaTypography.bodyEmphasized)
+                    .onGeometryChange(for: CGSize.self, of: { $0.size }) { label = $0 }
+                Button("Fertig") {}
+                    .buttonStyle(SymairaToolbarItemButtonStyle(onPressChange: nil, isDestructive: false))
+                    .onGeometryChange(for: CGSize.self, of: { $0.size }) { marked = $0 }
+            })
+        XCTAssertEqual(marked.width, label.width, accuracy: 0.5)
+        XCTAssertEqual(marked.height, label.height, accuracy: 0.5)
+        XCTAssertLessThan(marked.height, SymairaMetrics.contentActionHeight)
+    }
+
+    func testToolbarItemStyleRendersEveryRole() {
+        for role in [SymairaButtonRole.primary, .secondary, .destructive, .toolbar] {
+            ThemeRenderHost.render(Button("Fertig") {}.symairaButtonStyle(role).symairaToolbarItem())
+            ThemeRenderHost.render(
+                Button("Fertig") {}.symairaButtonStyle(role).symairaToolbarItem()
+                    .environment(\.colorScheme, .dark))
+        }
+    }
+
+    #if os(macOS)
+    /// macOS window toolbars draw no capsule, so the marker must leave their look untouched.
+    func testToolbarItemMarkerKeepsTheMacOSWindowToolbarLook() throws {
+        for role in [SymairaButtonRole.primary, .secondary, .toolbar] {
+            let plain = try XCTUnwrap(
+                ImageRenderer(content: Button("Fertig") {}.symairaButtonStyle(role).frame(width: 160, height: 56))
+                    .cgImage)
+            let marked = try XCTUnwrap(
+                ImageRenderer(
+                    content: Button("Fertig") {}.symairaButtonStyle(role).symairaToolbarItem()
+                        .frame(width: 160, height: 56)
+                ).cgImage)
+            XCTAssertEqual(plain.width, marked.width, "\(role)")
+            XCTAssertEqual(plain.height, marked.height, "\(role)")
+            let plainPixels = try XCTUnwrap(plain.dataProvider?.data) as Data
+            let markedPixels = try XCTUnwrap(marked.dataProvider?.data) as Data
+            XCTAssertEqual(plainPixels, markedPixels, "\(role)")
+        }
+    }
+    #endif
+}
+
+/// Reports the toolbar-item environment from inside a rendered hierarchy.
+private struct SymairaToolbarItemProbe: View {
+    @Environment(\.symairaToolbarItem) private var isToolbarItem
+    let report: (Bool) -> Void
+
+    var body: some View {
+        let value = isToolbarItem
+        report(value)
+        return Color.clear
+    }
 }
 
 @MainActor

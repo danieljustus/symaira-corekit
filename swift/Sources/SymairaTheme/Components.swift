@@ -466,6 +466,38 @@ extension View {
     }
 }
 
+// MARK: - Toolbar items
+
+private struct SymairaToolbarItemKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    /// True inside a navigation-bar or sheet toolbar, where the bar draws the Liquid Glass
+    /// capsule for the item itself. Read by `symairaButtonStyle`; set it with `symairaToolbarItem()`.
+    public var symairaToolbarItem: Bool {
+        get { self[SymairaToolbarItemKey.self] }
+        set { self[SymairaToolbarItemKey.self] = newValue }
+    }
+}
+
+extension View {
+    /// Marks the content of a `ToolbarItem` in a navigation bar or a sheet toolbar (ACTION-5).
+    ///
+    /// The bar already draws one Liquid Glass capsule around the item, so `.primary`,
+    /// `.secondary`, `.destructive` and `.toolbar` then add no surface of their own: the label
+    /// alone sits in the system capsule (#530). Without the marker a `.secondary` toolbar item
+    /// draws its own glass capsule inside the system one, and a `.primary` one an opaque ink
+    /// capsule inside it — the two concentric rings from the TestFlight report.
+    ///
+    /// iOS bar buttons have no surface of their own before iOS 26 and the system capsule from
+    /// iOS 26 on; both are the only capsule. macOS and tvOS window toolbars draw no capsule,
+    /// so the marker leaves the native glass button untouched there.
+    public func symairaToolbarItem() -> some View {
+        environment(\.symairaToolbarItem, true)
+    }
+}
+
 // MARK: - Buttons
 
 public enum SymairaButtonRole: Sendable {
@@ -489,6 +521,7 @@ public enum SymairaButtonRole: Sendable {
 /// window-wide `.tint(SymairaTokens.selected)` colors selection states only (COLOR-2).
 public struct SymairaAdaptiveButtonModifier: ViewModifier {
     @Environment(\.symairaControlTier) private var tier
+    @Environment(\.symairaToolbarItem) private var isToolbarItem
     @Environment(\.colorScheme) private var colorScheme
     private let role: SymairaButtonRole
     private let onPressChange: ((Bool) -> Void)?
@@ -514,11 +547,32 @@ public struct SymairaAdaptiveButtonModifier: ViewModifier {
             content.buttonStyle(.bordered)
         }
         #else
-        if tier == .workbench {
+        if isToolbarItem {
+            toolbarItemButton(content)
+        } else if tier == .workbench {
             workbenchButton(content)
         } else {
             pageButton(content)
         }
+        #endif
+    }
+
+    /// The bar draws the capsule (ACTION-5, #530): the role only decides the label tone, so no
+    /// second surface sits inside the system one. macOS and tvOS toolbars draw no capsule and
+    /// keep the page button.
+    @ViewBuilder
+    private func toolbarItemButton(_ content: Content) -> some View {
+        #if os(iOS)
+        switch role {
+        case .primary, .secondary:
+            content.buttonStyle(SymairaToolbarItemButtonStyle(onPressChange: onPressChange, isDestructive: false))
+        case .destructive:
+            content.buttonStyle(SymairaToolbarItemButtonStyle(onPressChange: onPressChange, isDestructive: true))
+        case .toolbar:
+            content.buttonStyle(.plain).tint(nil)
+        }
+        #else
+        pageButton(content)
         #endif
     }
 
@@ -688,5 +742,39 @@ public struct SymairaSecondaryButtonStyle: ButtonStyle {
                 in: shape
             )
             .overlay(shape.stroke(SymairaTheme.raisedOutline(for: colorScheme), lineWidth: 1))
+    }
+}
+
+/// Label of a navigation-bar or sheet toolbar item whose bar already draws the Liquid Glass
+/// capsule (ACTION-5, #530). It adds no fill, outline or minimum height of its own, so the
+/// system capsule is the only ring; `.primary`, `.secondary` and `.destructive` differ only in
+/// label tone and weight. Reached through `.symairaButtonStyle(_:)` plus `.symairaToolbarItem()`.
+struct SymairaToolbarItemButtonStyle: ButtonStyle {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let onPressChange: ((Bool) -> Void)?
+    private let isDestructive: Bool
+
+    init(onPressChange: ((Bool) -> Void)?, isDestructive: Bool) {
+        self.onPressChange = onPressChange
+        self.isDestructive = isDestructive
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        // `critical` and `ink` are contrast partners of `onCritical`/`surface`, so the tone
+        // keeps the 4.5:1 of the opaque capsule as label text on the bar's glass.
+        let tone = isDestructive ? SymairaTokens.Palette.critical : SymairaTokens.Palette.ink
+        SymairaIconHost(isPressed: configuration.isPressed) {
+            configuration.label
+                .font(SymairaTypography.bodyEmphasized)
+                .lineLimit(1)
+                .foregroundStyle(tone.color(for: colorScheme))
+                .opacity(isEnabled ? (configuration.isPressed ? 0.55 : 1) : 0.4)
+                .contentShape(Capsule())
+                .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
+        }
+        .onChange(of: configuration.isPressed) { _, isPressed in onPressChange?(isPressed) }
     }
 }

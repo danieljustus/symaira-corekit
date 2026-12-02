@@ -110,6 +110,10 @@ Web: W1 = natives HTML-Element (Browser-Standard), W2 = natives Element mit Syma
 - **Kontur von Bedienelementen:** neue Rolle `control-outline` (mindestens 3:1) für Symaira-Textfelder (E13, E14) und den deckenden Sekundär-Fallback (E02); Karten und Trenner bleiben bei `line`.
 - **Text:** Rollen tragen die Zeilenhöhen der Token-Spec (Fließtext 1,5), Fließtext bleibt in `SymairaMetrics.proseMeasure` (440 pt, etwa 72 Zeichen), und iOS nutzt seit 0.28.2 wieder dieselbe Skala wie macOS, Fließtext 13,5 pt (#525; 0.28.0: 17/13,5, 0.28.1: 15/13,5).
 
+## Revision 2026-12-02 (Sheet-Toolbar)
+
+- **E26, Toolbar-Knöpfe:** In einer Sheet- oder Navigationsleiste zeichnet die Leiste selbst eine Liquid-Glass-Kapsel pro Eintrag (iOS 26) bzw. einen nackten Leistenknopf (älter). Ein Knopf darin trägt zusätzlich `.symairaToolbarItem()`; erst damit unterbleibt die zweite Fläche (`.secondary` legte eine Glas-, `.primary` eine deckende Tinten-Kapsel in die System-Kapsel — die zwei Ringe aus dem TestFlight-Bericht, #530). Im Balken lesen beide Rollen als Tinten-Label, im Footer bleiben Glas-Sekundär und deckender Primär. Simulator-Belege: ein Kapselrand je Knopf, hell und dunkel.
+
 ## Umsetzungshinweise
 
 - Badge (E21) und Status (E22) nutzen die kontrastgeprüften Symaira-Tonfarben statt der Systemfarben aus der Demo (Systemgrün erreicht auf `canvas` den Nicht-Text-Kontrast 3:1 nicht).

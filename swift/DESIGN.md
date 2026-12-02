@@ -71,7 +71,9 @@ never depend on a sibling checkout.
   glass controls in `SymairaGlassEffectContainer(spacing: 0)` rather than
   glassing every card. Page toolbar rows use `.controlSize(.extraLarge)`
   (GUIDELINES FORM-9). Sheet footers pair a secondary Cancel with a primary
-  confirming verb (ACTION-5).
+  confirming verb (ACTION-5); sheet and window toolbar buttons add
+  `.symairaToolbarItem()` so the bar's single capsule is the only surface,
+  and a macOS window toolbar, which draws none, keeps the glass button.
 - Progress is a native `ProgressView(value:)`; sliders are native with
   `.tint(SymairaTokens.ink)`. `SymairaBarColors` stays for product-drawn
   meters: the empty track is a groove (`raised` fill, 1 pt `line` outline),

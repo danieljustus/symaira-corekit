@@ -209,10 +209,15 @@ Six lines, kept in the pull request or issue:
   the one destructive page action; row-level deletes stay in the context menu.
 - **ACTION-5** Sheets are native: `.sheet { NavigationStack { Form { … } } }`
   with `ToolbarItem(placement: .cancellationAction)` and
-  `.confirmationAction`; the system maps Esc and Return. The cancel button
+  `.confirmationAction`; the system maps Esc and Return. A toolbar button
+  carries `.symairaToolbarItem()`: the bar draws the capsule (one per item,
+  iOS 26 Liquid Glass) or a bare bar button on older systems, so the button
+  itself adds no surface — without the marker `.secondary` and `.primary`
+  paint a second capsule inside the system one (#530). The cancel button
   carries `.symairaButtonStyle(.secondary)`, the confirming verb
-  `.symairaButtonStyle(.primary)`. The footer is the page tier, the form the
-  workbench tier (CTRL-1).
+  `.symairaButtonStyle(.primary)`; in the bar both read as ink-toned labels,
+  while a footer keeps the glass secondary and the opaque primary. The footer
+  is the page tier, the form the workbench tier (CTRL-1).
 - **ACTION-6** Sheets are for multi-step or multi-field work; a single toggle
   or small choice is inline or a popover.
 - **ACTION-7** Long-running actions disable their trigger, show progress where
