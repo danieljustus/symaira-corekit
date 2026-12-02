@@ -4,6 +4,38 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Swift design kit: `SymairaCardSection(title:footer:content:)` is the
+  non-deprecated section for a titled card of `SymairaFormRow`s on a page
+  (E30 C, FORM-1). `SymairaFormSection` stays as a deprecated alias and its
+  message now names both contexts, so following it no longer nests a
+  self-scrolling `Form` in a page (#520).
+- Swift design kit: `SymairaPage`'s toolbar and state frame carry their
+  accessibility identifiers on a container element, so toolbar controls and the
+  retry button keep their product identifiers (#526).
+- Swift design kit: sheet and navigation-bar toolbar buttons on iOS draw one
+  capsule. `.symairaToolbarItem()` marks a `ToolbarItem`; `.primary`,
+  `.secondary`, `.destructive` and `.toolbar` then add no surface and the bar's
+  Liquid Glass capsule is the only one (#530, ACTION-5). macOS toolbars and
+  sheet footers are unchanged.
+- Swift design kit: new `reading` type role for long-form text.
+  `.symairaText(.reading)` is Figtree 16 / 450 at line height 1.5, plus
+  `.readingEmphasized` (600) for inline labels; both follow `.body` Dynamic
+  Type (#531, TYPE-1).
+- Swift design kit: `SymairaTextFieldStyle` can own the focus binding through
+  `.symaira(focus:)`, and its chrome is the field's whole hit area, so a tap on
+  the padding focuses the field on iOS (#522, FORM-2).
+- Swift tooling: `gui-review.py` reports a `.symaira` text field that also
+  carries `.focused(` as FORM-2 (#522), and accepts an explicit
+  `// gui-review: allow RULE[,RULE] reason` marker on a finding's line or the
+  line above; the finding is then reported as `info` under `## allowed` instead
+  of failing `--fail-on error`, and an unusable marker is a REVIEW-1 finding
+  (#519).
+- Consumers: `dependabot-corekit` warns while it enables auto-merge with the
+  default `GITHUB_TOKEN`, because that merge starts no push CI run on the
+  default branch; `docs/consumer-dependabot.md` shows how to pass a GitHub App
+  installation token instead (#521).
+- CI: CodeQL actions 4.39.5.
+
 ## v0.28.2 — 2026-11-28
 
 - Swift design kit: iOS type roles keep the shared scale again

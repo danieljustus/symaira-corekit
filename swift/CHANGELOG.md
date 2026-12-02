@@ -11,6 +11,47 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Added
+- `SymairaCardSection(title:footer:content:)` (#520, E30 C, FORM-1): heading,
+  one `.symairaCard()` with `SymairaFormRow`/`SymairaFormDivider` rows and an
+  optional caption footer, for a page's scroll view. Initializers take a
+  `LocalizedStringKey` or already-resolved strings.
+- `.symairaToolbarItem()` (#530, ACTION-5): marks a `ToolbarItem` whose bar
+  draws the capsule itself; `.primary`, `.secondary` and `.destructive` then
+  render a label-only button (ink or `critical`, press feedback) and `.toolbar`
+  a plain one, instead of a second capsule inside the system one. No effect on
+  macOS and tvOS window toolbars.
+- `SymairaTypography.reading` / `.readingEmphasized` as `.symairaText(.reading)`
+  (#531, TYPE-1): Figtree 16 / 450 and 16 / 600, line height 1.5, Dynamic Type
+  following `.body`.
+- `SymairaTextFieldStyle.symaira(focus:)` (#522, FORM-2): the style owns the
+  field's `@FocusState` binding, applies the single `.focused()` for it, and on
+  iOS focuses the field when the chrome is tapped. `.symaira(isFocused:)` stays
+  read-only; its owner is the host.
+- `gui-review.py` (#519): `// gui-review: allow RULE[,RULE] reason` on a
+  finding's line or the line above reports that finding as `info` under
+  `## allowed` instead of failing `--fail-on error`; a marker without a reason
+  or with an unknown rule id suppresses nothing and is a REVIEW-1 finding.
+
+### Changed
+- `SymairaFormSection` is a deprecated alias of `SymairaCardSection`; its
+  message names the native grouped `Form` for a sheet or Settings (E17) and
+  `SymairaCardSection` on a page (#520).
+- The `.symaira` text field chrome is the field's whole hit area
+  (`contentShape`), so a tap on the padding focuses the field on iOS (#522).
+
+### Fixed
+- `SymairaPage` no longer copies `symaira.page.toolbar` onto its controls
+  (#526): the toolbar is an accessibility container, so a Button or Menu inside
+  keeps its own identifier. `SymairaPageStateFrame` got the same fix, so
+  `symaira.page.state` no longer replaces `symaira.page.retry`.
+- iOS 26 and later: a `.secondary` sheet-toolbar button marked with
+  `.symairaToolbarItem()` no longer draws a second glass capsule inside the
+  navigation bar's capsule, nor `.primary` an ink capsule inside it (#530).
+- `gui-review.py` reports a `.symaira` field that also carries `.focused(` as
+  FORM-2 (#522): the style's own focus binding competed with the host's and
+  focus moves failed.
+
 ## [0.28.2] - 2026-11-28
 
 ### Changed
