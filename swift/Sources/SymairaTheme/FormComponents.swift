@@ -167,34 +167,48 @@ public struct SymairaTextField: View {
 
 // MARK: - Section scaffold
 
-/// A titled group of rows on an opaque shared content card.
+/// A titled group of rows on an opaque shared content card, for page content.
 ///
-/// Five client apps build their own settings scaffold. The differences between
-/// them are accidental — heading size, gap above the card, whether a footer is
-/// muted — and they are exactly what makes the apps look unrelated.
-@available(
-    *, deprecated,
-    message: "Use Form { Section { ... } }.formStyle(.grouped) with native fields, E17 (UI catalog 2026-11-25)."
-)
-public struct SymairaFormSection<Content: View>: View {
-    private let title: String?
-    private let footer: String?
+/// Use it where a page shows a list of labelled rows as one card (UI catalog E30, variant C):
+/// a heading, one `.symairaCard()` holding ``SymairaFormRow``/``SymairaFormDivider`` children
+/// and an optional caption footer. The card lives in the page's scroll view, so it must not
+/// scroll itself (LAYOUT-5).
+///
+/// Forms and settings are different: inside a sheet or a Settings window build the native
+/// `Form { Section { … } }.formStyle(.grouped)` with native fields (E17, FORM-1). Nested in a
+/// page's scroll view a self-scrolling `Form` collapses the rows to zero height.
+public struct SymairaCardSection<Content: View>: View {
+    private let title: Text?
+    private let footer: Text?
     private let content: Content
 
+    /// A section whose heading and footer resolve through the shared string tables.
     public init(
-        _ title: String? = nil,
-        footer: String? = nil,
+        _ title: LocalizedStringKey? = nil,
+        footer: LocalizedStringKey? = nil,
         @ViewBuilder content: () -> Content
     ) {
-        self.title = title
-        self.footer = footer
+        self.title = title.map { Text($0) }
+        self.footer = footer.map { Text($0) }
+        self.content = content()
+    }
+
+    /// A section with already-resolved strings, shown verbatim (for example localized strings).
+    @_disfavoredOverload
+    public init<S: StringProtocol>(
+        _ title: S? = nil,
+        footer: S? = nil,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.title = title.map { Text($0) }
+        self.footer = footer.map { Text($0) }
         self.content = content()
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: SymairaSpacing.small) {
             if let title {
-                Text(title)
+                title
                     .symairaText(.sectionLabel)
                     .accessibilityAddTraits(.isHeader)
                     .topoProtected()
@@ -208,12 +222,41 @@ public struct SymairaFormSection<Content: View>: View {
             .topoProtected(hill: true)
 
             if let footer {
-                Text(footer)
+                footer
                     .symairaText(.caption)
                     .fixedSize(horizontal: false, vertical: true)
                     .topoProtected()
             }
         }
+    }
+}
+
+/// Deprecated alias of ``SymairaCardSection`` for existing call sites.
+///
+/// Keep using it only where a page section cannot move yet; new code uses
+/// ``SymairaCardSection`` on a page and the native grouped `Form` in a sheet or
+/// Settings (FORM-1). Five client apps built their own settings scaffold. The
+/// differences between them are accidental — heading size, gap above the card,
+/// whether a footer is muted — and they are exactly what makes the apps look
+/// unrelated.
+@available(
+    *, deprecated,
+    message:
+        "In a sheet or Settings use Form { Section { … } }.formStyle(.grouped) with native fields, E17; a titled card of rows on a page uses SymairaCardSection, E30 (UI catalog 2026-11-25)."
+)
+public struct SymairaFormSection<Content: View>: View {
+    private let section: SymairaCardSection<Content>
+
+    public init(
+        _ title: String? = nil,
+        footer: String? = nil,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.section = SymairaCardSection(title, footer: footer, content: content)
+    }
+
+    public var body: some View {
+        section
     }
 }
 
@@ -278,7 +321,7 @@ extension SymairaFormRow where Trailing == EmptyView {
     }
 }
 
-/// Hairline between rows of a ``SymairaFormSection``.
+/// Hairline between rows of a ``SymairaCardSection``.
 public struct SymairaFormDivider: View {
     @Environment(\.colorScheme) private var colorScheme
 

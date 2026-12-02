@@ -94,7 +94,11 @@ behavior change worth confirming.
   `SymairaSheetScaffold`, `SymairaStatTile`); each deprecation message names
   the replacement, and `gui-review.py` NATIVE-1 reports remaining uses. They
   still compile, so builds that treat warnings as errors need the migration
-  first. Check screens that relied on the blue `SymairaTone.informative` hue:
+  first. `SymairaFormSection` was only wrong as a *form*: a titled group of
+  card rows on a page stays a card and is `SymairaCardSection` in later
+  releases (E30, FORM-1) — do not follow the message into nesting a `Form`
+  inside a page's scroll view (LAYOUT-5). Check screens that relied on the
+  blue `SymairaTone.informative` hue:
   it now renders like `.neutral`. `SymairaNotice` defaults to `.neutral`.
 - **Rust consumers:** CoreKit builds with Rust 1.100.0 (`rust-toolchain.toml`);
   1.98.0 has a trait-object vtable miscompilation, so consumers should move

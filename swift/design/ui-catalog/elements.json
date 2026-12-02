@@ -1270,7 +1270,7 @@
      "id": "C",
      "title": "Symaira-Kartenzeilen",
      "kind": "symaira",
-     "code": "VStack { rows }.symairaCard()"
+     "code": "SymairaCardSection(title:footer:) { SymairaFormRow … }"
     }
    ],
    "web": [

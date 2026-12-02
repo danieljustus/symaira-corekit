@@ -184,6 +184,43 @@ final class FormComponentsTests: XCTestCase {
         ThemeRenderHost.render(section)
     }
 
+    /// E30 C / FORM-1: the non-deprecated page section around card rows (#520).
+    func testCardSectionHostsRowsInOneCard() {
+        let section = SymairaCardSection("Storage", footer: "Kept on this Mac.") {
+            SymairaFormRow("Model", description: "Used for search.") { Text("On") }
+            SymairaFormDivider()
+            SymairaFormRow("Interval") { Text("15 min") }
+        }
+        ThemeRenderHost.render(section)
+    }
+
+    func testCardSectionWorksWithoutTitleOrFooter() {
+        let section = SymairaCardSection {
+            SymairaFormRow("Model") { Text("On") }
+        }
+        ThemeRenderHost.render(section)
+    }
+
+    /// Both initializer families stay usable: resolved `String`s and `LocalizedStringKey` literals.
+    func testCardSectionAcceptsResolvedAndLocalizedStrings() {
+        let title: String = "Storage"
+        let footer: String = "Kept on this Mac."
+        ThemeRenderHost.render(SymairaCardSection(title, footer: footer) { Text("row") })
+        let key = LocalizedStringKey("Storage")
+        let footKey = LocalizedStringKey("Kept on this Mac.")
+        ThemeRenderHost.render(SymairaCardSection(key, footer: footKey) { Text("row") })
+    }
+
+    /// The heading and the footer are real views: without them the section is only the card.
+    func testCardSectionReservesHeightForHeadingAndFooter() throws {
+        let cardOnly = try height(SymairaCardSection { Text("row").frame(height: 44) })
+        let titled = try height(SymairaCardSection("Storage") { Text("row").frame(height: 44) })
+        let withFooter = try height(
+            SymairaCardSection("Storage", footer: "Kept on this Mac.") { Text("row").frame(height: 44) })
+        XCTAssertGreaterThan(titled, cardOnly)
+        XCTAssertGreaterThan(withFooter, titled)
+    }
+
     func testFormRowSupportsALabelOnlyVariant() {
         let row = SymairaFormRow("Model", description: "Used for search.")
         ThemeRenderHost.render(row)
@@ -285,6 +322,16 @@ final class FormComponentsTests: XCTestCase {
         let light = Set(tones.map { $0.foreground(for: .light) })
         XCTAssertEqual(dark.count, tones.count)
         XCTAssertEqual(light.count, tones.count)
+    }
+
+    private func height(_ view: some View) throws -> CGFloat {
+        let renderer = ImageRenderer(content: view)
+        renderer.proposedSize = ProposedViewSize(width: 320, height: nil)
+        #if os(macOS)
+        return try XCTUnwrap(renderer.nsImage).size.height
+        #else
+        return try XCTUnwrap(renderer.uiImage).size.height
+        #endif
     }
 
     /// Liquid Topography has no informational hue (#505): `.informative` is neutral.

@@ -10,7 +10,7 @@ import AppKit
 final class SharedUIAdoptionTests: XCTestCase {
     func testFormAndNoticeSurfacesAreOpaqueInBothAppearances() throws {
         for scheme in [ColorScheme.light, .dark] {
-            let section = SymairaFormSection {
+            let section = SymairaCardSection {
                 Color.clear.frame(height: 80)
             }.frame(width: 320)
             let notice = SymairaNotice(message: "Example status", tone: .critical)

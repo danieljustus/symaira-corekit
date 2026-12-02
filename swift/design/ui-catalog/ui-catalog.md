@@ -73,7 +73,7 @@ Spalten: **Apple** / **Web** = gewählte Variante (`Out` = Element wird nicht ge
 ## Folgen für SymairaTheme (CoreKit)
 
 Bleiben Symaira-Komponente:
-- `symairaButtonStyle(.primary)` (E01); `.secondary` (E02) behält die Symaira-Geometrie, ist seit 2026-11-26 aber natives Liquid Glass; `SymairaTextFieldStyle` (E13, E14), `.symairaCard()` (E16, E18, E30, E32), `SymairaNotice` (E20), `SymairaEmptyState` (E23), `SymairaWorkspace` + `SymairaNavigationButton` (E27), `SymairaFormRow`/`SymairaFormDivider` nur noch als Kartenzeile (E30).
+- `symairaButtonStyle(.primary)` (E01); `.secondary` (E02) behält die Symaira-Geometrie, ist seit 2026-11-26 aber natives Liquid Glass; `SymairaTextFieldStyle` (E13, E14), `.symairaCard()` (E16, E18, E30, E32), `SymairaNotice` (E20), `SymairaEmptyState` (E23), `SymairaWorkspace` + `SymairaNavigationButton` (E27), `SymairaFormRow`/`SymairaFormDivider` nur noch als Kartenzeile (E30), `SymairaCardSection` als betitelte Gruppe solcher Kartenzeilen auf einer Seite (E30).
 
 Werden durch native Controls ersetzt (deprecaten, nicht sofort löschen):
 - ~~`SymairaSegmentedControl` → `Picker(.segmented)`~~ (E07, am 2026-11-26 zurückgenommen: `SymairaSegmentedControl` bleibt als dünne Hülle um den nativen Picker mit Tint und 36 pt); Tabs → `TabView` (E28)
@@ -81,7 +81,7 @@ Werden durch native Controls ersetzt (deprecaten, nicht sofort löschen):
 - `SymairaFilterMenu` → `Picker(.menu)` (E06, E09)
 - `SymairaIconButton` → `Button` + `.glass` + `.buttonBorderShape(.circle)` (E04), Symbol als `Image(symairaIcon:)` im Label (`Label(_:symairaIcon:)` bleibt im Glass-Button leer, #510); Toolbar-Gruppen → `GlassEffectContainer` (E05)
 - `SymairaProgressStyle` → `ProgressView(value:)` (E19); `SymairaLoadingState` → `ProgressView("…")` (E24)
-- `SymairaFormSection` als Formular → `Form { Section }.formStyle(.grouped)` (E17)
+- `SymairaFormSection` als Formular → `Form { Section }.formStyle(.grouped)` (E17); betitelte Kartenzeilen auf einer Seite → `SymairaCardSection` (E30)
 - `SymairaSheetScaffold` → `.sheet` + `NavigationStack` + Toolbar-Rollen (E26); Bestätigung → `.alert` (E25)
 - `SymairaAppearancePicker` → `Picker(.segmented)` (E29)
 - `SymairaStatTile` → `Gauge` mit Wert (E33); `SymairaStatusLabel` → Punkt + Text (E22); `SymairaBadge` → Kapsel mit Tint (E21)

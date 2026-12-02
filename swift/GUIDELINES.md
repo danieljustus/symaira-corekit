@@ -226,7 +226,10 @@ Six lines, kept in the pull request or issue:
 - **FORM-1** Build forms and settings from the native
   `Form { Section { … } }.formStyle(.grouped)` with `LabeledContent`, `Toggle`,
   `Picker` and native fields. `SymairaFormRow` and `SymairaFormDivider` remain
-  for list rows inside a `.symairaCard()` (UI catalog E30), not for forms.
+  for list rows inside a `.symairaCard()` (UI catalog E30), not for forms; a
+  titled group of such rows on a page is `SymairaCardSection(title:footer:)`.
+  Never nest a `Form` in a page's scroll view: it scrolls itself and the rows
+  collapse to zero height (LAYOUT-5).
 - **FORM-2** Inside a `Form`, fields are native. Outside a form (search bar,
   inline field on a card) a field uses `.textFieldStyle(.symaira)`, which
   shows a 2 pt focus ring automatically. The label names the field; the
