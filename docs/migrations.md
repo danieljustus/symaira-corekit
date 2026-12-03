@@ -10,6 +10,29 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## v0.29.0
+
+- **Swift consumers:** new `SymairaCardSection(title:footer:content:)` for a
+  titled card of `SymairaFormRow`s on a page; `SymairaFormSection` is a
+  deprecated alias, so replace it there (a sheet or Settings keeps the native
+  grouped `Form`). Mark sheet and navigation-bar toolbar buttons with
+  `.symairaToolbarItem()` on iOS to drop the second capsule; without the marker
+  the old double ring stays. New `reading` / `readingEmphasized` type roles for
+  long-form text. `SymairaTextFieldStyle` can own the focus binding through
+  `.symaira(focus:)`; remove a second `.focused()` on a `.symaira` field
+  (`gui-review.py` now reports it as FORM-2). Check UI tests that found toolbar
+  controls by label: `SymairaPage` no longer overwrites their identifiers with
+  `symaira.page.toolbar`. `SymairaPageEmpty` grows with a long message, so an
+  empty page can be taller than the loading and error states.
+- **Swift tooling:** `// gui-review: allow RULE reason` keeps an accepted finding
+  visible as `info` without failing `--fail-on error`.
+- **Rust consumers:** the toolchain pin is Rust 1.100.1, and `symaira-core-fs`
+  pins `nix = "=0.32.0"` on Unix. A consumer that depends on nix itself and
+  denies duplicate versions must move to nix 0.32.0 together with this pin.
+- **Dependabot consumers:** the `dependabot-corekit` action warns while it
+  enables auto-merge with `GITHUB_TOKEN`; see `docs/consumer-dependabot.md` for
+  the GitHub App token that gives merged heads a push CI run.
+
 ## v0.28.2
 
 - **Swift consumers:** iOS text is smaller than in v0.28.1: body 13.5 pt

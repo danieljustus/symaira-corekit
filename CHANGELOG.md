@@ -4,6 +4,8 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+## v0.29.0 — 2026-12-03
+
 - Swift design kit: `SymairaCardSection(title:footer:content:)` is the
   non-deprecated section for a titled card of `SymairaFormRow`s on a page
   (E30 C, FORM-1). `SymairaFormSection` stays as a deprecated alias and its

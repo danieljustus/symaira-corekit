@@ -11,6 +11,8 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+## [0.29.0] - 2026-12-03
+
 ### Added
 - `SymairaCardSection(title:footer:content:)` (#520, E30 C, FORM-1): heading,
   one `.symairaCard()` with `SymairaFormRow`/`SymairaFormDivider` rows and an
