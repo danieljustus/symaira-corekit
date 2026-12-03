@@ -107,10 +107,10 @@
     },
     {
       "repo": "danieljustus/symaira-eraseme",
-      "checkout_commit": "61a8afefdcfb26fe993f00c437175edd0421a556",
+      "checkout_commit": "c2606c3fecb2b123feac25770703bc1eaa128c4d",
       "consumer_release": {
-        "tag": "v0.21.0",
-        "commit": "61a8afefdcfb26fe993f00c437175edd0421a556"
+        "tag": "v0.22.0",
+        "commit": "c2606c3fecb2b123feac25770703bc1eaa128c4d"
       },
       "go_status": "retired",
       "pins": [],
@@ -137,13 +137,13 @@
             "status": "verified",
             "report": "evidence/standalone.json",
             "artifact": "evidence/artifact/symeraseme",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/Volumes/1TB_NVMe_SN850X/Dev/Symaira_Dev/builds/symaira-eraseme/.worktrees/sweep/tmp/ev-home-mgxtejhz ./evidence/artifact/symeraseme version",
+            "command": "env -i PATH=/usr/bin:/bin HOME=/var/folders/7v/7bpq0fjn44lflpxdylsx8qs40000gn/T/ev-home-j1tsec3a ./evidence/artifact/symeraseme version",
             "result": {
               "exit_code": 0,
-              "stdout": "symeraseme 0.21.0\n",
+              "stdout": "symeraseme 0.22.0\n",
               "stderr": ""
             },
-            "report_sha256": "a81587e99ec1c535ee25d668caf027456eedffeaf9b87ed1459cf6e8c113c90e"
+            "report_sha256": "a9e5287eab9bfa241057beee2f81de4c6fe05e3a1af2ae666faaea380c59e2f9"
           }
         }
       }
