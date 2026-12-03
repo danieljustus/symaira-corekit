@@ -67,7 +67,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.x"
       - name: Verify vendored brand assets
         run: python scripts/verify-brand-assets.py
       - name: Install pinned Rust toolchain
@@ -125,7 +125,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.x"
       - name: Validate fixture metadata
         run: python docs/rust-port/validate.py
       - name: Verify canonical consumer workspace and adoption controls
@@ -287,7 +287,7 @@ jobs:
       - name: Python for frozen MCP differential
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.x"
       - name: Run frozen MCP corpus and intended-assertion negative control
         run: make mcp-differential
   rust-mcpcfg:
@@ -318,7 +318,7 @@ jobs:
       - name: Python for frozen MCP config differential
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.x"
       - name: Run MCP config differential corpus
         run: python scripts/rust-port/mcpcfg-differential.py --check
       - name: Verify process-capture integrity, identity and Go-free replay
@@ -346,7 +346,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.x"
       - name: Install pinned Rust toolchain
         shell: bash
         run: rustup toolchain install
@@ -389,7 +389,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14"
+          python-version: "3.x"
       - name: Install pinned Rust toolchain
         shell: bash
         run: rustup toolchain install
@@ -527,7 +527,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.x"
       - name: Install pinned Rust toolchain
         shell: bash
         run: rustup toolchain install

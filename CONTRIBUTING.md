@@ -3,8 +3,9 @@
 ## Development setup
 
 Requirements: the Rust toolchain pinned in `rust-toolchain.toml` and Python 3.12
-or newer for the contract harness. No Go toolchain is needed on `main`; the Go
-library was retired after v0.18.3 ([ADR 0005](docs/adr/0005-go-library-retirement.md)).
+or newer for the contract harness; CI runs the latest stable Python 3.x. No Go
+toolchain is needed on `main`; the Go library was retired after v0.18.3
+([ADR 0005](docs/adr/0005-go-library-retirement.md)).
 
 ```sh
 make build    # cargo build --workspace --all-targets --locked

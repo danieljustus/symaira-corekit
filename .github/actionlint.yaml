@@ -2,3 +2,5 @@ self-hosted-runner:
   labels:
     - mac-mini
     - macbook-corekit
+    # GitHub-hosted Xcode 27 image (GA 2026-11-23), not yet known to actionlint 1.7.12
+    - xcode-27
