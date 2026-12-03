@@ -28,15 +28,15 @@
       ]
     },
     "candidate": {
-      "head_before": "ad7008662b69c33527d8bc65057a606f4c114700",
-      "head_after": "ad7008662b69c33527d8bc65057a606f4c114700",
+      "head_before": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
+      "head_after": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
       "clean_before": true,
       "clean_after": true,
       "go_helper_sha256": "c4f72bf9ad241759aae097756103baa820e7ed8210a956e2efa4b645ac97734d",
       "files": [
         {
           "path": "candidate/Cargo.lock#dependency-closure",
-          "sha256": "43377b2d956a719f09b6ed495aa36dc4e93ef108977f4d31c1fcd78c7d3e3fbc"
+          "sha256": "5f3fb98f10460bb6e3eb90ca8cd7f837e62224b0b6bb020e60f9cab7c3286120"
         },
         {
           "path": "candidate/Cargo.toml",
@@ -48,7 +48,7 @@
         },
         {
           "path": "candidate/rust-toolchain.toml",
-          "sha256": "6b1cf8341d9a08d76c6deb1e9df90a0b208d0ef0d00ee05e0173e9cd4f0f425d"
+          "sha256": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
         },
         {
           "path": "candidate/rust/symaira-core-config/Cargo.toml",
@@ -76,7 +76,7 @@
         },
         {
           "path": "candidate/rust/symaira-core-fs/Cargo.toml",
-          "sha256": "83ce22ce575782b3d2fbf899c87bd782a334e351b3c35bed266a216dfe34fc37"
+          "sha256": "899f5fe9960994a6cce4a48a3fbc65904b3a066a8346f7355b1a81b00b485169"
         },
         {
           "path": "candidate/rust/symaira-core-fs/src/lib.rs",
@@ -347,18 +347,18 @@
       "goarch": "arm64",
       "binary_sha256": "a1c83801d1756c3eca78366c6b585f2c21c20694fb1c7eb92c446a0580420412",
       "goroot_label": "installed-go-sdk",
-      "probe_binary_sha256": "20a84661a1e1c63ed2fc21f3d31404e524bce66eff8444e91aa7d09cb2a40359",
+      "probe_binary_sha256": "e9d66c940e576b3bf610fb945d00f460e4609478245266548d46471f929a3065",
       "gomodcache_policy": "existing-cache-offline-read-only",
       "sdk_sha256": "928c840eaa0bd68aa3230675ebdc0d5816b9ffac3308ccd5bb90aa1f70225cc7",
-      "modules_sha256": "754e57e0f3f6e558f316cf69ccdf5cba01bc15fd5bda67a08d2f00805ed76109"
+      "modules_sha256": "0206ad35ca21d889648a850adafc03635315cf1953499840ebc86cf20e1c5a66"
     },
     "inputs": {
-      "before_sha256": "3f89c0d29db31ac2357dbe5a94a22afdae0ef8cee9f375965f38f2ce19d242b3",
-      "after_sha256": "3f89c0d29db31ac2357dbe5a94a22afdae0ef8cee9f375965f38f2ce19d242b3",
+      "before_sha256": "f67dfc67e53ee6518bf0b1c59fe229db1614360eec9f9a880a555e0622af0d9e",
+      "after_sha256": "f67dfc67e53ee6518bf0b1c59fe229db1614360eec9f9a880a555e0622af0d9e",
       "files": [
         {
           "path": "candidate/Cargo.lock#dependency-closure",
-          "sha256": "43377b2d956a719f09b6ed495aa36dc4e93ef108977f4d31c1fcd78c7d3e3fbc"
+          "sha256": "5f3fb98f10460bb6e3eb90ca8cd7f837e62224b0b6bb020e60f9cab7c3286120"
         },
         {
           "path": "candidate/Cargo.toml",
@@ -370,7 +370,7 @@
         },
         {
           "path": "candidate/rust-toolchain.toml",
-          "sha256": "6b1cf8341d9a08d76c6deb1e9df90a0b208d0ef0d00ee05e0173e9cd4f0f425d"
+          "sha256": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
         },
         {
           "path": "candidate/rust/symaira-core-config/Cargo.toml",
@@ -398,7 +398,7 @@
         },
         {
           "path": "candidate/rust/symaira-core-fs/Cargo.toml",
-          "sha256": "83ce22ce575782b3d2fbf899c87bd782a334e351b3c35bed266a216dfe34fc37"
+          "sha256": "899f5fe9960994a6cce4a48a3fbc65904b3a066a8346f7355b1a81b00b485169"
         },
         {
           "path": "candidate/rust/symaira-core-fs/src/lib.rs",
@@ -658,7 +658,7 @@
         },
         {
           "path": "modules/current-helper/effective.mod",
-          "sha256": "aa3fe271fab3f770f0b5754c0896bafe5bc5eace22e9cb55094be8928a9b9db4"
+          "sha256": "0d547e819b447b202f150a0e2cbce607721104ea4dd7b482a7a9048ce5f779a5"
         },
         {
           "path": "modules/current-helper/effective.sum",
@@ -5270,9 +5270,9 @@
         }
       ],
       "groups": {
-        "candidate": "b1013d4414ef42fa39238f3ac320866b6b0c5a8e45af79111614cbd82cbb6e14",
+        "candidate": "e86cd1f5676a520fe8ed1cd0d46a9a723b96a25105ad4e91be35ee850bf0ff9e",
         "oracle": "273e75cbde11d942819412b1ecd94498e4903bf154f2825e907d5eb7e4b6484b",
-        "modules": "754e57e0f3f6e558f316cf69ccdf5cba01bc15fd5bda67a08d2f00805ed76109",
+        "modules": "0206ad35ca21d889648a850adafc03635315cf1953499840ebc86cf20e1c5a66",
         "sdk": "928c840eaa0bd68aa3230675ebdc0d5816b9ffac3308ccd5bb90aa1f70225cc7"
       }
     },
@@ -5285,7 +5285,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 41,
         "stderr_bytes": 0,
-        "stdout_sha256": "3d06ecdc6ef2d019247d90bd3e4d6c56be3a97f84c4e87aa6f534c48f0c11a5a",
+        "stdout_sha256": "cda233b5da8641c090cc856ba471bf97dddb1bf1de54e4183aa677222aed60a4",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5349,9 +5349,9 @@
         "timed_out": false,
         "output_exceeded": false,
         "cleanup_verified": true,
-        "stdout_bytes": 93,
+        "stdout_bytes": 46,
         "stderr_bytes": 0,
-        "stdout_sha256": "bd3a8eeaeb1d35bfcdb92da533a5982ba7a7a182d1de4b597eb3a02c3256fc30",
+        "stdout_sha256": "adaab1d04d0a86f4886c5a19e02a75a7407b6176a37b0b37a87477cd0a1d0260",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5360,9 +5360,9 @@
         "timed_out": false,
         "output_exceeded": false,
         "cleanup_verified": true,
-        "stdout_bytes": 46,
+        "stdout_bytes": 93,
         "stderr_bytes": 0,
-        "stdout_sha256": "adaab1d04d0a86f4886c5a19e02a75a7407b6176a37b0b37a87477cd0a1d0260",
+        "stdout_sha256": "bd3a8eeaeb1d35bfcdb92da533a5982ba7a7a182d1de4b597eb3a02c3256fc30",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5395,7 +5395,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 35651,
         "stderr_bytes": 0,
-        "stdout_sha256": "7f289e239d97b57fd22d05175c763f6695266dfe23ddf8c5ce5cae2857016ea4",
+        "stdout_sha256": "009fb2a328a8fa2817f2e628c1bba94c00cc75e5870e8f0bb1e382e9d54bc82f",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5450,7 +5450,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 35651,
         "stderr_bytes": 0,
-        "stdout_sha256": "7f289e239d97b57fd22d05175c763f6695266dfe23ddf8c5ce5cae2857016ea4",
+        "stdout_sha256": "009fb2a328a8fa2817f2e628c1bba94c00cc75e5870e8f0bb1e382e9d54bc82f",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5472,7 +5472,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 41,
         "stderr_bytes": 0,
-        "stdout_sha256": "3d06ecdc6ef2d019247d90bd3e4d6c56be3a97f84c4e87aa6f534c48f0c11a5a",
+        "stdout_sha256": "cda233b5da8641c090cc856ba471bf97dddb1bf1de54e4183aa677222aed60a4",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {

@@ -28,15 +28,15 @@
       ]
     },
     "candidate": {
-      "head_before": "ad7008662b69c33527d8bc65057a606f4c114700",
-      "head_after": "ad7008662b69c33527d8bc65057a606f4c114700",
+      "head_before": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
+      "head_after": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
       "clean_before": true,
       "clean_after": true,
       "go_helper_sha256": "c4f72bf9ad241759aae097756103baa820e7ed8210a956e2efa4b645ac97734d",
       "files": [
         {
           "path": "candidate/Cargo.lock#dependency-closure",
-          "sha256": "43377b2d956a719f09b6ed495aa36dc4e93ef108977f4d31c1fcd78c7d3e3fbc"
+          "sha256": "5f3fb98f10460bb6e3eb90ca8cd7f837e62224b0b6bb020e60f9cab7c3286120"
         },
         {
           "path": "candidate/Cargo.toml",
@@ -48,7 +48,7 @@
         },
         {
           "path": "candidate/rust-toolchain.toml",
-          "sha256": "6b1cf8341d9a08d76c6deb1e9df90a0b208d0ef0d00ee05e0173e9cd4f0f425d"
+          "sha256": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
         },
         {
           "path": "candidate/rust/symaira-core-config/Cargo.toml",
@@ -76,7 +76,7 @@
         },
         {
           "path": "candidate/rust/symaira-core-fs/Cargo.toml",
-          "sha256": "83ce22ce575782b3d2fbf899c87bd782a334e351b3c35bed266a216dfe34fc37"
+          "sha256": "899f5fe9960994a6cce4a48a3fbc65904b3a066a8346f7355b1a81b00b485169"
         },
         {
           "path": "candidate/rust/symaira-core-fs/src/lib.rs",
@@ -347,18 +347,18 @@
       "goarch": "amd64",
       "binary_sha256": "29e6e0b8be61beb1489ceae62b304343566de8a1dc700af74bde7aeb9c80ad45",
       "goroot_label": "installed-go-sdk",
-      "probe_binary_sha256": "0055afa933adc6b1e6be29d2fc6732c840f3674cf892b3b0c9902cd53c280462",
+      "probe_binary_sha256": "fd5f069c9bc484058e60d5a24fd1eaa4d76b0d5314a523627b3516c5ab6fa90b",
       "gomodcache_policy": "existing-cache-offline-read-only",
       "sdk_sha256": "5b54db2855c64f9181b9e762eb14fb9dff6ffacd86e67dce8fccab10381a9d67",
-      "modules_sha256": "f678f104b6db22bf435dc305a2654d2e6df2a1c06078dc238a9e1259bb769cf0"
+      "modules_sha256": "cc7fc40cd3e6d3c9e34a232b528a740b04e8e300d9372b853c53a10086b7bd8e"
     },
     "inputs": {
-      "before_sha256": "e50befb58a15a257e4148ccf3b6725f4cf4326bc7135c777c06fa4f3e3057796",
-      "after_sha256": "e50befb58a15a257e4148ccf3b6725f4cf4326bc7135c777c06fa4f3e3057796",
+      "before_sha256": "cd48b72a4daaa38d4d332dbfbebed163d65f4aa18d7cc532216e6f1dbc04b366",
+      "after_sha256": "cd48b72a4daaa38d4d332dbfbebed163d65f4aa18d7cc532216e6f1dbc04b366",
       "files": [
         {
           "path": "candidate/Cargo.lock#dependency-closure",
-          "sha256": "43377b2d956a719f09b6ed495aa36dc4e93ef108977f4d31c1fcd78c7d3e3fbc"
+          "sha256": "5f3fb98f10460bb6e3eb90ca8cd7f837e62224b0b6bb020e60f9cab7c3286120"
         },
         {
           "path": "candidate/Cargo.toml",
@@ -370,7 +370,7 @@
         },
         {
           "path": "candidate/rust-toolchain.toml",
-          "sha256": "6b1cf8341d9a08d76c6deb1e9df90a0b208d0ef0d00ee05e0173e9cd4f0f425d"
+          "sha256": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
         },
         {
           "path": "candidate/rust/symaira-core-config/Cargo.toml",
@@ -398,7 +398,7 @@
         },
         {
           "path": "candidate/rust/symaira-core-fs/Cargo.toml",
-          "sha256": "83ce22ce575782b3d2fbf899c87bd782a334e351b3c35bed266a216dfe34fc37"
+          "sha256": "899f5fe9960994a6cce4a48a3fbc65904b3a066a8346f7355b1a81b00b485169"
         },
         {
           "path": "candidate/rust/symaira-core-fs/src/lib.rs",
@@ -658,7 +658,7 @@
         },
         {
           "path": "modules/current-helper/effective.mod",
-          "sha256": "af6423522bfa6450f4ae4b0466026c43edd64579cf3d322165f960cc45962590"
+          "sha256": "9c060390d0dca31fe8b9712502273cacd1cf146b08c992e3106e962e21707b86"
         },
         {
           "path": "modules/current-helper/effective.sum",
@@ -5510,9 +5510,9 @@
         }
       ],
       "groups": {
-        "candidate": "b1013d4414ef42fa39238f3ac320866b6b0c5a8e45af79111614cbd82cbb6e14",
+        "candidate": "e86cd1f5676a520fe8ed1cd0d46a9a723b96a25105ad4e91be35ee850bf0ff9e",
         "oracle": "45d7026b1c25266b1cc11065ad284ce878fc45edd88fa4b53e3b8888672b4de1",
-        "modules": "f678f104b6db22bf435dc305a2654d2e6df2a1c06078dc238a9e1259bb769cf0",
+        "modules": "cc7fc40cd3e6d3c9e34a232b528a740b04e8e300d9372b853c53a10086b7bd8e",
         "sdk": "5b54db2855c64f9181b9e762eb14fb9dff6ffacd86e67dce8fccab10381a9d67"
       }
     },
@@ -5525,7 +5525,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 41,
         "stderr_bytes": 0,
-        "stdout_sha256": "3d06ecdc6ef2d019247d90bd3e4d6c56be3a97f84c4e87aa6f534c48f0c11a5a",
+        "stdout_sha256": "cda233b5da8641c090cc856ba471bf97dddb1bf1de54e4183aa677222aed60a4",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5578,9 +5578,9 @@
         "timed_out": false,
         "output_exceeded": false,
         "cleanup_verified": true,
-        "stdout_bytes": 35,
+        "stdout_bytes": 32,
         "stderr_bytes": 0,
-        "stdout_sha256": "bd7cc2b842d4430d75b2e69042a880d26e5aa63c12a558a12f9db721572c5a30",
+        "stdout_sha256": "058fc41f36af1ff69115b2bd237ebf769e90628e64a58c9dc171751384ffef72",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5600,24 +5600,13 @@
         "timed_out": false,
         "output_exceeded": false,
         "cleanup_verified": true,
-        "stdout_bytes": 32,
-        "stderr_bytes": 0,
-        "stdout_sha256": "058fc41f36af1ff69115b2bd237ebf769e90628e64a58c9dc171751384ffef72",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "id": "go-env-003",
-        "exit_code": 0,
-        "timed_out": false,
-        "output_exceeded": false,
-        "cleanup_verified": true,
         "stdout_bytes": 24,
         "stderr_bytes": 0,
         "stdout_sha256": "ad25f5b9db8480bc43317d173775483b57d93ee5a0e58367f3d7ad3a36d49fda",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
-        "id": "go-env-004",
+        "id": "go-env-003",
         "exit_code": 0,
         "timed_out": false,
         "output_exceeded": false,
@@ -5628,6 +5617,17 @@
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
+        "id": "go-env-004",
+        "exit_code": 0,
+        "timed_out": false,
+        "output_exceeded": false,
+        "cleanup_verified": true,
+        "stdout_bytes": 35,
+        "stderr_bytes": 0,
+        "stdout_sha256": "bd7cc2b842d4430d75b2e69042a880d26e5aa63c12a558a12f9db721572c5a30",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
         "id": "go-list-before",
         "exit_code": 0,
         "timed_out": false,
@@ -5635,7 +5635,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 35904,
         "stderr_bytes": 0,
-        "stdout_sha256": "bcc66f6b8dd3797a5a180b79ebaf3e349c590467dd5e2648550727ef48640246",
+        "stdout_sha256": "0d730f68192251c340ac66cc1f43ebad1e54e09bdced6d0d93d00132772ecb9f",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5690,7 +5690,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 35904,
         "stderr_bytes": 0,
-        "stdout_sha256": "bcc66f6b8dd3797a5a180b79ebaf3e349c590467dd5e2648550727ef48640246",
+        "stdout_sha256": "0d730f68192251c340ac66cc1f43ebad1e54e09bdced6d0d93d00132772ecb9f",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5712,7 +5712,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 41,
         "stderr_bytes": 0,
-        "stdout_sha256": "3d06ecdc6ef2d019247d90bd3e4d6c56be3a97f84c4e87aa6f534c48f0c11a5a",
+        "stdout_sha256": "cda233b5da8641c090cc856ba471bf97dddb1bf1de54e4183aa677222aed60a4",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {

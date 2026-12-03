@@ -21,6 +21,9 @@ on:
       - '!swift/**.md'
       - 'contracts/**'
       - '.github/workflows/swift.yml'
+  # Manual run on any ref, for example when a re-run of a self-hosted job stays
+  # stuck before it is queued and only a fresh run can produce the checks.
+  workflow_dispatch:
   schedule:
     - cron: '37 5 * * 1'  # weekly Monday 05:37 UTC — full suite incl. tests
 

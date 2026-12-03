@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "source_commit": "ad7008662b69c33527d8bc65057a606f4c114700",
+  "source_commit": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
   "oracle_commit": "f3d3eb79b9b1f31b4f973d2ed518a8292cedf588",
-  "capture_run": 45790832085,
-  "provenance_review": "docs/rust-port/evidence/frozen-reregistration-20261126-windows.json",
-  "registration_review": "docs/rust-port/evidence/frozen-reregistration-20261126-windows.json",
+  "capture_run": 46881338359,
+  "provenance_review": "docs/rust-port/evidence/frozen-reregistration-20261202.json",
+  "registration_review": "docs/rust-port/evidence/frozen-reregistration-20261202.json",
   "fixtures": [
     {
       "target": "darwin-arm64",
       "path": "darwin-arm64.json",
-      "sha256": "cf91336c7da45aad52e7a4622affec39e4ab86ec686848a33134f427f97f76a0",
+      "sha256": "a16deca154fa0873e25ce186f3323dcb5d0936b70b1efc47e4f0b43c255e9ef4",
       "case_count": 13,
       "path_control_count": 9
     },
     {
       "target": "linux-amd64",
       "path": "linux-amd64.json",
-      "sha256": "13cfe96608c014f9d17faceadebd85a453435d6f78dd8bc51655e64101056c3b",
+      "sha256": "38aeca76a1c460cac4914b18a95d3aa2693c5581430d14a6cac66fe106deb90f",
       "case_count": 13,
       "path_control_count": 9
     },
