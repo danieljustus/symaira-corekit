@@ -107,10 +107,10 @@
     },
     {
       "repo": "danieljustus/symaira-eraseme",
-      "checkout_commit": "c2606c3fecb2b123feac25770703bc1eaa128c4d",
+      "checkout_commit": "e6dcaae2b9b6b93d177336301a70501de1984945",
       "consumer_release": {
-        "tag": "v0.22.0",
-        "commit": "c2606c3fecb2b123feac25770703bc1eaa128c4d"
+        "tag": "v0.23.0",
+        "commit": "e6dcaae2b9b6b93d177336301a70501de1984945"
       },
       "go_status": "retired",
       "pins": [],
@@ -118,15 +118,15 @@
         "status": "git",
         "package": "symaira-core-version",
         "version": "0.0.0",
-        "revision": "8244ab337ca651047c3caa69f12e8429d6a40933",
-        "tag": "v0.28.2",
+        "revision": "a160393211422223199c494e8d219aaf1b4b41d1",
+        "tag": "v0.29.0",
         "manifest_paths": [
           "Cargo.toml",
           "crates/symeraseme-core/Cargo.toml"
         ],
         "release": {
-          "tag": "v0.28.2",
-          "commit": "8244ab337ca651047c3caa69f12e8429d6a40933"
+          "tag": "v0.29.0",
+          "commit": "a160393211422223199c494e8d219aaf1b4b41d1"
         },
         "release_source": "corekit",
         "registry": {
@@ -137,13 +137,13 @@
             "status": "verified",
             "report": "evidence/standalone.json",
             "artifact": "evidence/artifact/symeraseme",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/var/folders/7v/7bpq0fjn44lflpxdylsx8qs40000gn/T/ev-home-j1tsec3a ./evidence/artifact/symeraseme version",
+            "command": "env -i PATH=/usr/bin:/bin HOME=/var/folders/7v/7bpq0fjn44lflpxdylsx8qs40000gn/T/ev-home-8ku9yph3 ./evidence/artifact/symeraseme version",
             "result": {
               "exit_code": 0,
-              "stdout": "symeraseme 0.22.0\n",
+              "stdout": "symeraseme 0.23.0\n",
               "stderr": ""
             },
-            "report_sha256": "a9e5287eab9bfa241057beee2f81de4c6fe05e3a1af2ae666faaea380c59e2f9"
+            "report_sha256": "c03ac2087377a39645d6f4f8dcf900897e2089aeeff684dbe701a1aa8b2efc61"
           }
         }
       }
