@@ -7,6 +7,7 @@
 [![License](https://img.shields.io/github/license/danieljustus/symaira-corekit)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danieljustus/symaira-corekit/badge)](https://scorecard.dev/viewer/?uri=github.com/danieljustus/symaira-corekit)
 [![Dependency status](https://deps.rs/repo/github/danieljustus/symaira-corekit/status.svg)](https://deps.rs/repo/github/danieljustus/symaira-corekit)
+[![codecov](https://codecov.io/gh/danieljustus/symaira-corekit/graph/badge.svg)](https://codecov.io/gh/danieljustus/symaira-corekit)
 
 ![Symaira CoreKit social preview](docs/assets/social-preview.png)
 
