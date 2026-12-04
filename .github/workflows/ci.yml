@@ -520,6 +520,11 @@ jobs:
     if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # id-token is required only by the Codecov OIDC upload step below; the
+    # OpenSSF Scorecard token-permissions check reads the top-level block.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -555,6 +560,22 @@ jobs:
         run: echo "$CARGO_INSTALL_ROOT/bin" >> "$GITHUB_PATH"
       - name: Run complete Rust hardening gate
         run: make rust-hardening
+      # Coverage export reuses the profraw data written by `cargo llvm-cov
+      # --no-report` inside `make rust-hardening`; no second test run happens.
+      - name: Export Rust coverage (lcov)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: cargo llvm-cov report --lcov --output-path lcov.info
+        continue-on-error: true
+      - name: Upload Rust coverage to Codecov
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        continue-on-error: true
+        with:
+          use_oidc: true
+          files: lcov.info
+          disable_search: true
+          fail_ci_if_error: false
   rust-release-manifest:
     name: Rust release manifest
     needs: changes
