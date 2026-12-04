@@ -5,6 +5,7 @@
 [![CI](https://github.com/danieljustus/symaira-corekit/actions/workflows/ci.yml/badge.svg)](https://github.com/danieljustus/symaira-corekit/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/danieljustus/symaira-corekit)](https://github.com/danieljustus/symaira-corekit/releases)
 [![License](https://img.shields.io/github/license/danieljustus/symaira-corekit)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danieljustus/symaira-corekit/badge)](https://scorecard.dev/viewer/?uri=github.com/danieljustus/symaira-corekit)
 
 ![Symaira CoreKit social preview](docs/assets/social-preview.png)
 
