@@ -8,6 +8,8 @@
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/danieljustus/symaira-corekit/badge)](https://scorecard.dev/viewer/?uri=github.com/danieljustus/symaira-corekit)
 [![Dependency status](https://deps.rs/repo/github/danieljustus/symaira-corekit/status.svg)](https://deps.rs/repo/github/danieljustus/symaira-corekit)
 [![codecov](https://codecov.io/gh/danieljustus/symaira-corekit/graph/badge.svg)](https://codecov.io/gh/danieljustus/symaira-corekit)
+[![Swift versions](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fdanieljustus%2Fsymaira-corekit%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/danieljustus/symaira-corekit)
+[![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fdanieljustus%2Fsymaira-corekit%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/danieljustus/symaira-corekit)
 
 ![Symaira CoreKit social preview](docs/assets/social-preview.png)
 
