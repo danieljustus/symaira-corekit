@@ -21,7 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       full: ${{ steps.scope.outputs.full }}
-      test_matrix: ${{ steps.scope.outputs.test_matrix }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,23 +45,16 @@ jobs:
             done < "$RUNNER_TEMP/changed-paths"
           fi
           echo "full=$full" >> "$GITHUB_OUTPUT"
-          echo 'test_matrix=["ubuntu-latest","macos-26"]' >> "$GITHUB_OUTPUT"
   test:
     name: test (${{ matrix.os }})
     needs: changes
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(needs.changes.outputs.test_matrix) }}
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+        # The macOS leg runs in native-macos; `test (macos-26)` is its gate.
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -109,16 +101,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+        os: [ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -154,19 +139,12 @@ jobs:
     name: Rust foundation (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -206,20 +184,13 @@ jobs:
     name: Rust update signed-release acceptance (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -256,19 +227,12 @@ jobs:
     name: Rust MCP (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -294,19 +258,12 @@ jobs:
     name: Rust MCP config (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -327,19 +284,12 @@ jobs:
     name: Rust SQLite native (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -363,25 +313,18 @@ jobs:
     name: Rust RUST-003 native (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     env:
       GIT_CONFIG_COUNT: '1'
       GIT_CONFIG_KEY_0: core.autocrlf
       GIT_CONFIG_VALUE_0: 'false'
       FS_REPLAY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -493,19 +436,12 @@ jobs:
     name: Rust RUST-013 native (${{ matrix.os }})
     needs: changes
     if: needs.changes.outputs.full == 'true'
-    # matrix.os preserves legacy protected check names; see ADR 0003.
-    runs-on: ${{ matrix.os == 'macos-26' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26]
+        os: [ubuntu-latest]
     steps:
-      - name: Record native macOS runner identity
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          sw_vers
-          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install pinned Rust toolchain
         shell: bash
@@ -598,6 +534,235 @@ jobs:
           python3 -m unittest discover -s port/consumer -p 'test_*.py'
       - name: Verify release manifest, packages, provenance and SBOM
         run: python3 port/release/verify.py --dry-run
+  native-macos:
+    # One hosted macOS runner executes the macOS leg of every job above in
+    # sequence (#534). GitHub Free runs at most five hosted macOS jobs at a
+    # time across the whole account, and one runner per job queued nine per
+    # push in this workflow alone. Each step runs the commands of its Linux
+    # job; `!cancelled()` keeps later legs running after a failure, so one run
+    # reports every failing leg. Artifact names keep the legacy `macos-26`
+    # context (ADR 0003).
+    name: native macOS
+    needs: changes
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: 'false'
+      FS_REPLAY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - name: Record native macOS runner identity
+        shell: bash
+        run: |
+          sw_vers
+          test "$(uname -m)" = arm64
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14" # Darwin waitid(WNOWAIT) for owned process cleanup
+      - name: Install pinned Rust toolchain
+        shell: bash
+        run: rustup toolchain install
+      - name: "test: verify vendored brand assets"
+        if: ${{ !cancelled() }}
+        run: python scripts/verify-brand-assets.py
+      - name: "test: build"
+        if: ${{ !cancelled() }}
+        run: cargo build --workspace --all-targets --locked
+      - name: "test: test"
+        if: ${{ !cancelled() }}
+        run: cargo test --workspace --all-features --locked
+      - name: "test: MCP output order with serde_json/preserve_order"
+        if: ${{ !cancelled() }}
+        run: cargo test -p symaira-core-mcp --features serde_json/preserve_order --locked
+      - name: "port contract: validate fixture metadata"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: python docs/rust-port/validate.py
+      - name: "port contract: verify canonical consumer workspace and adoption controls"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: |
+          python -W error -m unittest discover -s scripts/rust-port -p test_workspace_root.py -v
+          python -W error -m unittest discover -s scripts/rust-port -p test_rust005.py -v
+      - name: "port contract: verify pinned oracle provenance"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: python scripts/rust-port/generate.py --check-source
+      - name: "port contract: verify retired Go sources resolve from the v0.18.3 anchor"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: python -m unittest discover -s scripts/rust-port -p test_retired_go.py -v
+      - name: "foundation: format"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: cargo fmt --all --check
+      - name: "foundation: check"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: cargo check --workspace --all-targets --all-features --locked
+      - name: "foundation: clippy"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: "foundation: foundation contract gate"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: make rust-foundation-contract
+      - name: "foundation: LLM provider contract gate"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: make rust-llm-contract
+      - name: "foundation: update contract gate"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: make rust-update-contract
+      - name: "foundation: retain bounded frozen contract output"
+        if: ${{ always() && needs.changes.outputs.full == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: frozen-contract-raw-macos-26-${{ github.event.pull_request.head.sha || github.sha }}
+          path: target/frozen-core-replay/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: "update: install pinned native acceptance tools"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo install cargo-nextest --version 0.9.143 --locked
+          python -m unittest discover -s scripts/rust-port -p test_cosign_installer.py
+          python scripts/rust-port/install-cosign.py --directory "$RUNNER_TEMP/corekit-cosign"
+      - name: "update: verify complete native update acceptance and real signed disposable Apply"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        timeout-minutes: 40
+        shell: bash
+        run: python scripts/rust-port/update-native-acceptance.py --report-dir "$RUNNER_TEMP/corekit-native-update"
+      - name: "update: retain source-bound native update evidence"
+        if: ${{ always() && needs.changes.outputs.full == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: update-native-macos-26-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            ${{ runner.temp }}/corekit-native-update
+            target/update-apply-native.json
+            target/cancellation-native.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: "MCP: install pinned fuzz toolchain"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        shell: bash
+        run: rustup toolchain install nightly-2026-09-03 --profile minimal
+      - name: "MCP: contract"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: make rust-mcp-contract
+      - name: "MCP: parser fuzz smoke"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: |
+          cargo install cargo-fuzz --version 0.13.2 --locked
+          make mcp-fuzz-smoke
+      - name: "MCP: frozen corpus and intended-assertion negative control"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: make mcp-differential
+      - name: "MCP config: contract"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: make rust-mcpcfg-contract
+      - name: "MCP config: differential corpus"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: python scripts/rust-port/mcpcfg-differential.py --check
+      - name: "MCP config: verify process-capture integrity, identity and Go-free replay"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: python -m unittest discover -s scripts/rust-port -p test_frozen_process_oracle.py
+      - name: "SQLite: tests and frozen source-bound replay"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --manifest-path "$GITHUB_WORKSPACE/Cargo.toml" -p symaira-core-sqlite --all-features --locked
+          cargo clippy --manifest-path "$GITHUB_WORKSPACE/Cargo.toml" -p symaira-core-sqlite --all-targets --all-features --locked -- -D warnings
+          # Live Go recapture was retired with the Go library (release/v0.18 only).
+          python -m unittest discover -s scripts/rust-port/sqlite -p 'test_*.py'
+          python scripts/rust-port/frozen_sqlite_replay.py
+      - name: "RUST-003: populate Rust dependencies before offline replay"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: cargo fetch --locked
+      - name: "RUST-003: run native frozen FS/SEC gate with executable Go and Git denials"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          python -B - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, sys, tempfile
+          sys.path.insert(0, "scripts/rust-port")
+          from bounded_oracle_process import run_checked
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "fs-frozen-native"
+          root.mkdir()
+          # Use the OS/private TMPDIR, not artifact storage: security tests must
+          # not inherit a group-writable volume ancestor from a report path.
+          scratch = pathlib.Path(tempfile.mkdtemp(prefix="fs-frozen-native-scratch-"))
+          (root / "scratch-path.json").write_text(json.dumps({"owned_scratch": str(scratch)}) + "\n", encoding="utf-8")
+          denied = root / "denied-tools"
+          denied.mkdir()
+          marker = root / "forbidden-tool-called"
+          source = denied / "blocked.rs"
+          source.write_text('fn main() { std::fs::write(' + json.dumps(marker.as_posix(), ensure_ascii=False) + ', b"invoked").unwrap(); std::process::exit(97); }\n', encoding="utf-8")
+          suffix = ".exe" if os.name == "nt" else ""
+          binary = denied / ("blocked" + suffix)
+          run_checked(["rustc", "--edition=2024", "--crate-name", "blocked_oracle", str(source), "-o", str(binary)], cwd=pathlib.Path.cwd(), env=dict(os.environ), timeout=120, artifact_dir=root / "denial-build", check=True)
+          for name in ("go", "git"):
+              executable = denied / (name + suffix)
+              shutil.copy2(binary, executable)
+              probe = run_checked([str(executable), "--version"], cwd=root, env=dict(os.environ), timeout=30, artifact_dir=root / (name + "-denial-control"), check=False)
+              assert probe.returncode == 97 and marker.read_bytes() == b"invoked"
+              marker.unlink()  # Only the positive control owns this sentinel.
+          env = dict(os.environ, PATH=str(denied) + os.pathsep + os.environ["PATH"], CARGO_NET_OFFLINE="true", RUSTUP_AUTO_INSTALL="0", TMPDIR=str(scratch), PYTHONDONTWRITEBYTECODE="1")
+          try:
+              gate = run_checked(["make", "rust-fs-secret-frozen-contract"], cwd=pathlib.Path.cwd(), env=env, timeout=600, artifact_dir=root / "make-gate", check=True)
+          finally:
+              for instance in scratch.glob("fs-secret-replay-*"):
+                  logs = instance / "logs"
+                  if logs.is_dir():
+                      shutil.copytree(logs, root / "replay-raw" / instance.name)
+          assert not marker.exists(), "frozen acceptance invoked Go or Git"
+          summary = json.loads([line for line in gate.stdout.split(b"\n") if line.strip()][-1])
+          assert summary["status"] == "PASS" and summary["fs_sec_case_count"] == 13
+          assert summary["path_control_count"] == 9 and summary["rust_named_test_passes"] == 1
+          assert len(summary["mutations"]) == 2
+          logs = pathlib.Path(summary["artifacts_dir"]).resolve()
+          assert logs.is_relative_to(scratch.resolve())
+
+          head = os.environ["FS_REPLAY_HEAD"]
+          assert re.fullmatch(r"[0-9a-f]{40}", head)
+          report = dict(summary, execution_head=head, go_git_denial_controls=True, forbidden_tool_called=False, denial_binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
+          (root / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, sort_keys=True))
+          shutil.rmtree(scratch)  # Only this invocation owns the private root.
+          PY
+      - name: "RUST-003: retain frozen replay and executable denial evidence"
+        if: ${{ always() && needs.changes.outputs.full == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fs-frozen-native-macos-26-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/fs-frozen-native
+          if-no-files-found: error
+          retention-days: 30
+      # RUST-013 native also runs `cargo test --workspace --all-features
+      # --locked`; the identical "test: test" step above already ran it here.
+      - name: "RUST-013: run workspace doctests natively"
+        if: ${{ !cancelled() && needs.changes.outputs.full == 'true' }}
+        run: cargo test --workspace --doc --all-features --locked
+  test-macos:
+    # Keeps the protected `test (macos-26)` context: it passes only when every
+    # native macOS leg passed. A runner GitHub never acquired leaves
+    # native-macos cancelled, so this gate fails instead of disappearing.
+    name: test (macos-26)
+    needs: native-macos
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the native macOS job to pass
+        env:
+          NATIVE_MACOS_RESULT: ${{ needs.native-macos.result }}
+        run: |
+          if [ "$NATIVE_MACOS_RESULT" != success ]; then
+            echo "native macOS job result: $NATIVE_MACOS_RESULT (a cancelled job with no steps usually means no hosted runner was acquired)" >&2
+            exit 1
+          fi
   merge-gate:
     name: merge gate
     # Single fail-closed context over every pull-request CI job; see
@@ -621,6 +786,8 @@ jobs:
       - rust-rust013-native
       - rust-rust013-hardening
       - rust-release-manifest
+      - native-macos
+      - test-macos
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
