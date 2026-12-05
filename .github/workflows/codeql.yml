@@ -1,6 +1,13 @@
 name: CodeQL
 
 on:
+  # Pull requests and main pushes are analyzed too, so every change that
+  # lands is checked by a SAST tool (OpenSSF Scorecard SAST check). All
+  # analyses run on Ubuntu.
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: '11 3 * * 1'
   workflow_dispatch:
