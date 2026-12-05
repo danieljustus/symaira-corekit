@@ -11,6 +11,10 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Fixed
+- `CosignCLIVerifier` passes the `verify-blob` subcommand before its flags;
+  without it cosign failed with `unknown flag: --certificate` (#538).
+
 ## [0.29.0] - 2026-12-03
 
 ### Added

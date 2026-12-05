@@ -876,6 +876,27 @@ final class UpdateApplierTests: XCTestCase {
         XCTAssertEqual(config.certificateFileName(tag: "v2.3.4"), cliVerifier.certificateFileName(tag: "v2.3.4"))
     }
 
+    func testCosignCLIVerifierPassesVerifyBlobSubcommandFirst() {
+        let arguments = CosignCLIVerifier.verifyBlobArguments(
+            certificatePath: "/tmp/certificate.pem",
+            signaturePath: "/tmp/signature.sig",
+            identityRegexp: "^https://github.com/o/r/",
+            contentPath: "/tmp/content"
+        )
+
+        XCTAssertEqual(
+            arguments,
+            [
+                "verify-blob",
+                "--certificate", "/tmp/certificate.pem",
+                "--signature", "/tmp/signature.sig",
+                "--certificate-identity-regexp", "^https://github.com/o/r/",
+                "--certificate-oidc-issuer", "https://token.actions.githubusercontent.com",
+                "/tmp/content",
+            ]
+        )
+    }
+
     func testCosignConfigCustomIdentityRegexp() {
         let cfg = CosignConfig(
             repo: "danieljustus/symaira-vault",

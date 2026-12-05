@@ -168,6 +168,25 @@ public struct CosignCLIVerifier: CosignVerifier, Sendable {
         CosignArtifactHelpers.certificateFileName(binaryName: binaryName, tag: tag)
     }
 
+    /// The `cosign` argument vector for keyless blob verification. The
+    /// `verify-blob` subcommand must come first: without it cosign rejects
+    /// `--certificate` as an unknown root flag.
+    static func verifyBlobArguments(
+        certificatePath: String,
+        signaturePath: String,
+        identityRegexp: String,
+        contentPath: String
+    ) -> [String] {
+        [
+            "verify-blob",
+            "--certificate", certificatePath,
+            "--signature", signaturePath,
+            "--certificate-identity-regexp", identityRegexp,
+            "--certificate-oidc-issuer", oidcIssuer,
+            contentPath,
+        ]
+    }
+
     public func fetchSignature(tag: String) async throws -> Data {
         return try await fetchArtifact(tag: tag, fileName: signatureFileName(tag:), label: "signature")
     }
@@ -255,13 +274,12 @@ public struct CosignCLIVerifier: CosignVerifier, Sendable {
         // of the cosign process (#94).
         let processResult = try await SubprocessRunner.runCheckedAsync(
             executable: cosignURL,
-            arguments: [
-                "--certificate", certPath,
-                "--signature", sigPath,
-                "--certificate-identity-regexp", resolvedRegexp,
-                "--certificate-oidc-issuer", CosignCLIVerifier.oidcIssuer,
-                contentPath,
-            ]
+            arguments: CosignCLIVerifier.verifyBlobArguments(
+                certificatePath: certPath,
+                signaturePath: sigPath,
+                identityRegexp: resolvedRegexp,
+                contentPath: contentPath
+            )
         )
 
         guard processResult.exitCode == 0 else {

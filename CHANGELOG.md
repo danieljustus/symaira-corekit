@@ -4,6 +4,9 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Swift update check: `CosignCLIVerifier` now runs `cosign verify-blob`. The
+  subcommand was missing, so cosign rejected `--certificate` and every keyless
+  signature check failed before verifying anything (#538).
 ## v0.29.0 — 2026-12-03
 
 - Swift design kit: `SymairaCardSection(title:footer:content:)` is the
