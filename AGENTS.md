@@ -16,7 +16,7 @@ This repository is the public Apache-2.0 licensed shared library for Symaira pub
 ## Repository Role
 
 - `main` is a Rust workspace plus the Swift package under `swift/`. The Go library was retired after v0.18.3 ([ADR 0005](docs/adr/0005-go-library-retirement.md)): no Go library code, `go.mod` or Go CI on `main`. The Go maintenance branch `release/v0.18` was deleted on 2026-11-10: `v0.18.3` is the final Go release, and consumers that still import the Go module (`symvault`, `symdesk`, `symbrain` until their Rust-only cutovers) stay on that tag.
-- Crates under `rust/`: `symaira-core-exit`, `-version`, `-env`, `-log`, `-config`, `-fs`, `-secretref`, `-mcp`, `-mcpcfg`, `-llm`, `-sqlite`, `-update`. Language-neutral contracts live in `contracts/`; `llmkit/providers.json` is generated from `contracts/llm_providers.json` by `scripts/rust-port/llm_providers_gen.py`.
+- Crates under `rust/`: `symaira-core-exit`, `-version`, `-cli`, `-env`, `-log`, `-config`, `-fs`, `-secretref`, `-mcp`, `-mcpcfg`, `-llm`, `-sqlite`, `-update`. Language-neutral contracts live in `contracts/`; `llmkit/providers.json` is generated from `contracts/llm_providers.json` by `scripts/rust-port/llm_providers_gen.py`.
 - Swift package (AppKit): sources, tests, scripts and GUI rules under `swift/`; `Package.swift` at the repository root (SwiftPM resolves remote packages only there). Read [`swift/AGENTS.md`](swift/AGENTS.md) before Swift or GUI work.
 - Every crate and Swift module must be independently usable and testable.
 - Preserve standalone-first behavior for every consumer. Corekit may provide reusable helpers and conventions, but it must never make any public tool require another Symaira tool at build time or startup.

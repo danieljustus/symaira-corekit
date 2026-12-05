@@ -29,6 +29,7 @@ MIRI_TOOLCHAIN = "nightly-2026-10-29"
 PURE_PACKAGES = (
     "symaira-core-exit",
     "symaira-core-version",
+    "symaira-core-cli",
     "symaira-core-env",
     "symaira-core-log",
     "symaira-core-mcp",

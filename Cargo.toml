@@ -2,6 +2,7 @@
 members = [
   "rust/symaira-core-exit",
   "rust/symaira-core-version",
+  "rust/symaira-core-cli",
   "rust/symaira-core-env",
   "rust/symaira-core-log",
   "rust/symaira-core-config",

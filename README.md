@@ -69,6 +69,7 @@ symaira-core-log = { git = "https://github.com/danieljustus/symaira-corekit", re
 |-------|---------|
 | `symaira-core-exit` | Typed exit codes and CLI error mapping; see [`contracts/exit_codes.json`](contracts/exit_codes.json) |
 | `symaira-core-version` | `version --json` handshake payload (`{tool, version, schema_version}`) |
+| `symaira-core-cli` | Global `--output`/`--json` resolution (optional `clap` glue) and `version` rendering |
 | `symaira-core-env` | Ordered environment-variable lookup helpers |
 | `symaira-core-log` | Structured stderr logging, configured via `SYM<APP>_LOG_LEVEL` |
 | `symaira-core-config` | TOML config loader with XDG paths, project overrides and env vars |
