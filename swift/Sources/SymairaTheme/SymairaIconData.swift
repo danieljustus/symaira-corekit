@@ -78,6 +78,8 @@ public enum SymairaIcon: String, CaseIterable, Sendable {
     case run = "run"
     case audio = "audio"
     case audioOff = "audio-off"
+    case music = "music"
+    case musicOff = "music-off"
     case microphone = "microphone"
     case camera = "camera"
     case video = "video"
@@ -249,6 +251,8 @@ extension SymairaIcon {
         case .run: "Run"
         case .audio: "Audio"
         case .audioOff: "Audio off"
+        case .music: "Music"
+        case .musicOff: "Music off"
         case .microphone: "Microphone"
         case .camera: "Camera"
         case .video: "Video"
@@ -617,6 +621,15 @@ extension SymairaIcon {
             IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 12, 3.5, 1, 12, 9, 0, 12, 14.5, 1, 12, 20.5]], fills: [], hover: IconPose(sy: 0.8), click: [IconTrack(duration: 0.55, delay: 0.12, ease: (0.34, 1.56, 0.64, 1), draws: false, frames: [(0, .identity), (0.4, IconPose(sy: 0.4)), (1, .identity)])]),
             IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 16, 7.5, 1, 16, 13]], fills: [], hover: .identity, click: [IconTrack(duration: 0.55, delay: 0.18, ease: (0.34, 1.56, 0.64, 1), draws: false, frames: [(0, .identity), (0.4, IconPose(sy: 0.4)), (1, .identity)])]),
             IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 20, 10.5, 1, 20, 13.5]], fills: [], hover: .identity, click: [IconTrack(duration: 0.55, delay: 0.24, ease: (0.34, 1.56, 0.64, 1), draws: false, frames: [(0, .identity), (0.4, IconPose(sy: 0.4)), (1, .identity)])]),
+            IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 4, 4, 1, 20, 20]], fills: [], hover: IconPose(s: 1.06), click: [IconTrack(duration: 0.5, delay: 0, ease: (0.45, 0, 0.2, 1), draws: true, frames: [(0, IconPose(d: 0)), (1, .identity)])]),
+        ]
+        case .music: [
+            IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 11.2, 17.2, 1, 11.2, 4.1, 2, 14.8, 4.1, 17.2, 6.1, 17.9, 9.4]], fills: [], hover: IconPose(y: -1), click: [IconTrack(duration: 0.7, delay: 0, ease: (0.2, 0.8, 0.3, 1), draws: false, frames: [(0, .identity), (0.15, IconPose(s: 1.22)), (0.3, IconPose(s: 0.96)), (0.45, IconPose(s: 1.14)), (1, .identity)])]),
+            IconPart(origin: CGPoint(x: 8.35, y: 17.2), strokes: [[0, 5.5, 17.2, 2, 5.5, 18.218, 6.043, 19.159, 6.925, 19.668, 2, 7.807, 20.177, 8.893, 20.177, 9.775, 19.668, 2, 10.657, 19.159, 11.2, 18.218, 11.2, 17.2, 2, 11.2, 16.182, 10.657, 15.241, 9.775, 14.732, 2, 8.893, 14.223, 7.807, 14.223, 6.925, 14.732, 2, 6.043, 15.241, 5.5, 16.182, 5.5, 17.2, 3]], fills: [], hover: IconPose(y: -1), click: [IconTrack(duration: 0.7, delay: 0.08, ease: (0.2, 0.8, 0.3, 1), draws: false, frames: [(0, .identity), (0.15, IconPose(s: 1.22)), (0.3, IconPose(s: 0.96)), (0.45, IconPose(s: 1.14)), (1, .identity)])]),
+        ]
+        case .musicOff: [
+            IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 11.2, 13.9, 1, 11.2, 4.1, 2, 14.8, 4.1, 17.2, 6.1, 17.9, 9.4, 0, 11.2, 17.2, 1, 11.2, 8.5]], fills: [], hover: IconPose(y: -1), click: [IconTrack(duration: 0.7, delay: 0, ease: (0.2, 0.8, 0.3, 1), draws: false, frames: [(0, .identity), (0.15, IconPose(s: 1.22)), (0.3, IconPose(s: 0.96)), (0.45, IconPose(s: 1.14)), (1, .identity)])]),
+            IconPart(origin: CGPoint(x: 8.35, y: 17.2), strokes: [[0, 5.5, 17.2, 2, 5.5, 18.218, 6.043, 19.159, 6.925, 19.668, 2, 7.807, 20.177, 8.893, 20.177, 9.775, 19.668, 2, 10.657, 19.159, 11.2, 18.218, 11.2, 17.2, 2, 11.2, 16.182, 10.657, 15.241, 9.775, 14.732, 2, 8.893, 14.223, 7.807, 14.223, 6.925, 14.732, 2, 6.043, 15.241, 5.5, 16.182, 5.5, 17.2, 3]], fills: [], hover: IconPose(y: -1), click: [IconTrack(duration: 0.7, delay: 0.08, ease: (0.2, 0.8, 0.3, 1), draws: false, frames: [(0, .identity), (0.15, IconPose(s: 1.22)), (0.3, IconPose(s: 0.96)), (0.45, IconPose(s: 1.14)), (1, .identity)])]),
             IconPart(origin: CGPoint(x: 12, y: 12), strokes: [[0, 4, 4, 1, 20, 20]], fills: [], hover: IconPose(s: 1.06), click: [IconTrack(duration: 0.5, delay: 0, ease: (0.45, 0, 0.2, 1), draws: true, frames: [(0, IconPose(d: 0)), (1, .identity)])]),
         ]
         case .microphone: [

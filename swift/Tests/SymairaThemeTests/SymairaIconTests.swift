@@ -53,6 +53,24 @@ final class SymairaIconTests: XCTestCase {
         }
     }
 
+    func testMusicIconsHaveNamesAndOffVariantSlash() {
+        XCTAssertEqual(SymairaIcon.music.rawValue, "music")
+        XCTAssertEqual(SymairaIcon.musicOff.rawValue, "music-off")
+        XCTAssertEqual(SymairaIcon(rawValue: "music"), .music)
+        XCTAssertEqual(SymairaIcon(rawValue: "music-off"), .musicOff)
+        XCTAssertEqual(SymairaIcon.music.label, "Music")
+        XCTAssertEqual(SymairaIcon.musicOff.label, "Music off")
+        for icon in [SymairaIcon.music, .musicOff] {
+            XCTAssertFalse(icon.spec.isEmpty)
+            XCTAssertTrue(icon.spec.contains { !$0.click.isEmpty }, "\(icon) needs click motion")
+        }
+        // `musicOff` derives from `music` by adding the same slash `audioOff` uses.
+        let slash: [Double] = [0, 4, 4, 1, 20, 20]
+        XCTAssertFalse(SymairaIcon.music.spec.contains { $0.strokes.contains(slash) })
+        XCTAssertTrue(SymairaIcon.musicOff.spec.contains { $0.strokes.contains(slash) })
+        XCTAssertEqual(SymairaIcon.musicOff.spec.count, SymairaIcon.music.spec.count + 1)
+    }
+
     func testIconTimelineStopsOnceItsMotionHasSettled() {
         let parts = SymairaIcon.home.spec
         let hover = Date(timeIntervalSinceReferenceDate: 1_000)

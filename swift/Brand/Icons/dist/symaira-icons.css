@@ -418,6 +418,26 @@
 .si:hover .si-audio-off .p-slash{transform:scale(1.06,1.06)}
 @keyframes si-audio-off-slash-0{0%{transform:none;stroke-dashoffset:1}100%{transform:none}}
 .si.si-play .si-audio-off .p-slash [pathLength]{animation:si-audio-off-slash-0 0.5s cubic-bezier(0.45,0,0.2,1) 0s backwards}
+.si-music .p-stem{transform-origin:12px 12px}
+.si:hover .si-music .p-stem{transform:translate(0px,-1px)}
+@keyframes si-music-stem-0{0%{transform:none}15%{transform:scale(1.22,1.22)}30%{transform:scale(0.96,0.96)}45%{transform:scale(1.14,1.14)}100%{transform:none}}
+.si.si-play .si-music .p-stem{animation:si-music-stem-0 0.7s cubic-bezier(0.2,0.8,0.3,1) 0s backwards}
+.si-music .p-head{transform-origin:8.35px 17.2px}
+.si:hover .si-music .p-head{transform:translate(0px,-1px)}
+@keyframes si-music-head-0{0%{transform:none}15%{transform:scale(1.22,1.22)}30%{transform:scale(0.96,0.96)}45%{transform:scale(1.14,1.14)}100%{transform:none}}
+.si.si-play .si-music .p-head{animation:si-music-head-0 0.7s cubic-bezier(0.2,0.8,0.3,1) 0.08s backwards}
+.si-music-off .p-stem{transform-origin:12px 12px}
+.si:hover .si-music-off .p-stem{transform:translate(0px,-1px)}
+@keyframes si-music-off-stem-0{0%{transform:none}15%{transform:scale(1.22,1.22)}30%{transform:scale(0.96,0.96)}45%{transform:scale(1.14,1.14)}100%{transform:none}}
+.si.si-play .si-music-off .p-stem{animation:si-music-off-stem-0 0.7s cubic-bezier(0.2,0.8,0.3,1) 0s backwards}
+.si-music-off .p-head{transform-origin:8.35px 17.2px}
+.si:hover .si-music-off .p-head{transform:translate(0px,-1px)}
+@keyframes si-music-off-head-0{0%{transform:none}15%{transform:scale(1.22,1.22)}30%{transform:scale(0.96,0.96)}45%{transform:scale(1.14,1.14)}100%{transform:none}}
+.si.si-play .si-music-off .p-head{animation:si-music-off-head-0 0.7s cubic-bezier(0.2,0.8,0.3,1) 0.08s backwards}
+.si-music-off .p-slash{transform-origin:12px 12px}
+.si:hover .si-music-off .p-slash{transform:scale(1.06,1.06)}
+@keyframes si-music-off-slash-0{0%{transform:none;stroke-dashoffset:1}100%{transform:none}}
+.si.si-play .si-music-off .p-slash [pathLength]{animation:si-music-off-slash-0 0.5s cubic-bezier(0.45,0,0.2,1) 0s backwards}
 .si-microphone .p-capsule{transform-origin:12px 12px}
 .si:hover .si-microphone .p-capsule{transform:translate(0px,-0.6px)}
 @keyframes si-microphone-capsule-0{0%{transform:none}20%{transform:scale(0.82,0.82)}55%{transform:scale(1.1,1.1)}100%{transform:none}}

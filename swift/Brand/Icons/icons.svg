@@ -367,6 +367,15 @@
   <g id="e" data-click="flex:.4@.24"><path d="M20 10.5v3"/></g>
   <g id="slash" data-hover="s:1.06" data-click="draw"><path d="M4 4l16 16"/></g>
 </symbol>
+<symbol id="music" data-label="Music" data-group="Media">
+  <g id="stem" data-hover="y:-1" data-click="beat"><path d="M11.2 17.2V4.1c3.6 0 6 2 6.7 5.3"/></g>
+  <g id="head" data-o="8.35 17.2" data-hover="y:-1" data-click="beat@.08"><circle cx="8.35" cy="17.2" r="2.85"/></g>
+</symbol>
+<symbol id="music-off" data-label="Music off" data-group="Media">
+  <g id="stem" data-hover="y:-1" data-click="beat"><path d="M11.2 13.9V4.1c3.6 0 6 2 6.7 5.3M11.2 17.2V8.5"/></g>
+  <g id="head" data-o="8.35 17.2" data-hover="y:-1" data-click="beat@.08"><circle cx="8.35" cy="17.2" r="2.85"/></g>
+  <g id="slash" data-hover="s:1.06" data-click="draw"><path d="M4 4l16 16"/></g>
+</symbol>
 <symbol id="microphone" data-label="Microphone" data-group="Media">
   <g id="capsule" data-hover="y:-.6" data-click="pop:1.1"><rect x="8.5" y="3" width="7" height="11.5" rx="3.5"/></g>
   <path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>
