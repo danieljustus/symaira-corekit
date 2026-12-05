@@ -2,16 +2,17 @@
 
 ## Supported Versions
 
-| Version  | Supported          |
-| -------- | ------------------ |
-| v0.21.x  | :white_check_mark: |
-| v0.20.x  | :white_check_mark: |
-| v0.19.x  | :white_check_mark: |
-| <= v0.18 | :x:                |
+| Version                    | Supported                                      |
+| -------------------------- | ---------------------------------------------- |
+| latest minor               | :white_check_mark:                             |
+| earlier minors from v0.19  | :white_check_mark: until 3 months after the next minor release |
+| <= v0.18                   | :x:                                            |
 
 Rust and Swift releases are covered by security updates for 3 months after the
-next minor release. v0.18.3 is the final release of the retired Go library; the
-Go maintenance line has ended ([ADR 0005](../docs/adr/0005-go-library-retirement.md)),
+next minor release. As of v0.29.0 (2026-12-03) that covers every minor from
+v0.19.x on, because each of them was succeeded less than 3 months ago.
+v0.18.3 is the final release of the retired Go library; the Go maintenance
+line has ended ([ADR 0005](../docs/adr/0005-go-library-retirement.md)),
 so v0.18.x and earlier receive no further fixes.
 
 ## Reporting a Vulnerability
