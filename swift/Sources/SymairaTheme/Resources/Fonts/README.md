@@ -21,6 +21,34 @@ Do not subset or modify this file: a modified version may not carry the
 Google Sans Flex name. Update by replacing it with a newer original release
 and the matching license files.
 
+### Web: `GoogleSansFlex.woff2`
+
+Web consumers serve `GoogleSansFlex.woff2` (1,453,120 bytes, SHA-256
+`ab6957b7c27c7b6f218854efe3dc7e5060695c8a765153b70ddb997c2f5cddd9`) instead of
+the 3.9 MB TTF, with the two license files next to it:
+
+```css
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("GoogleSansFlex.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+```
+
+It is the same font, not a modified version: the OFL FAQ (section 2) lets a
+WOFF2 keep the original name when the font data is unchanged except for WOFF
+compression and no altered WOFF metadata is added.
+`swift/scripts/encode-web-font.py` therefore applies no WOFF2 table transforms
+and writes no metadata block; decoding gives every table byte for byte except
+`head`, where only `checkSumAdjustment` and flags bit 11 (the OpenType marker
+for lossless WOFF 2.0 compression) change. After replacing the TTF, regenerate
+with `uv run swift/scripts/encode-web-font.py` and update the checksum here;
+`--check` verifies the committed file and that the pinned encoder reproduces
+it byte for byte. A subset (for example Latin only) is a modified version and
+may not be named Google Sans Flex, so none is provided. Apps keep using the
+TTF; the WOFF2 is excluded from the Swift resource bundle.
+
 ## Figtree (all other text: headings, metrics, running text, labels, captions)
 
 `Figtree.ttf` is the unmodified variable font `Figtree[wght].ttf` (weight

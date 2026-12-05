@@ -25,7 +25,13 @@ let package = Package(
         .library(name: "SymairaProviderKit", targets: ["SymairaProviderKit"]),
     ],
     targets: [
-        .target(name: "SymairaTheme", path: "swift/Sources/SymairaTheme", resources: [.process("Resources")]),
+        .target(
+            name: "SymairaTheme",
+            path: "swift/Sources/SymairaTheme",
+            // The WOFF2 is the web encoding of the bundled TTF; apps register the TTF.
+            exclude: ["Resources/Fonts/GoogleSansFlex.woff2"],
+            resources: [.process("Resources")]
+        ),
         .target(name: "SymairaCLIRunner", path: "swift/Sources/SymairaCLIRunner"),
         .target(name: "SymairaToolKit", dependencies: ["SymairaCLIRunner"], path: "swift/Sources/SymairaToolKit"),
         .target(name: "SymairaKeychain", path: "swift/Sources/SymairaKeychain"),

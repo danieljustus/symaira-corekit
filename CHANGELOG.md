@@ -4,6 +4,12 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Swift design kit: `GoogleSansFlex.woff2` (1.45 MB) is the web encoding of the
+  bundled 3.9 MB Google Sans Flex TTF, encoded without WOFF2 table transforms
+  or metadata so it stays the unmodified font under the OFL. The fonts README
+  documents its checksum and `@font-face` rule; `swift/scripts/encode-web-font.py
+  --check` verifies it. Apps keep the TTF; the WOFF2 is not bundled (#541).
+
 ## v0.30.0 — 2026-12-05
 
 - Rust: new `symaira-core-cli` crate for the global output contract each tool

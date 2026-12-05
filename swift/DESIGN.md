@@ -143,7 +143,8 @@ Daniel chose one variant per element in the UI catalog
 2026-11-26 in the Soundworks pilot; icon buttons; toolbar groups). Symaira keeps its own primary
 button, text fields outside forms, cards, notices, empty states, badge, status label and
 the workspace shell. On the web, native HTML elements carry the
-Symaira base (Figtree, token colours, `accent-color`); buttons, menus, sliders, notices, empty
+Symaira base (Figtree, token colours, `accent-color`; Google Sans Flex loads from
+`GoogleSansFlex.woff2`, see `Sources/SymairaTheme/Resources/Fonts/README.md`); buttons, menus, sliders, notices, empty
 states, sheets and disclosures use the full Symaira styling. The replaced Swift components are
 deprecated, not removed (GUIDELINES NATIVE-1).
 

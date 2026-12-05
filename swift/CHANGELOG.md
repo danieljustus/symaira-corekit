@@ -11,6 +11,12 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Added
+- `Resources/Fonts/GoogleSansFlex.woff2` for web consumers (#541): the bundled
+  TTF encoded as WOFF2 without table transforms or metadata (1,453,120 bytes
+  instead of 3,910,784). It is excluded from the `SymairaTheme` resource
+  bundle; `scripts/encode-web-font.py --check` verifies it against the TTF.
+
 ## [0.30.0] - 2026-12-05
 
 ### Added
