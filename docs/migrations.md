@@ -10,6 +10,25 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## v0.30.0
+
+- **Rust consumers:** new crate `symaira-core-cli` for the global output
+  contract. Replace a hand-written `--output`/`--json` resolver with
+  `symaira_core_cli::resolve`; a conflicting `--json --output text|yaml` is a
+  usage error on exit code 2. The opt-in `clap` feature adds `GlobalOutputArgs`
+  for `#[command(flatten)]` and pins `clap = "=4.6.10"`, so a consumer that
+  enables it and requires clap directly must accept 4.6.10. `version::text` and
+  `version::json` render the `symaira-core-version` payload unchanged.
+- **Swift consumers:** `CosignCLIVerifier` now calls `cosign verify-blob`;
+  before, every keyless signature check failed with `unknown flag:
+  --certificate` before verifying anything. Re-test update flows that use it:
+  signatures are now actually verified. New `SymairaIcon.music` and
+  `SymairaIcon.musicOff`. On tvOS the topography renders at scale 1 with the
+  same point geometry; check tvOS snapshot tests that compare pixel sizes.
+- **No consumer action:** the Go oracle helper moves to `golang.org/x/mod`
+  v0.40.0 (test tooling only) with re-captured frozen evidence, and CI runs the
+  native macOS lanes on one runner.
+
 ## v0.29.0
 
 - **Swift consumers:** new `SymairaCardSection(title:footer:content:)` for a

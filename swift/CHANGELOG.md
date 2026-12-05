@@ -11,6 +11,8 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-05
+
 ### Added
 - `SymairaIcon.music` and `SymairaIcon.musicOff` (#535): a single eighth note
   and its slashed variant, drawn in `Brand/Icons/icons.svg` and generated into

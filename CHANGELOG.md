@@ -4,6 +4,8 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+## v0.30.0 — 2026-12-05
+
 - Rust: new `symaira-core-cli` crate for the global output contract each tool
   used to hand-implement. `OutputFormat` covers `text`/`json`/`yaml` with
   case-insensitive parsing; one `resolve` function applies the precedence
@@ -32,6 +34,7 @@ The GitHub Releases page is the authoritative source for complete release notes.
   compositor upscale, so an Apple TV 4K shades a 1920x1080 drawable instead of
   3840x2160 with unchanged point geometry. While the display link runs, geometry
   and state refreshes no longer draw an extra frame outside it (#539).
+
 ## v0.29.0 — 2026-12-03
 
 - Swift design kit: `SymairaCardSection(title:footer:content:)` is the
