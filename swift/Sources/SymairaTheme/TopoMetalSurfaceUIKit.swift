@@ -78,15 +78,27 @@ final class TopoMetalView: UIView {
         return scale > 0 ? scale : 1
     }
 
+    /// Scale of the next drawable. tvOS composites a scale-1 drawable over the
+    /// 4K panel; the shader receives the drawable scale, so the terrain keeps its
+    /// point geometry and only the rasterised resolution drops.
+    var drawableScale: CGFloat {
+        TopoDrawableScale.scale(
+            idiom: traitCollection.userInterfaceIdiom == .tv ? .television : .standard,
+            screenScale: screenScale)
+    }
+
     private func refresh() {
         guard !driver.stopped else { return }
         driver.observeInputs()
-        if TopoFramePacing.runsFrameLoop(paused: driver.paused, hasWindow: window != nil) {
+        let running = TopoFramePacing.runsFrameLoop(paused: driver.paused, hasWindow: window != nil)
+        if running {
             schedule(fast: currentlyFast)
         } else {
             invalidateDisplayLink()
         }
-        drawFrame()
+        // A running link draws on its next tick; drawing here as well would shade
+        // up to two frames per vsync while protected elements report new frames (#539).
+        if TopoFramePacing.drawsImmediately(loopRunning: running) { drawFrame() }
     }
 
     private var currentlyFast: Bool {
@@ -133,7 +145,7 @@ final class TopoMetalView: UIView {
     }
 
     func drawFrame() {
-        driver.draw(on: metalLayer, size: bounds.size, scale: screenScale)
+        driver.draw(on: metalLayer, size: bounds.size, scale: drawableScale)
     }
 
     func stop() {

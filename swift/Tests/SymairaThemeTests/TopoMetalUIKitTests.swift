@@ -40,6 +40,19 @@ final class TopoMetalUIKitTests: XCTestCase {
         withExtendedLifetime(window) {}
     }
 
+    func testDrawableScaleFollowsTheIdiomPolicy() {
+        let view = TopoMetalView()
+        let window = attached(view)
+        view.configure(model: SymairaTopoModel(), origin: .zero, scheme: .dark, still: true, visible: true)
+        let screenScale = window.screen.scale > 0 ? window.screen.scale : 1
+        let expected = view.traitCollection.userInterfaceIdiom == .tv ? 1 : screenScale
+        XCTAssertEqual(
+            view.drawableScale, expected,
+            "television draws at scale 1; iOS keeps the screen scale")
+        view.stop()
+        withExtendedLifetime(window) {}
+    }
+
     func testRipplesRaiseTheRateUntilTheyFade() {
         guard !ProcessInfo.processInfo.isLowPowerModeEnabled else { return }
         let model = SymairaTopoModel()

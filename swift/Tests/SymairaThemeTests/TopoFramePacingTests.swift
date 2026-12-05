@@ -25,6 +25,15 @@ final class TopoFramePacingTests: XCTestCase {
             "a view removed from its window must drop its frame loop")
     }
 
+    func testGeometryRefreshesDeferToARunningFrameLoop() {
+        XCTAssertTrue(
+            TopoFramePacing.drawsImmediately(loopRunning: false),
+            "a paused surface has no loop that would draw the change")
+        XCTAssertFalse(
+            TopoFramePacing.drawsImmediately(loopRunning: true),
+            "the next display-link tick draws; a second draw would double the frame rate")
+    }
+
     func testPointerOrRipplesRunAtDisplayRate() {
         XCTAssertFalse(TopoFramePacing.runsAtDisplayRate(interactive: false, rippling: false), "idle drift")
         XCTAssertTrue(TopoFramePacing.runsAtDisplayRate(interactive: true, rippling: false), "pointer")
