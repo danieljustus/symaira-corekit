@@ -48,6 +48,27 @@ Rust tools reuse the typed constants in `symaira-core-exit` (Go `v0.18.x`:
 equivalent failures to this table. A product-specific numeric mapping is scoped
 to that product's own protocol and must not be presented as a CoreKit code.
 
+## Output Flags
+
+Tools that can emit both human and machine-readable output expose the same two
+global flags on their root command:
+
+| Flag | Meaning |
+|------|---------|
+| `--output text\|json\|yaml` | Select the output document format; default `text` |
+| `--json` | Shorthand for `--output json` |
+
+Resolution is identical everywhere: `--json` wins, but combining it with an
+explicit conflicting `--output text` or `--output yaml` is a usage error, as is
+an `--output` value outside `text`, `json` and `yaml`. Both usage errors exit
+with code `2` (`ExitNoInput`, the ecosystem's malformed-command-line status).
+
+`symaira-core-cli` implements this contract for Rust tools: `resolve` is the
+single resolver, `GlobalOutputArgs` (cargo feature `clap`) supplies the
+`#[command(flatten)]` flags, and its `version` module renders the
+`symaira-core-version` handshake payload as the plain `tool vX.Y.Z` line or the
+compact JSON document. Tools in other languages mirror the same rules.
+
 ## Environment Variables
 
 Use the prefix `SYM<NAME>_` for tool-specific environment variables:

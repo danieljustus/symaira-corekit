@@ -12,6 +12,7 @@ rust/
   test-support/symaira-core-foundation    publish=false cross-crate parity tests
   symaira-core-exit                 exit codes and typed CLI errors
   symaira-core-version              version handshake and exact writers
+  symaira-core-cli                  global output flags and version rendering
   symaira-core-env                  ordered environment aliases
   symaira-core-log                  stderr logging construction
   symaira-core-config               XDG/TOML/env precedence

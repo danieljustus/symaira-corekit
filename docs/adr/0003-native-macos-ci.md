@@ -46,6 +46,26 @@ starting a freshly written test fixture is such a candidate; reproducible
 failure requires a fix. A rerun does not replace a passing test or alter its
 assertions, inputs or process-cleanup requirements.
 
+## Amendment 2026-12-05: one macOS runner for the CI workflow (#534)
+
+GitHub Free runs at most five hosted macOS jobs at a time across the whole
+account. The CI workflow started nine macOS jobs per push (one per native
+lane), the frozen workflows two more, so a single push exceeded the limit and
+waited behind every other repository's macOS work; GitHub also cancelled jobs
+with "The job was not acquired by Runner of type hosted even after multiple
+attempts".
+
+`ci.yml` now runs every native macOS lane as sequential steps of one
+`native-macos` job on `macos-15`. Each step runs the commands of its Linux job
+and uses `!cancelled()`, so one run reports every failing lane. The per-lane
+jobs keep their `(ubuntu-latest)` legs and names. The protected
+`test (macos-26)` context is now a small Ubuntu job that passes only when
+`native-macos` succeeded; a never-acquired runner leaves `native-macos`
+cancelled and the context failing, and the fail-closed merge gate treats both
+jobs as unconditional. The macOS lanes check out the pull request head, as the
+source-bound lanes already did. Artifact names keep the `macos-26` context.
+With the two frozen workflows a push now starts three hosted macOS jobs.
+
 ## Linux executable fixture publication
 
 The unchanged `verifier_process_success_and_failure_are_not_confused` test

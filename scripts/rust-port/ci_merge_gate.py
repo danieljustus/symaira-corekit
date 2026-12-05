@@ -11,7 +11,9 @@ import os
 import sys
 
 # Jobs that run on every pull request regardless of the selected scope.
-ALWAYS = frozenset({"changes", "test", "lint", "audit"})
+# native-macos runs its full-scope legs only on full scope but always runs the
+# test legs; test-macos is its `test (macos-26)` gate.
+ALWAYS = frozenset({"changes", "test", "lint", "audit", "native-macos", "test-macos"})
 
 
 def evaluate(needs, full):

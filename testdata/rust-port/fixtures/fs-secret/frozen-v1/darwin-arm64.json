@@ -28,19 +28,19 @@
       ]
     },
     "candidate": {
-      "head_before": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
-      "head_after": "8e098ae57a6ae0d0552ef3c0ebb9b10041a43b4c",
+      "head_before": "6b42b64fc0cccdca1d835d6f2a663c7f1a9e620d",
+      "head_after": "6b42b64fc0cccdca1d835d6f2a663c7f1a9e620d",
       "clean_before": true,
       "clean_after": true,
       "go_helper_sha256": "c4f72bf9ad241759aae097756103baa820e7ed8210a956e2efa4b645ac97734d",
       "files": [
         {
           "path": "candidate/Cargo.lock#dependency-closure",
-          "sha256": "5f3fb98f10460bb6e3eb90ca8cd7f837e62224b0b6bb020e60f9cab7c3286120"
+          "sha256": "3603b82ea3ef99a5f03dc2f3c13f53ebd914096e20e1b88e7153a810997d9c2c"
         },
         {
           "path": "candidate/Cargo.toml",
-          "sha256": "f3772301527f8a852f654832b99ce6f9970bc8515d1dbaddd15f68db59004cfd"
+          "sha256": "cb2b5f891ae5a0dd3bdb12a3cabf03fcd150b5a3d93c191a067702b756991e3d"
         },
         {
           "path": "candidate/contracts/secret_refs.json",
@@ -304,11 +304,11 @@
         },
         {
           "path": "candidate/scripts/rust-port/go-oracle/go.mod",
-          "sha256": "58a3b489a8c839d6ab34f8de3cdd63efc602e93692b62dceed6eb20c3d5cfbf2"
+          "sha256": "16cefdfdce0fc904930d36e3fbb7047da86f29d94c1dc2c72b9105ce138dac94"
         },
         {
           "path": "candidate/scripts/rust-port/go-oracle/go.sum",
-          "sha256": "248d402f7da030776bc70a6cb8a1183e7f06893b2485f52bc083a0be0c159d9c"
+          "sha256": "7691dc58fa925564531a2d3a8cc8044a6e2b5a236c20ea0bfe941e1f3a3aece1"
         },
         {
           "path": "candidate/scripts/rust-port/lock_closure.py",
@@ -347,22 +347,22 @@
       "goarch": "arm64",
       "binary_sha256": "a1c83801d1756c3eca78366c6b585f2c21c20694fb1c7eb92c446a0580420412",
       "goroot_label": "installed-go-sdk",
-      "probe_binary_sha256": "e9d66c940e576b3bf610fb945d00f460e4609478245266548d46471f929a3065",
+      "probe_binary_sha256": "2fc755988d42465838db2693e89f18b737d6ee948292697b9429fcc99b34c73e",
       "gomodcache_policy": "existing-cache-offline-read-only",
       "sdk_sha256": "928c840eaa0bd68aa3230675ebdc0d5816b9ffac3308ccd5bb90aa1f70225cc7",
-      "modules_sha256": "0206ad35ca21d889648a850adafc03635315cf1953499840ebc86cf20e1c5a66"
+      "modules_sha256": "944be025d8e048d24bc5b2858a561675644a0b0ce0f4aca94104b1fbc996b468"
     },
     "inputs": {
-      "before_sha256": "f67dfc67e53ee6518bf0b1c59fe229db1614360eec9f9a880a555e0622af0d9e",
-      "after_sha256": "f67dfc67e53ee6518bf0b1c59fe229db1614360eec9f9a880a555e0622af0d9e",
+      "before_sha256": "ef17475e9b813c9cbbd3891f1e2e81c266f28a72203a179bc27a3a5eef2304d9",
+      "after_sha256": "ef17475e9b813c9cbbd3891f1e2e81c266f28a72203a179bc27a3a5eef2304d9",
       "files": [
         {
           "path": "candidate/Cargo.lock#dependency-closure",
-          "sha256": "5f3fb98f10460bb6e3eb90ca8cd7f837e62224b0b6bb020e60f9cab7c3286120"
+          "sha256": "3603b82ea3ef99a5f03dc2f3c13f53ebd914096e20e1b88e7153a810997d9c2c"
         },
         {
           "path": "candidate/Cargo.toml",
-          "sha256": "f3772301527f8a852f654832b99ce6f9970bc8515d1dbaddd15f68db59004cfd"
+          "sha256": "cb2b5f891ae5a0dd3bdb12a3cabf03fcd150b5a3d93c191a067702b756991e3d"
         },
         {
           "path": "candidate/contracts/secret_refs.json",
@@ -626,11 +626,11 @@
         },
         {
           "path": "candidate/scripts/rust-port/go-oracle/go.mod",
-          "sha256": "58a3b489a8c839d6ab34f8de3cdd63efc602e93692b62dceed6eb20c3d5cfbf2"
+          "sha256": "16cefdfdce0fc904930d36e3fbb7047da86f29d94c1dc2c72b9105ce138dac94"
         },
         {
           "path": "candidate/scripts/rust-port/go-oracle/go.sum",
-          "sha256": "248d402f7da030776bc70a6cb8a1183e7f06893b2485f52bc083a0be0c159d9c"
+          "sha256": "7691dc58fa925564531a2d3a8cc8044a6e2b5a236c20ea0bfe941e1f3a3aece1"
         },
         {
           "path": "candidate/scripts/rust-port/lock_closure.py",
@@ -658,19 +658,19 @@
         },
         {
           "path": "modules/current-helper/effective.mod",
-          "sha256": "0d547e819b447b202f150a0e2cbce607721104ea4dd7b482a7a9048ce5f779a5"
+          "sha256": "cddd3577c5517a7e974e58db842cc24eac7baa5719bc02fba16739b39e7f4a72"
         },
         {
           "path": "modules/current-helper/effective.sum",
-          "sha256": "248d402f7da030776bc70a6cb8a1183e7f06893b2485f52bc083a0be0c159d9c"
+          "sha256": "7691dc58fa925564531a2d3a8cc8044a6e2b5a236c20ea0bfe941e1f3a3aece1"
         },
         {
           "path": "modules/current-helper/source-go.mod",
-          "sha256": "58a3b489a8c839d6ab34f8de3cdd63efc602e93692b62dceed6eb20c3d5cfbf2"
+          "sha256": "16cefdfdce0fc904930d36e3fbb7047da86f29d94c1dc2c72b9105ce138dac94"
         },
         {
           "path": "modules/current-helper/source-go.sum",
-          "sha256": "248d402f7da030776bc70a6cb8a1183e7f06893b2485f52bc083a0be0c159d9c"
+          "sha256": "7691dc58fa925564531a2d3a8cc8044a6e2b5a236c20ea0bfe941e1f3a3aece1"
         },
         {
           "path": "modules/replacement/go.mod",
@@ -5270,9 +5270,9 @@
         }
       ],
       "groups": {
-        "candidate": "e86cd1f5676a520fe8ed1cd0d46a9a723b96a25105ad4e91be35ee850bf0ff9e",
+        "candidate": "21fe8b7549b190d18d2f217ae550a6956cde28a05fd19c66a15ea678986ef08b",
         "oracle": "273e75cbde11d942819412b1ecd94498e4903bf154f2825e907d5eb7e4b6484b",
-        "modules": "0206ad35ca21d889648a850adafc03635315cf1953499840ebc86cf20e1c5a66",
+        "modules": "944be025d8e048d24bc5b2858a561675644a0b0ce0f4aca94104b1fbc996b468",
         "sdk": "928c840eaa0bd68aa3230675ebdc0d5816b9ffac3308ccd5bb90aa1f70225cc7"
       }
     },
@@ -5285,7 +5285,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 41,
         "stderr_bytes": 0,
-        "stdout_sha256": "cda233b5da8641c090cc856ba471bf97dddb1bf1de54e4183aa677222aed60a4",
+        "stdout_sha256": "a7f5ac4b8a401b2a372d1f17fc441b3bca136b6495864f872202a50b42b0b201",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5338,24 +5338,13 @@
         "timed_out": false,
         "output_exceeded": false,
         "cleanup_verified": true,
-        "stdout_bytes": 25,
-        "stderr_bytes": 0,
-        "stdout_sha256": "8e782abe9cc0a5cae333467b31ae561b5cc6bda2a3f8322281c2a821c9112780",
-        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-      },
-      {
-        "id": "go-env-001",
-        "exit_code": 0,
-        "timed_out": false,
-        "output_exceeded": false,
-        "cleanup_verified": true,
         "stdout_bytes": 46,
         "stderr_bytes": 0,
         "stdout_sha256": "adaab1d04d0a86f4886c5a19e02a75a7407b6176a37b0b37a87477cd0a1d0260",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
-        "id": "go-env-002",
+        "id": "go-env-001",
         "exit_code": 0,
         "timed_out": false,
         "output_exceeded": false,
@@ -5366,18 +5355,18 @@
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
-        "id": "go-env-003",
+        "id": "go-env-002",
         "exit_code": 0,
         "timed_out": false,
         "output_exceeded": false,
         "cleanup_verified": true,
-        "stdout_bytes": 33,
+        "stdout_bytes": 25,
         "stderr_bytes": 0,
-        "stdout_sha256": "04f9a795b7e6c803f38704cd11bd70c6ae9891706d3d3359ae01be6403373cbd",
+        "stdout_sha256": "8e782abe9cc0a5cae333467b31ae561b5cc6bda2a3f8322281c2a821c9112780",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
-        "id": "go-env-004",
+        "id": "go-env-003",
         "exit_code": 0,
         "timed_out": false,
         "output_exceeded": false,
@@ -5388,6 +5377,17 @@
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
+        "id": "go-env-004",
+        "exit_code": 0,
+        "timed_out": false,
+        "output_exceeded": false,
+        "cleanup_verified": true,
+        "stdout_bytes": 33,
+        "stderr_bytes": 0,
+        "stdout_sha256": "04f9a795b7e6c803f38704cd11bd70c6ae9891706d3d3359ae01be6403373cbd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
         "id": "go-list-before",
         "exit_code": 0,
         "timed_out": false,
@@ -5395,7 +5395,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 35651,
         "stderr_bytes": 0,
-        "stdout_sha256": "009fb2a328a8fa2817f2e628c1bba94c00cc75e5870e8f0bb1e382e9d54bc82f",
+        "stdout_sha256": "9d646ae182b8aadf90760aaa4bfa707b189a9548596b42b0e625bb7a5cb26d32",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5450,7 +5450,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 35651,
         "stderr_bytes": 0,
-        "stdout_sha256": "009fb2a328a8fa2817f2e628c1bba94c00cc75e5870e8f0bb1e382e9d54bc82f",
+        "stdout_sha256": "9d646ae182b8aadf90760aaa4bfa707b189a9548596b42b0e625bb7a5cb26d32",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {
@@ -5472,7 +5472,7 @@
         "cleanup_verified": true,
         "stdout_bytes": 41,
         "stderr_bytes": 0,
-        "stdout_sha256": "cda233b5da8641c090cc856ba471bf97dddb1bf1de54e4183aa677222aed60a4",
+        "stdout_sha256": "a7f5ac4b8a401b2a372d1f17fc441b3bca136b6495864f872202a50b42b0b201",
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       },
       {

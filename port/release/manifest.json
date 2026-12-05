@@ -28,6 +28,15 @@
         "reason": "RUST-014 prepares the publish path; external crates.io publication and public-byte readback are deliberately not performed."
       },
       {
+        "name": "symaira-core-cli",
+        "manifest": "rust/symaira-core-cli/Cargo.toml",
+        "version": "0.0.0",
+        "adopted": false,
+        "publishable": false,
+        "adopters": [],
+        "reason": "Shared global output-flag and version-rendering glue; no released adopter is recorded and publication remains deferred."
+      },
+      {
         "name": "symaira-core-exit",
         "manifest": "rust/symaira-core-exit/Cargo.toml",
         "version": "0.0.0",

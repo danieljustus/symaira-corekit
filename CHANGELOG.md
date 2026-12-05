@@ -4,6 +4,24 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Rust: new `symaira-core-cli` crate for the global output contract each tool
+  used to hand-implement. `OutputFormat` covers `text`/`json`/`yaml` with
+  case-insensitive parsing; one `resolve` function applies the precedence
+  (`--json` is the JSON shorthand; `--json` with an explicit `--output text` or
+  `--output yaml` is a usage error), and both usage errors map to exit code 2
+  through `symaira-core-exit`. Behind the opt-in `clap` feature,
+  `GlobalOutputArgs` supplies global `--output`/`--json` arguments for
+  `#[command(flatten)]` without owning help text; `version::text` and
+  `version::json` render the `symaira-core-version` payload. `clap` is pinned
+  to `=4.6.10` (#537).
+- CI: the CI workflow runs every native macOS lane on one hosted runner
+  (`native-macos`), so a push starts three hosted macOS jobs instead of eleven.
+  The protected `test (macos-26)` context is kept as a gate over that job and
+  fails when no runner is acquired (#534). CodeQL now also analyzes pull
+  requests and pushes to `main`.
+- Go oracle helper: `golang.org/x/mod` v0.40.0 (GO-2026-6179, GO-2026-6180;
+  test tooling only). The frozen FS/SEC and SQLite evidence is re-captured for
+  the new bound inputs with unchanged observations and verdicts (#536).
 - Swift update check: `CosignCLIVerifier` now runs `cosign verify-blob`. The
   subcommand was missing, so cosign rejected `--certificate` and every keyless
   signature check failed before verifying anything (#538).

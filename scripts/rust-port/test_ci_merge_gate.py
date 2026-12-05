@@ -49,6 +49,15 @@ class EvaluateTests(unittest.TestCase):
             problems = ci_merge_gate.evaluate(needs("success", **{"rust-foundation": bad}), "true")
             self.assertTrue(any("rust-foundation" in p for p in problems), bad)
 
+    def test_unacquired_macos_runner_blocks_every_scope(self):
+        # A hosted runner that is never acquired cancels native-macos; its
+        # gate then fails. Neither may pass, even on docs-only scope.
+        for full, scoped in (("true", "success"), ("false", "skipped")):
+            problems = ci_merge_gate.evaluate(
+                needs(scoped, **{"native-macos": "cancelled", "test-macos": "failure"}), full)
+            self.assertTrue(any(p.startswith("native-macos:") for p in problems), full)
+            self.assertTrue(any(p.startswith("test-macos:") for p in problems), full)
+
     def test_skipped_native_job_blocks_full_scope(self):
         problems = ci_merge_gate.evaluate(needs("success", **{"rust-update-signed": "skipped"}), "true")
         self.assertTrue(any("rust-update-signed" in p for p in problems))
