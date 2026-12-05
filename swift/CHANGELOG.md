@@ -11,6 +11,18 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Added
+- `SymairaIcon.music` and `SymairaIcon.musicOff` (#535): a single eighth note
+  and its slashed variant, drawn in `Brand/Icons/icons.svg` and generated into
+  `SymairaIconData.swift`; both render in `SymairaIconView` and
+  `Image(symairaIcon:)`.
+
+### Changed
+- tvOS topography draws at scale 1 and lets the compositor upscale (#539). The
+  shader receives the drawable scale, so terrain, line widths and protection
+  margins keep their point geometry. While the display link runs it owns the
+  frame: geometry and state refreshes no longer draw a second frame per vsync.
+
 ### Fixed
 - `CosignCLIVerifier` passes the `verify-blob` subcommand before its flags;
   without it cosign failed with `unknown flag: --certificate` (#538).

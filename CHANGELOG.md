@@ -7,6 +7,13 @@ The GitHub Releases page is the authoritative source for complete release notes.
 - Swift update check: `CosignCLIVerifier` now runs `cosign verify-blob`. The
   subcommand was missing, so cosign rejected `--certificate` and every keyless
   signature check failed before verifying anything (#538).
+- Swift design kit: `SymairaIcon` gains `music` and `musicOff` in the Media
+  group for a background-music toggle, drawn on the same 24 pt grid and stroke
+  as `audio`; `musicOff` carries the same slash as `audioOff` (#535).
+- Swift design kit: on tvOS the topography draws at scale 1 and lets the
+  compositor upscale, so an Apple TV 4K shades a 1920x1080 drawable instead of
+  3840x2160 with unchanged point geometry. While the display link runs, geometry
+  and state refreshes no longer draw an extra frame outside it (#539).
 ## v0.29.0 — 2026-12-03
 
 - Swift design kit: `SymairaCardSection(title:footer:content:)` is the
