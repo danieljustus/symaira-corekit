@@ -11,6 +11,8 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-06
+
 ### Added
 - `Resources/Fonts/GoogleSansFlex.woff2` for web consumers (#541): the bundled
   TTF encoded as WOFF2 without table transforms or metadata (1,453,120 bytes

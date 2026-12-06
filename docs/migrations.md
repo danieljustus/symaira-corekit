@@ -10,6 +10,17 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## v0.31.0
+
+- **Web consumers:** `swift/Resources/Fonts/GoogleSansFlex.woff2` ships next to
+  the TTF. Serve it instead of the 3.9 MB TTF and the first load drops by
+  2.4 MB; the file is the same font encoded without WOFF2 table transforms or
+  metadata, so under the OFL it keeps the Google Sans Flex name. The fonts
+  README lists its checksum and `@font-face` rule.
+- **No consumer action:** no Rust crate and no Swift source changed, and the
+  WOFF2 is excluded from the `SymairaTheme` resource bundle, so an app that
+  pins the release needs no code change and does not grow.
+
 ## v0.30.0
 
 - **Rust consumers:** new crate `symaira-core-cli` for the global output
