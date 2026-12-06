@@ -12,14 +12,14 @@ behavior change worth confirming.
 
 ## v0.31.0
 
-- **Web consumers:** `swift/Resources/Fonts/GoogleSansFlex.woff2` ships next to
-  the TTF. Serve it instead of the 3.9 MB TTF and the first load drops by
-  2.4 MB; the file is the same font encoded without WOFF2 table transforms or
-  metadata, so under the OFL it keeps the Google Sans Flex name. The fonts
-  README lists its checksum and `@font-face` rule.
-- **No consumer action:** no Rust crate and no Swift source changed, and the
-  WOFF2 is excluded from the `SymairaTheme` resource bundle, so an app that
-  pins the release needs no code change and does not grow.
+- **Web consumers:** `swift/Sources/SymairaTheme/Resources/Fonts/GoogleSansFlex.woff2`
+  ships next to the TTF. Serve it instead of the 3.9 MB TTF and a first load
+  drops by 2.4 MB; the file is the same font encoded without WOFF2 table
+  transforms or metadata, so under the OFL it keeps the Google Sans Flex name.
+  The fonts README lists its checksum and `@font-face` rule.
+- **No consumer action:** no crate and no Swift API changed. `Package.swift`
+  only excludes the new WOFF2 from the `SymairaTheme` resource bundle, so an app
+  that pins the release keeps registering the TTF and does not grow.
 
 ## v0.30.0
 
