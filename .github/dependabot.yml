@@ -6,6 +6,10 @@ updates:
   # No gomod version updates: the frozen Go oracle corpus byte-pins go.mod
   # (#368) and the Go module is being retired (#373). Security alerts still
   # surface through Dependabot alerts.
+  # No cargo version updates either: Cargo.toml and Cargo.lock are bound inputs
+  # of the frozen FS/SEC and SQLite evidence, so a bump needs the recapture in
+  # docs/rust-port/adr-rust-003-candidate-source-scope.md ("Toolchain and
+  # dependency updates"). RustSec findings still arrive as Dependabot alerts.
   - package-ecosystem: "github-actions"
     # "/" covers .github/workflows; the composite action consumers call
     # (.github/actions/dependabot-corekit) pins its own actions/checkout.
