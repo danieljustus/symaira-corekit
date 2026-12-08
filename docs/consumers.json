@@ -150,23 +150,27 @@
     },
     {
       "repo": "danieljustus/symaira-vault",
-      "checkout_commit": "0a53832afc766fd3c4d80862548b1915623c4dc2",
-      "pins": [
-        "go.mod"
-      ],
+      "checkout_commit": "999c5b4d4c038d562a1e1e0bc58f07c3ade486ae",
+      "consumer_release": {
+        "tag": "v0.27.0",
+        "commit": "999c5b4d4c038d562a1e1e0bc58f07c3ade486ae"
+      },
+      "go_status": "retired",
+      "pins": [],
       "rust": {
         "status": "git",
         "package": "symaira-core-version",
         "version": "0.0.0",
-        "revision": "27177f25f551cecefa7bd6c4524abf175b3a75c7",
+        "revision": "ff416ea89c1f6f5e3e9d59f3f72f0e3a6ab5923b",
+        "tag": "v0.31.0",
         "manifest_paths": [
           "Cargo.toml",
           "crates/symvault-cli/Cargo.toml",
           "crates/symvault-core/Cargo.toml"
         ],
         "release": {
-          "tag": "v0.17.0",
-          "commit": "0c2c7769ac6074264e1c02fcdf903188b4f3fa08"
+          "tag": "v0.31.0",
+          "commit": "ff416ea89c1f6f5e3e9d59f3f72f0e3a6ab5923b"
         },
         "release_source": "corekit",
         "registry": {
@@ -177,23 +181,13 @@
             "status": "verified",
             "report": "evidence/standalone.json",
             "artifact": "evidence/artifact/symvault",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/var/folders/7v/7bpq0fjn44lflpxdylsx8qs40000gn/T/ev-home-lpi1dd8i /Users/daniel/.hermes/cache/scratch/evidence-wt/symaira-vault/evidence/artifact/symvault version",
+            "command": "env -i PATH=/usr/bin:/bin HOME=/tmp/ev-home-87_0ajma ./evidence/artifact/symvault version",
             "result": {
               "exit_code": 0,
-              "stdout": "symvault dev\n",
+              "stdout": "symvault 0.27.0\n",
               "stderr": ""
-            }
-          },
-          "rollback": {
-            "status": "verified",
-            "report": "evidence/rollback.json",
-            "artifact": "evidence/artifact/symvault-rollback-v0.22.1",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/var/folders/7v/7bpq0fjn44lflpxdylsx8qs40000gn/T/ev-home-h4czv9n1 /Users/daniel/.hermes/cache/scratch/evidence-wt/symaira-vault/evidence/artifact/symvault-rollback-v0.22.1 version",
-            "result": {
-              "exit_code": 0,
-              "stdout": "symvault dev\n",
-              "stderr": ""
-            }
+            },
+            "report_sha256": "bac7788570584af6de42ea787c76c17fb31e23aa221973d9978fb1a9c5c62fcb"
           }
         }
       }
