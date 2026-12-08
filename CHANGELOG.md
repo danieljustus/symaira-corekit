@@ -4,6 +4,8 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+## v0.31.1 — 2026-12-08
+
 - Rust: the workspace requires `serde_json` 1.0.157 and both lockfiles move to
   it (RUSTSEC-2026-0649, `RawValue` deserialized from a map skips JSON
   validation; RUSTSEC-2026-0650, stack overflow when parsing a `Value` from

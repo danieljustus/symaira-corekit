@@ -11,6 +11,8 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+## [0.31.1] - 2026-12-08
+
 ### Fixed
 - Content actions (`.symairaButtonStyle(.primary/.destructive/.secondary)` in the
   page tier) wrap their label at accessibility text sizes instead of truncating

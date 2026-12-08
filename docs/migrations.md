@@ -10,7 +10,7 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
-## Unreleased
+## v0.31.1
 
 - **Rust consumers:** no API change. The workspace now requires `serde_json`
   1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659), so
