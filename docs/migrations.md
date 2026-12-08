@@ -10,6 +10,15 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## Unreleased
+
+- **Rust consumers:** no API change. The workspace now requires `serde_json`
+  1.0.157 (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659), so
+  moving the CoreKit pin also moves `serde_json` in the consumer lockfile:
+  run `cargo update -p serde_json` together with the pin bump. A consumer that
+  pins `serde_json` exactly below 1.0.157 must raise that pin.
+- **Swift consumers:** no change.
+
 ## v0.31.0
 
 - **Web consumers:** `swift/Sources/SymairaTheme/Resources/Fonts/GoogleSansFlex.woff2`
