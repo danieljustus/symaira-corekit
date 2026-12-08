@@ -17,6 +17,9 @@ final class SymairaContentActionDynamicTypeTests: XCTestCase {
         XCTAssertNil(symairaContentActionLineLimit(.accessibility5))
     }
 
+    // tvOS draws the system bordered styles, which own their focus effects and metrics, so
+    // the Symaira capsule checks below do not apply there.
+    #if !os(tvOS)
     func testStandardSizeKeepsOneRowHeight() throws {
         for role in [SymairaButtonRole.primary, .secondary] {
             let short = try height(shortLabel, role, .large)
@@ -55,4 +58,5 @@ final class SymairaContentActionDynamicTypeTests: XCTestCase {
             size: CGSize(width: width, height: 800))
         return try XCTUnwrap(measured)
     }
+    #endif
 }
