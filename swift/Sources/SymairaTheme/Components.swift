@@ -634,6 +634,13 @@ extension View {
     }
 }
 
+/// Line limit of a content-action label (A11Y-4, #544): one line at standard text sizes so
+/// a row of actions keeps one height, no limit at accessibility sizes so the label wraps
+/// instead of truncating to "…". The capsule height is a minimum, so it grows with the text.
+func symairaContentActionLineLimit(_ size: DynamicTypeSize) -> Int? {
+    size.isAccessibilitySize ? nil : 1
+}
+
 /// Primary action: filled `ink` capsule with `surface` text and a bold label, as high as
 /// the extra-large native controls beside it. At most one per view. The destructive role
 /// draws the same capsule in `critical` with an `on-critical` label (ACTION-4).
@@ -641,6 +648,7 @@ public struct SymairaPrimaryButtonStyle: ButtonStyle {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let onPressChange: ((Bool) -> Void)?
     private let isDestructive: Bool
 
@@ -660,7 +668,8 @@ public struct SymairaPrimaryButtonStyle: ButtonStyle {
         SymairaIconHost(isPressed: configuration.isPressed) {
             configuration.label
                 .font(SymairaTypography.bodyEmphasized)
-                .lineLimit(1)
+                .lineLimit(symairaContentActionLineLimit(dynamicTypeSize))
+                .multilineTextAlignment(.center)
                 .foregroundStyle(label.color(for: colorScheme))
                 .padding(.horizontal, SymairaMetrics.contentActionHorizontalPadding)
                 .frame(minHeight: SymairaMetrics.contentActionHeight)
@@ -684,6 +693,7 @@ public struct SymairaSecondaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let onPressChange: ((Bool) -> Void)?
     /// Tests reach the opaque fallback with `false`; Reduce Transparency is read-only on macOS.
     let allowsGlass: Bool
@@ -703,7 +713,8 @@ public struct SymairaSecondaryButtonStyle: ButtonStyle {
             surface(
                 configuration.label
                     .font(SymairaTypography.bodyEmphasized)
-                    .lineLimit(1)
+                    .lineLimit(symairaContentActionLineLimit(dynamicTypeSize))
+                    .multilineTextAlignment(.center)
                     .foregroundStyle(SymairaTheme.foregroundPrimary(for: colorScheme))
                     .padding(.horizontal, SymairaMetrics.contentActionHorizontalPadding)
                     .frame(minHeight: SymairaMetrics.contentActionHeight),

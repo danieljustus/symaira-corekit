@@ -11,6 +11,11 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Fixed
+- Content actions (`.symairaButtonStyle(.primary/.destructive/.secondary)` in the
+  page tier) wrap their label at accessibility text sizes instead of truncating
+  it; standard sizes keep one line and the 36 pt height (A11Y-4, #544).
+
 ## [0.31.0] - 2026-12-06
 
 ### Added

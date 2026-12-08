@@ -17,7 +17,10 @@ behavior change worth confirming.
   moving the CoreKit pin also moves `serde_json` in the consumer lockfile:
   run `cargo update -p serde_json` together with the pin bump. A consumer that
   pins `serde_json` exactly below 1.0.157 must raise that pin.
-- **Swift consumers:** no change.
+- **Swift consumers:** page-tier content actions wrap their label at
+  accessibility text sizes on iOS, so a button grows taller there instead of
+  showing "…". Check screens that place content actions in a fixed-height
+  container at those sizes; standard sizes and macOS are unchanged.
 
 ## v0.31.0
 

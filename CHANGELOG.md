@@ -11,6 +11,10 @@ The GitHub Releases page is the authoritative source for complete release notes.
   key). `fuzz/Cargo.lock` also picks up `thiserror` 2.0.20, which the
   workspace already pins, so it resolves under `--locked` again. The frozen
   FS/SEC and SQLite evidence is re-captured for the new bound inputs (#542).
+- Swift design kit: primary, destructive and secondary content actions wrap
+  their label at accessibility text sizes instead of truncating it to "…";
+  standard sizes keep one line, so rows of actions still share one height
+  (A11Y-4, #544).
 
 ## v0.31.0 — 2026-12-06
 
