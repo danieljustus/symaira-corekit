@@ -1,8 +1,8 @@
 {
   "go": {
     "capture_interval": [
-      1796474217,
-      1796474222
+      1796756058,
+      1796756063
     ],
     "cases": [
       {
@@ -83,13 +83,13 @@
         "id": "SQL-003",
         "state": {
           "applied_at": [
-            "2026-12-05T12:37:02Z",
-            "2026-12-05T12:37:02Z"
+            "2026-12-08T18:54:23Z",
+            "2026-12-08T18:54:23Z"
           ],
           "applied_at_utc": true,
           "data": [
             {
-              "created_at": "2026-12-05T12:37:02Z",
+              "created_at": "2026-12-08T18:54:23Z",
               "id": "item-1",
               "name": "alpha"
             }
@@ -126,14 +126,14 @@
         "id": "SQL-004",
         "state": {
           "applied_at": [
-            "2026-12-05T12:37:02Z",
-            "2026-12-05T12:37:02Z"
+            "2026-12-08T18:54:23Z",
+            "2026-12-08T18:54:23Z"
           ],
           "applied_at_unchanged": true,
           "applied_at_utc": true,
           "data": [
             {
-              "created_at": "2026-12-05T12:37:02Z",
+              "created_at": "2026-12-08T18:54:23Z",
               "id": "item-1",
               "name": "alpha"
             }
@@ -300,7 +300,7 @@
         "scripts/rust-port/sqlite/main_test.go": "6bead4fe1755c3afb0a0272e2b3ae5d5333072e9d9ef78b11a88fe0b5afed7da",
         "scripts/rust-port/sqlite/migrations/001_test.sql": "31c01d0b463acd6a9f7b4c6b198fe998b26b3309ee31350ea4efff26efd13f79",
         "scripts/rust-port/sqlite/migrations/002_index.sql": "d605a1446f538f11e03213209af02a4f0a319ce82cb3720913b1698088d67449",
-        "scripts/rust-port/sqlite/test_acceptance.py": "c77809fc3ffff11cc6e7090892de63a3cafa5a7eed6dcf943c376f9927ed4850",
+        "scripts/rust-port/sqlite/test_acceptance.py": "e18b596244a70d4d5979fed0d39482e29e7a6e20d31cf76fc879519e90ea6578",
         "scripts/rust-port/sqlite/test_case_ids.py": "ab81b8da7e0f4154f7d1da4ecf11d659ca82ebf89d0c31a4e04d7cd021bda147",
         "scripts/rust-port/sqlite/test_cost_gate.py": "62433454e6f75856cbfd8aa119a01ff67d78254141e4c4cb6a2a1a94ae642572",
         "scripts/rust-port/sqlite/test_diff.py": "f8e9703c4d0960ca19943c6562e3356f59647b6eef91f832e7fde1ecfcb4df11",
@@ -471,13 +471,13 @@
     }
   },
   "rust": {
-    "binary_sha256": "59845cd67b2815a415c4568418b3f3e41e86fa1a9aea4505a2b854bc362b5e28",
+    "binary_sha256": "3adc2d147fa284d1691f60e0804dcb6f041eaa43a8a9608bc019189f66324a18",
     "candidate_base": "82968b4fc9537daf62c2008331f5e5ce5d32b6c6",
-    "candidate_manifest_sha256": "195147394cdc92e8241562000024efdbb47d5f710ae21eff7cdac24d49d922d1",
-    "candidate_revision": "cabcfae811274cd3b322d00f44c3ac928184766d",
+    "candidate_manifest_sha256": "bc0ce90a0e569f677ba9e3da1b17f55623884ff31a02176c91acd7e7a6d1beda",
+    "candidate_revision": "ff416ea89c1f6f5e3e9d59f3f72f0e3a6ab5923b",
     "capture_interval": [
-      1796474230,
-      1796474235
+      1796756070,
+      1796756075
     ],
     "cases": [
       {
@@ -511,7 +511,7 @@
       },
       {
         "id": "SQL-002",
-        "observed_busy_seconds": 5.044075292,
+        "observed_busy_seconds": 5.069143708,
         "state": {
           "connections": [
             {
@@ -561,12 +561,12 @@
         "id": "SQL-003",
         "state": {
           "applied_at": [
-            "2026-12-05T12:37:15Z",
-            "2026-12-05T12:37:15Z"
+            "2026-12-08T18:54:35Z",
+            "2026-12-08T18:54:35Z"
           ],
           "data": [
             {
-              "created_at": "2026-12-05T12:37:15Z",
+              "created_at": "2026-12-08T18:54:35Z",
               "id": "item-1",
               "name": "alpha"
             }
@@ -603,13 +603,13 @@
         "id": "SQL-004",
         "state": {
           "applied_at": [
-            "2026-12-05T12:37:15Z",
-            "2026-12-05T12:37:15Z"
+            "2026-12-08T18:54:35Z",
+            "2026-12-08T18:54:35Z"
           ],
           "applied_at_unchanged": true,
           "data": [
             {
-              "created_at": "2026-12-05T12:37:15Z",
+              "created_at": "2026-12-08T18:54:35Z",
               "id": "item-1",
               "name": "alpha"
             }
@@ -749,10 +749,10 @@
     },
     "source_hashes": {
       ".gitattributes": "21afaa90802761d0d8a3e8c4ab6cea036bbb535a19a09523b201dc6bfe6abf77",
-      ".github/workflows/ci.yml": "ca14ae34a4c4f8eaee345e1d47414a131af5624ba4fb45584e99cb21ef89f190",
-      "Cargo.lock": "f0c417a3fe741fccb6f24849b8b91e96ccadd6c1fbd35874660ef6aee2a8f1b4",
-      "Cargo.lock#dependency-closure": "1f32f37ede2fd184978f78f47b6595bee19c38974a2d9065f2947384eb6c3deb",
-      "Cargo.toml": "cb2b5f891ae5a0dd3bdb12a3cabf03fcd150b5a3d93c191a067702b756991e3d",
+      ".github/workflows/ci.yml": "41afc7bb2c14e5c62a0c52490855e94e006419508c3528391d8e600152107ece",
+      "Cargo.lock": "2d8b3d5d63bc7fc33768fc68239ac946ebaeee681b89da33192c017482f7c7b3",
+      "Cargo.lock#dependency-closure": "7019fbbc51bc2e3c136b9247a917ed222cb6515dd8733fd5a4d29a3b32eefbba",
+      "Cargo.toml": "17a422261ff467fd6166465d1b149375c166218b1f0afed3e1178182e29d3855",
       "rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9",
       "rust/symaira-core-cli/Cargo.toml": "2f4cb8e307629af24b46bb8b5240c8ea962a193d551ad5ded18984905f0aea7c",
       "rust/symaira-core-cli/src/lib.rs": "b49698e901fdc6e3809361ccb8b4aa7ce847d33660f5a190e79e5905f2aca94b",
@@ -862,7 +862,7 @@
       "scripts/rust-port/sqlite/main_test.go": "6bead4fe1755c3afb0a0272e2b3ae5d5333072e9d9ef78b11a88fe0b5afed7da",
       "scripts/rust-port/sqlite/migrations/001_test.sql": "31c01d0b463acd6a9f7b4c6b198fe998b26b3309ee31350ea4efff26efd13f79",
       "scripts/rust-port/sqlite/migrations/002_index.sql": "d605a1446f538f11e03213209af02a4f0a319ce82cb3720913b1698088d67449",
-      "scripts/rust-port/sqlite/test_acceptance.py": "c77809fc3ffff11cc6e7090892de63a3cafa5a7eed6dcf943c376f9927ed4850",
+      "scripts/rust-port/sqlite/test_acceptance.py": "e18b596244a70d4d5979fed0d39482e29e7a6e20d31cf76fc879519e90ea6578",
       "scripts/rust-port/sqlite/test_case_ids.py": "ab81b8da7e0f4154f7d1da4ecf11d659ca82ebf89d0c31a4e04d7cd021bda147",
       "scripts/rust-port/sqlite/test_cost_gate.py": "62433454e6f75856cbfd8aa119a01ff67d78254141e4c4cb6a2a1a94ae642572",
       "scripts/rust-port/sqlite/test_diff.py": "f8e9703c4d0960ca19943c6562e3356f59647b6eef91f832e7fde1ecfcb4df11",

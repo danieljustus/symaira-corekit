@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-08",
+ "maintainer_decision": "Re-registration under the maintainer's standing delegation of implementation decisions; verdicts, cases and accepted differences unchanged.",
+ "reason": "serde_json moves to 1.0.157 for RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 (#542): the workspace requirement in the root Cargo.toml and the serde_json entry of the lockfile dependency closure change. Both are enforced FS/SEC and SQLite inputs; test_acceptance.py pointing at differential-macos-serdejson157-20261208.json alters a bound SQLite harness file.",
+ "source_commit": "020ef9560b7d6c5aeae9c89ac407f8951baf9008",
+ "workflow_run": 48129765554,
+ "fs_sec": {
+  "anchors": {
+   "darwin-arm64": "f3516539a95d66b4bb5b370501a9ad116c8e0ce30fdd8029c3d6c1b3250efb3e",
+   "linux-amd64": "2298ec8a91a605b4e621296f0450a1254e737a5ecc784d5a5e3d2293f509c6cb",
+   "windows-amd64": "9cd98c130b84fba3eec1e5817fa9c9ba3b51b735145dbe324932decf9a1e4565"
+  },
+  "previous_anchors": {
+   "darwin-arm64": "b4ba4c2e21b3b40bf09bc8a45f7e00e03890d1e688ab0198fa82e0d3b15f59d3",
+   "linux-amd64": "b585c1726dd424bde67848eebc25ca63278643c4178fc869d22a0396fc209127",
+   "windows-amd64": "9cd98c130b84fba3eec1e5817fa9c9ba3b51b735145dbe324932decf9a1e4565"
+  },
+  "capture_run": 48129765554,
+  "artifacts": {
+   "linux-amd64": {
+    "artifact_id": 16196889989,
+    "fixture": "testdata/rust-port/fixtures/fs-secret/frozen-v1/linux-amd64.json",
+    "sha256": "2298ec8a91a605b4e621296f0450a1254e737a5ecc784d5a5e3d2293f509c6cb",
+    "source_commit": "020ef9560b7d6c5aeae9c89ac407f8951baf9008",
+    "workflow_run": 48129765554,
+    "run_attempt": 1,
+    "job_id": 147702564412
+   },
+   "darwin-arm64": {
+    "artifact_id": 16203834132,
+    "fixture": "testdata/rust-port/fixtures/fs-secret/frozen-v1/darwin-arm64.json",
+    "sha256": "f3516539a95d66b4bb5b370501a9ad116c8e0ce30fdd8029c3d6c1b3250efb3e",
+    "source_commit": "020ef9560b7d6c5aeae9c89ac407f8951baf9008",
+    "workflow_run": 48129765554,
+    "run_attempt": 3,
+    "job_id": 147739721631
+   }
+  },
+  "retained_unchanged": {
+   "windows-amd64": "outside the supported platform scope since #459; fixture and anchor kept as historical evidence; not replayed by any gate and no recapture is required"
+  },
+  "review": {
+   "linux-amd64": {
+    "case_inventory_identical": true,
+    "changed": [
+     "/capture/candidate/files[candidate/Cargo.lock#dependency-closure]/sha256",
+     "/capture/candidate/files[candidate/Cargo.toml]/sha256",
+     "/capture/candidate/head_after",
+     "/capture/candidate/head_before",
+     "/capture/commands[git-head-before]/stdout_sha256",
+     "/capture/commands[go-env-001]/stdout_bytes",
+     "/capture/commands[go-env-001]/stdout_sha256",
+     "/capture/commands[go-env-002]/stdout_bytes",
+     "/capture/commands[go-env-002]/stdout_sha256",
+     "/capture/commands[go-list-before]/stdout_sha256",
+     "/capture/commands[go-list-after]/stdout_sha256",
+     "/capture/commands[git-head-after]/stdout_sha256",
+     "/capture/go/modules_sha256",
+     "/capture/go/probe_binary_sha256",
+     "/capture/inputs/after_sha256",
+     "/capture/inputs/before_sha256",
+     "/capture/inputs/files[candidate/Cargo.lock#dependency-closure]/sha256",
+     "/capture/inputs/files[candidate/Cargo.toml]/sha256",
+     "/capture/inputs/files[modules/current-helper/effective.mod]/sha256",
+     "/capture/inputs/groups/candidate",
+     "/capture/inputs/groups/modules"
+    ],
+    "explained": "the root Cargo.toml (serde_json requirement 1.0.157) and the lockfile dependency closure (serde_json 1.0.151 -> 1.0.157) change their candidate records; commit heads and per-run identities; go env outputs are hosted-toolcache paths and the effective helper module, go list outputs and the rebuilt probe binary follow the per-run helper module replacement directory (helper go.mod/go.sum unchanged); Go observations byte-identical",
+    "observations_identical": true,
+    "probe_binary_sha256_identical": false
+   },
+   "darwin-arm64": {
+    "case_inventory_identical": true,
+    "changed": [
+     "/capture/candidate/files[candidate/Cargo.lock#dependency-closure]/sha256",
+     "/capture/candidate/files[candidate/Cargo.toml]/sha256",
+     "/capture/candidate/head_after",
+     "/capture/candidate/head_before",
+     "/capture/commands[git-head-before]/stdout_sha256",
+     "/capture/commands[go-env-000]/stdout_bytes",
+     "/capture/commands[go-env-000]/stdout_sha256",
+     "/capture/commands[go-env-004]/stdout_bytes",
+     "/capture/commands[go-env-004]/stdout_sha256",
+     "/capture/commands[go-list-before]/stdout_sha256",
+     "/capture/commands[go-list-after]/stdout_sha256",
+     "/capture/commands[git-head-after]/stdout_sha256",
+     "/capture/go/modules_sha256",
+     "/capture/go/probe_binary_sha256",
+     "/capture/inputs/after_sha256",
+     "/capture/inputs/before_sha256",
+     "/capture/inputs/files[candidate/Cargo.lock#dependency-closure]/sha256",
+     "/capture/inputs/files[candidate/Cargo.toml]/sha256",
+     "/capture/inputs/files[modules/current-helper/effective.mod]/sha256",
+     "/capture/inputs/groups/candidate",
+     "/capture/inputs/groups/modules"
+    ],
+    "explained": "the root Cargo.toml (serde_json requirement 1.0.157) and the lockfile dependency closure (serde_json 1.0.151 -> 1.0.157) change their candidate records; commit heads and per-run identities; go env outputs are hosted-toolcache paths and the effective helper module, go list outputs and the rebuilt probe binary follow the per-run helper module replacement directory (helper go.mod/go.sum unchanged); Go observations byte-identical",
+    "observations_identical": true,
+    "probe_binary_sha256_identical": false
+   }
+  }
+ },
+ "sqlite": {
+  "captures": {
+   "linux-amd64": {
+    "artifact_id": 16199567283,
+    "manifest": "testdata/rust-port/sqlite/frozen-v1/linux-amd64/sqlite-native-candidate-source.json",
+    "manifest_sha256": "bc0ce90a0e569f677ba9e3da1b17f55623884ff31a02176c91acd7e7a6d1beda",
+    "report": "testdata/rust-port/sqlite/frozen-v1/linux-amd64/sqlite-native-report.json",
+    "report_sha256": "4ea6cfcb192ec1026293caa5e375a08a9b5e96141ebd3bab0670fa35839ccc54",
+    "source_commit": "020ef9560b7d6c5aeae9c89ac407f8951baf9008",
+    "workflow_run": 48129765554,
+    "run_attempt": 1,
+    "job_id": 147702564428
+   },
+   "darwin-arm64": {
+    "artifact_id": 16201851517,
+    "manifest": "testdata/rust-port/sqlite/frozen-v1/darwin-arm64/sqlite-native-candidate-source.json",
+    "manifest_sha256": "bc0ce90a0e569f677ba9e3da1b17f55623884ff31a02176c91acd7e7a6d1beda",
+    "report": "testdata/rust-port/sqlite/frozen-v1/darwin-arm64/sqlite-native-report.json",
+    "report_sha256": "e1ead8455041524652e7a5616a77cd8c63b8b585718e78ea5eb1d4c89786ff96",
+    "source_commit": "020ef9560b7d6c5aeae9c89ac407f8951baf9008",
+    "workflow_run": 48129765554,
+    "run_attempt": 1,
+    "job_id": 147702564768
+   }
+  },
+  "previous": {
+   "linux-amd64": {
+    "artifact_id": 15931166027,
+    "manifest_sha256": "195147394cdc92e8241562000024efdbb47d5f710ae21eff7cdac24d49d922d1",
+    "report_sha256": "bbef8ac332d4da3c4602296b32bb93ddd2673f709088d5f5dbacb07bf1b7ef15",
+    "workflow_run": 47515000484
+   },
+   "darwin-arm64": {
+    "artifact_id": 15933290093,
+    "manifest_sha256": "195147394cdc92e8241562000024efdbb47d5f710ae21eff7cdac24d49d922d1",
+    "report_sha256": "9b655c0edc11bbf0dcb6725177317214dc610dad4d73126b9d513e4a7d447eac",
+    "workflow_run": 47515000484
+   }
+  },
+  "retained_unchanged": {
+   "windows-amd64": "outside the supported platform scope since #459; not replayed by any gate"
+  },
+  "review": {
+   "acceptance_capture": "testdata/rust-port/sqlite/differential-macos-serdejson157-20261208.json",
+   "candidate_revision": "ff416ea89c1f6f5e3e9d59f3f72f0e3a6ab5923b",
+   "changed_pointers": {
+    "linux-amd64": [
+     "/go/capture_interval[0]",
+     "/go/capture_interval[1]",
+     "/go/cases[SQL-003]/state/applied_at[0]",
+     "/go/cases[SQL-003]/state/applied_at[1]",
+     "/go/cases[SQL-003]/state/data[item-1]/created_at",
+     "/go/cases[SQL-004]/state/applied_at[0]",
+     "/go/cases[SQL-004]/state/applied_at[1]",
+     "/go/cases[SQL-004]/state/data[item-1]/created_at",
+     "/go/oracle/artifact_hashes/scripts/rust-port/sqlite/test_acceptance.py",
+     "/rust/binary_sha256",
+     "/rust/candidate_manifest_sha256",
+     "/rust/candidate_revision",
+     "/rust/capture_interval[0]",
+     "/rust/capture_interval[1]",
+     "/rust/cases[SQL-002]/observed_busy_seconds",
+     "/rust/cases[SQL-003]/state/applied_at[0]",
+     "/rust/cases[SQL-003]/state/applied_at[1]",
+     "/rust/cases[SQL-003]/state/data[item-1]/created_at",
+     "/rust/cases[SQL-004]/state/applied_at[0]",
+     "/rust/cases[SQL-004]/state/applied_at[1]",
+     "/rust/cases[SQL-004]/state/data[item-1]/created_at",
+     "/rust/source_hashes/.github/workflows/ci.yml",
+     "/rust/source_hashes/Cargo.lock",
+     "/rust/source_hashes/Cargo.lock#dependency-closure",
+     "/rust/source_hashes/Cargo.toml",
+     "/rust/source_hashes/scripts/rust-port/sqlite/test_acceptance.py"
+    ],
+    "darwin-arm64": [
+     "/go/capture_interval[0]",
+     "/go/capture_interval[1]",
+     "/go/cases[SQL-003]/state/applied_at[0]",
+     "/go/cases[SQL-003]/state/applied_at[1]",
+     "/go/cases[SQL-003]/state/data[item-1]/created_at",
+     "/go/cases[SQL-004]/state/applied_at[0]",
+     "/go/cases[SQL-004]/state/applied_at[1]",
+     "/go/cases[SQL-004]/state/data[item-1]/created_at",
+     "/go/oracle/artifact_hashes/scripts/rust-port/sqlite/test_acceptance.py",
+     "/rust/binary_sha256",
+     "/rust/candidate_manifest_sha256",
+     "/rust/candidate_revision",
+     "/rust/capture_interval[0]",
+     "/rust/capture_interval[1]",
+     "/rust/cases[SQL-002]/observed_busy_seconds",
+     "/rust/cases[SQL-003]/state/applied_at[0]",
+     "/rust/cases[SQL-003]/state/applied_at[1]",
+     "/rust/cases[SQL-003]/state/data[item-1]/created_at",
+     "/rust/cases[SQL-004]/state/applied_at[0]",
+     "/rust/cases[SQL-004]/state/applied_at[1]",
+     "/rust/cases[SQL-004]/state/data[item-1]/created_at",
+     "/rust/source_hashes/.github/workflows/ci.yml",
+     "/rust/source_hashes/Cargo.lock",
+     "/rust/source_hashes/Cargo.lock#dependency-closure",
+     "/rust/source_hashes/Cargo.toml",
+     "/rust/source_hashes/scripts/rust-port/sqlite/test_acceptance.py"
+    ]
+   },
+   "verdict": "passed on darwin-arm64 and linux-amd64: 6 cases, 42 checked fields, 0 differences, the same 9 accepted differences as the 2026-12-05 registration"
+  }
+ }
+}

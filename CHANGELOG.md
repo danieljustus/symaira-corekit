@@ -4,6 +4,14 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Rust: the workspace requires `serde_json` 1.0.157 and both lockfiles move to
+  it (RUSTSEC-2026-0649, `RawValue` deserialized from a map skips JSON
+  validation; RUSTSEC-2026-0650, stack overflow when parsing a `Value` from
+  untrusted input; RUSTSEC-2026-0659, non-UTF-8 error message for a `bool` map
+  key). `fuzz/Cargo.lock` also picks up `thiserror` 2.0.20, which the
+  workspace already pins, so it resolves under `--locked` again. The frozen
+  FS/SEC and SQLite evidence is re-captured for the new bound inputs (#542).
+
 ## v0.31.0 — 2026-12-06
 
 - Swift design kit: `GoogleSansFlex.woff2` (1.45 MB) is the web encoding of the

@@ -9,7 +9,9 @@ updates:
   # No cargo version updates either: Cargo.toml and Cargo.lock are bound inputs
   # of the frozen FS/SEC and SQLite evidence, so a bump needs the recapture in
   # docs/rust-port/adr-rust-003-candidate-source-scope.md ("Toolchain and
-  # dependency updates"). RustSec findings still arrive as Dependabot alerts.
+  # dependency updates"). RustSec findings surface through the weekly
+  # scheduled `cargo audit` CI jobs and OpenSSF Scorecard; Dependabot alerts
+  # only cover advisories GitHub has imported, which can lag or never happen.
   - package-ecosystem: "github-actions"
     # "/" covers .github/workflows; the composite action consumers call
     # (.github/actions/dependabot-corekit) pins its own actions/checkout.

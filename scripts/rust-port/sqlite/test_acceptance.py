@@ -12,7 +12,7 @@ import typed_contract
 
 
 class AcceptanceControls(unittest.TestCase):
-    CURRENT_CAPTURE = 'testdata/rust-port/sqlite/differential-macos-corecli-xmod040-20261205.json'
+    CURRENT_CAPTURE = 'testdata/rust-port/sqlite/differential-macos-serdejson157-20261208.json'
     # A file that genuinely determines the built artifact and its observations.
     ENFORCED_KEY = 'rust/symaira-core-sqlite/src/lib.rs'
 
