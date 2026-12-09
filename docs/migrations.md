@@ -10,6 +10,14 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## Unreleased
+
+- **Rust consumers:** no API change. The workspace pins `serde` 1.0.230
+  instead of the yanked 1.0.229, so moving the CoreKit pin also moves `serde`,
+  `serde_core` and `serde_derive` in the consumer lockfile: run
+  `cargo update -p serde` together with the pin bump. A consumer that pins
+  `serde` exactly to 1.0.229 must raise that pin.
+
 ## v0.31.1
 
 - **Rust consumers:** no API change. The workspace now requires `serde_json`
