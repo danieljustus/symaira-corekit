@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "source_commit": "020ef9560b7d6c5aeae9c89ac407f8951baf9008",
+  "source_commit": "d6e0fc28f6522103a8459fa65740dc6c4351dd67",
   "oracle_commit": "f3d3eb79b9b1f31b4f973d2ed518a8292cedf588",
-  "capture_run": 48129765554,
-  "provenance_review": "docs/rust-port/evidence/frozen-reregistration-20261208.json",
-  "registration_review": "docs/rust-port/evidence/frozen-reregistration-20261208.json",
+  "capture_run": 48201033918,
+  "provenance_review": "docs/rust-port/evidence/frozen-reregistration-20261209.json",
+  "registration_review": "docs/rust-port/evidence/frozen-reregistration-20261209.json",
   "fixtures": [
     {
       "target": "darwin-arm64",
       "path": "darwin-arm64.json",
-      "sha256": "f3516539a95d66b4bb5b370501a9ad116c8e0ce30fdd8029c3d6c1b3250efb3e",
+      "sha256": "dd9abad826e3e095d8b5b89e8cad398c4290ab147526c4f12e7e1d4f092a508a",
       "case_count": 13,
       "path_control_count": 9
     },
     {
       "target": "linux-amd64",
       "path": "linux-amd64.json",
-      "sha256": "2298ec8a91a605b4e621296f0450a1254e737a5ecc784d5a5e3d2293f509c6cb",
+      "sha256": "2d0db7315ee7619f73e6bd2983c329ebbaeebf3839bf5c4c68d81f572a28fbb9",
       "case_count": 13,
       "path_control_count": 9
     },
