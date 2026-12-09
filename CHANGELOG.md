@@ -4,6 +4,8 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+## v0.31.2 — 2026-12-09
+
 - Rust: the workspace pins `serde` 1.0.230, with `serde_core` and
   `serde_derive`, in both lockfiles; crates.io yanked 1.0.229 the day after
   v0.31.1 shipped, so a locked consumer could no longer resolve it. The frozen

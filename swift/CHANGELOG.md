@@ -11,6 +11,13 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+## [0.31.2] - 2026-12-09
+
+### Changed
+- None in Swift: this release pins `serde` 1.0.230 in the Rust
+  workspace and re-registers the frozen evidence. The tag advances so the
+  single tag series stays aligned (ADR 0006).
+
 ## [0.31.1] - 2026-12-08
 
 ### Fixed

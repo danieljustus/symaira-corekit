@@ -10,7 +10,7 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
-## Unreleased
+## v0.31.2
 
 - **Rust consumers:** no API change. The workspace pins `serde` 1.0.230
   instead of the yanked 1.0.229, so moving the CoreKit pin also moves `serde`,
