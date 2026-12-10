@@ -150,10 +150,10 @@
     },
     {
       "repo": "danieljustus/symaira-vault",
-      "checkout_commit": "999c5b4d4c038d562a1e1e0bc58f07c3ade486ae",
+      "checkout_commit": "ca114c11d7436534fdc2aada115110c3a2988e15",
       "consumer_release": {
-        "tag": "v0.27.0",
-        "commit": "999c5b4d4c038d562a1e1e0bc58f07c3ade486ae"
+        "tag": "v0.27.1",
+        "commit": "ca114c11d7436534fdc2aada115110c3a2988e15"
       },
       "go_status": "retired",
       "pins": [],
@@ -161,16 +161,16 @@
         "status": "git",
         "package": "symaira-core-version",
         "version": "0.0.0",
-        "revision": "ff416ea89c1f6f5e3e9d59f3f72f0e3a6ab5923b",
-        "tag": "v0.31.0",
+        "revision": "5e000601e4b38cc5d62c45d894030a5750ccbccd",
+        "tag": "v0.31.2",
         "manifest_paths": [
           "Cargo.toml",
           "crates/symvault-cli/Cargo.toml",
           "crates/symvault-core/Cargo.toml"
         ],
         "release": {
-          "tag": "v0.31.0",
-          "commit": "ff416ea89c1f6f5e3e9d59f3f72f0e3a6ab5923b"
+          "tag": "v0.31.2",
+          "commit": "5e000601e4b38cc5d62c45d894030a5750ccbccd"
         },
         "release_source": "corekit",
         "registry": {
@@ -181,13 +181,13 @@
             "status": "verified",
             "report": "evidence/standalone.json",
             "artifact": "evidence/artifact/symvault",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/tmp/ev-home-87_0ajma ./evidence/artifact/symvault version",
+            "command": "env -i PATH=/usr/bin:/bin HOME=/tmp/ev-home-6j28mzf0 ./evidence/artifact/symvault version",
             "result": {
               "exit_code": 0,
-              "stdout": "symvault 0.27.0\n",
+              "stdout": "symvault 0.27.1\n",
               "stderr": ""
             },
-            "report_sha256": "bac7788570584af6de42ea787c76c17fb31e23aa221973d9978fb1a9c5c62fcb"
+            "report_sha256": "71ea5f80040d4ea12c496667289006f21380df3f2da81bf9bd8023b3ee950e87"
           }
         }
       }
