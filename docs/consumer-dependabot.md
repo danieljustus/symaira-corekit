@@ -99,7 +99,9 @@ permissions:
   actions: write
 jobs:
   corekit:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    # The sync commit's own run is started by the deploy-key owner, gets no
+    # Dependabot secrets and has nothing left to do, so skip it.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
