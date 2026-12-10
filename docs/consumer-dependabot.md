@@ -127,11 +127,13 @@ merges at once.
 
 A merge performed for a GitHub App starts the default branch's `push`
 workflows; one performed for `GITHUB_TOKEN` does not. Once per owner, create a
-GitHub App with repository permissions Contents: read and write, Pull
-requests: read and write, Actions: read and write, install it on the consumer
-repositories, and store its client ID and private key as the Dependabot
-secrets `COREKIT_APP_CLIENT_ID` and `COREKIT_APP_PRIVATE_KEY`. The job then
-mints a short-lived installation token for this repository and passes it on:
+GitHub App with repository permissions Contents, Pull requests, Actions and
+Workflows, each read and write (Workflows because the updates of the action pin
+itself edit `.github/workflows`), install it only on the consumer repositories,
+and store its client ID and private key as the Dependabot secrets
+`COREKIT_APP_CLIENT_ID` and `COREKIT_APP_PRIVATE_KEY`. The job then mints a
+short-lived installation token for this repository, limited to those four
+permissions, and passes it on:
 
 ```yaml
     steps:
@@ -140,11 +142,16 @@ mints a short-lived installation token for this repository and passes it on:
         with:
           client-id: ${{ secrets.COREKIT_APP_CLIENT_ID }}
           private-key: ${{ secrets.COREKIT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: write
+          permission-workflows: write
       - uses: danieljustus/symaira-corekit/.github/actions/dependabot-corekit@<full-sha> # vX.Y.Z
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           ssh-key: ${{ secrets.COREKIT_SYNC_DEPLOY_KEY }}
 ```
 
-Without the App the action keeps working; only the push CI run on the merged
-head is missing.
+Without the `permission-*` inputs the token inherits every permission of the
+installation (zizmor `github-app`). Without the App the action keeps working;
+only the push CI run on the merged head is missing.
