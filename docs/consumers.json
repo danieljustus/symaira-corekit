@@ -150,10 +150,10 @@
     },
     {
       "repo": "danieljustus/symaira-vault",
-      "checkout_commit": "ca114c11d7436534fdc2aada115110c3a2988e15",
+      "checkout_commit": "e5cccd2a7ee13dc5003dd9d5029005a828651a6d",
       "consumer_release": {
-        "tag": "v0.27.1",
-        "commit": "ca114c11d7436534fdc2aada115110c3a2988e15"
+        "tag": "v0.27.2",
+        "commit": "e5cccd2a7ee13dc5003dd9d5029005a828651a6d"
       },
       "go_status": "retired",
       "pins": [],
@@ -181,13 +181,13 @@
             "status": "verified",
             "report": "evidence/standalone.json",
             "artifact": "evidence/artifact/symvault",
-            "command": "env -i PATH=/usr/bin:/bin HOME=/tmp/ev-home-6j28mzf0 ./evidence/artifact/symvault version",
+            "command": "env -i PATH=/usr/bin:/bin HOME=/tmp/ev-home-ch5lljro ./evidence/artifact/symvault version",
             "result": {
               "exit_code": 0,
-              "stdout": "symvault 0.27.1\n",
+              "stdout": "symvault 0.27.2\n",
               "stderr": ""
             },
-            "report_sha256": "71ea5f80040d4ea12c496667289006f21380df3f2da81bf9bd8023b3ee950e87"
+            "report_sha256": "d762854ddf34d2c8002eb4ce3fb11e887ca941a7cdba09f65c313e28aa86d82b"
           }
         }
       }
