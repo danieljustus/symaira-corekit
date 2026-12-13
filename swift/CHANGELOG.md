@@ -11,6 +11,12 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Fixed
+- `CosignCLIVerifier` finds a Homebrew or per-user `cosign` in apps started
+  from the Finder or the Dock: after the process `PATH` it searches
+  `/opt/homebrew/bin`, `/usr/local/bin` and `~/.local/bin`
+  (`fallbackSearchDirectories`, overridable in `init`) (#547).
+
 ### Changed
 - GUIDELINES.md section 13: the manual checklist gains a rendered
   accessibility check for A11Y-4/A11Y-5 with an evidence format (size

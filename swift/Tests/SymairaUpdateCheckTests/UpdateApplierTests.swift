@@ -876,6 +876,63 @@ final class UpdateApplierTests: XCTestCase {
         XCTAssertEqual(config.certificateFileName(tag: "v2.3.4"), cliVerifier.certificateFileName(tag: "v2.3.4"))
     }
 
+    func testCosignSearchDirectoriesAppendFallbackAfterMinimalFinderPATH() {
+        // A Finder/Dock launch inherits only the launchd PATH (#547).
+        let dirs = CosignCLIVerifier.cosignSearchDirectories(
+            processPATH: "/usr/bin:/bin:/usr/sbin:/sbin",
+            fallback: ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]
+        )
+        XCTAssertEqual(dirs, ["/usr/bin", "/bin", "/usr/sbin", "/sbin", "/opt/homebrew/bin", "/usr/local/bin"])
+        XCTAssertEqual(CosignCLIVerifier.cosignSearchDirectories(processPATH: "", fallback: []), [])
+        XCTAssertEqual(
+            Array(CosignCLIVerifier.defaultFallbackSearchDirectories.prefix(2)),
+            ["/opt/homebrew/bin", "/usr/local/bin"]
+        )
+        XCTAssertEqual(
+            CosignCLIVerifier(repo: "o/r", binaryName: "b").fallbackSearchDirectories,
+            CosignCLIVerifier.defaultFallbackSearchDirectories
+        )
+    }
+
+    func testCosignCLIVerifierRunsFallbackCosignUnderMinimalFinderPATH() async throws {
+        // End to end (#547): with the launchd PATH a cosign that lives only in
+        // a fallback directory is found and executed.
+        let fallback = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cosign-fallback-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: fallback, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: fallback) }
+        let fake = fallback.appendingPathComponent("cosign")
+        try Data("#!/bin/sh\nexit 0\n".utf8).write(to: fake)
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: fake.path)
+
+        let originalPATH = ProcessInfo.processInfo.environment["PATH"] ?? ""
+        setenv("PATH", "/usr/bin:/bin:/usr/sbin:/sbin", 1)
+        defer { setenv("PATH", originalPATH, 1) }
+
+        let verifier = CosignCLIVerifier(
+            repo: "danieljustus/symaira-vault", binaryName: "symvault", fallbackSearchDirectories: [fallback.path])
+        try await verifier.verifySignature(
+            content: Data("content".utf8),
+            signature: Data("signature".utf8),
+            certificate: Data("certificate".utf8)
+        )
+    }
+
+    func testLocateCosignFindsExecutableInFallbackDirectoryWithMinimalPATH() throws {
+        let fallback = FileManager.default.temporaryDirectory
+            .appendingPathComponent("cosign-fallback-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: fallback, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: fallback) }
+        let fake = fallback.appendingPathComponent("cosign")
+        try Data("#!/bin/sh\nexit 0\n".utf8).write(to: fake)
+
+        let dirs = CosignCLIVerifier.cosignSearchDirectories(processPATH: "/usr/bin:/bin", fallback: [fallback.path])
+        // Not executable yet: a plain file must not be picked.
+        XCTAssertNil(CosignCLIVerifier.locateCosign(in: [fallback.path]))
+        try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: fake.path)
+        XCTAssertEqual(CosignCLIVerifier.locateCosign(in: dirs)?.path, fake.path)
+    }
+
     func testCosignCLIVerifierPassesVerifyBlobSubcommandFirst() {
         let arguments = CosignCLIVerifier.verifyBlobArguments(
             certificatePath: "/tmp/certificate.pem",
@@ -1652,7 +1709,9 @@ final class UpdateApplierTests: XCTestCase {
         setenv("PATH", "/usr/bin:/bin", 1)
         defer { setenv("PATH", originalPATH, 1) }
 
-        let verifier = CosignCLIVerifier(repo: "danieljustus/symaira-vault", binaryName: "symvault")
+        // No fallback directories: a Homebrew cosign on this host must not be found.
+        let verifier = CosignCLIVerifier(
+            repo: "danieljustus/symaira-vault", binaryName: "symvault", fallbackSearchDirectories: [])
 
         do {
             try await verifier.verifySignature(

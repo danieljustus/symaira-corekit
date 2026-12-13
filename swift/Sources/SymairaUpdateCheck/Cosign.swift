@@ -130,24 +130,56 @@ public struct CosignCLIVerifier: CosignVerifier, Sendable {
     public let downloadBaseURL: String
     /// The certificate identity regexp.
     public let identityRegexp: String
+    /// Directories searched for `cosign` after the process `PATH`.
+    public let fallbackSearchDirectories: [String]
     /// HTTP client for fetching artifacts.
     private let httpClient: UpdateHTTPClient
 
     /// The OIDC issuer for cosign keyless signatures.
     public static let oidcIssuer = "https://token.actions.githubusercontent.com"
 
+    /// Default directories searched after the process `PATH`. An app started
+    /// from the Finder or the Dock inherits `PATH=/usr/bin:/bin:/usr/sbin:/sbin`,
+    /// which misses Homebrew (`/opt/homebrew/bin`, `/usr/local/bin`) and
+    /// per-user installs (`~/.local/bin`). The Homebrew entries match
+    /// `CLIRunner.augmentedPATHPrefix`.
+    public static var defaultFallbackSearchDirectories: [String] {
+        [
+            "/opt/homebrew/bin",
+            "/usr/local/bin",
+            FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".local/bin").path,
+        ]
+    }
+
     public init(
         repo: String,
         binaryName: String,
         downloadBaseURL: String = "",
         identityRegexp: String = "",
-        httpClient: UpdateHTTPClient = URLSession.shared
+        httpClient: UpdateHTTPClient = URLSession.shared,
+        fallbackSearchDirectories: [String] = CosignCLIVerifier.defaultFallbackSearchDirectories
     ) {
         self.repo = repo
         self.binaryName = binaryName
         self.downloadBaseURL = downloadBaseURL
         self.identityRegexp = identityRegexp
         self.httpClient = httpClient
+        self.fallbackSearchDirectories = fallbackSearchDirectories
+    }
+
+    /// The process `PATH` entries in order, then the fallback directories,
+    /// without empty or repeated entries.
+    static func cosignSearchDirectories(processPATH: String, fallback: [String]) -> [String] {
+        var seen = Set<String>()
+        return (processPATH.split(separator: ":").map(String.init) + fallback)
+            .filter { !$0.isEmpty && seen.insert($0).inserted }
+    }
+
+    /// The first executable `cosign` in `directories`, or nil.
+    static func locateCosign(in directories: [String]) -> URL? {
+        directories.lazy
+            .map { URL(fileURLWithPath: $0).appendingPathComponent("cosign") }
+            .first { FileManager.default.isExecutableFile(atPath: $0.path) }
     }
 
     /// Returns the identity regexp, defaulting to a GitHub Actions release
@@ -237,17 +269,15 @@ public struct CosignCLIVerifier: CosignVerifier, Sendable {
             )
         }
 
-        // Resolve cosign from the process PATH. GUI-launched apps should
-        // augment their environment (e.g. via CLIRunner.augmentedEnvironment)
-        // before reaching this point so Homebrew-installed cosign is reachable.
-        let envPath = ProcessInfo.processInfo.environment["PATH"] ?? ""
-        let searchDirs = envPath.split(separator: ":").map(String.init)
-        guard
-            let cosignURL = searchDirs.lazy
-                .map({ URL(fileURLWithPath: $0).appendingPathComponent("cosign") })
-                .first(where: { FileManager.default.isExecutableFile(atPath: $0.path) })
-        else {
-            let searched = searchDirs.isEmpty ? "empty PATH" : searchDirs.joined(separator: ":")
+        // Resolve cosign from the process PATH, then from the fallback
+        // directories, so a Homebrew cosign is found when the app was started
+        // from the Finder or the Dock with the minimal launchd PATH.
+        let searchDirs = Self.cosignSearchDirectories(
+            processPATH: ProcessInfo.processInfo.environment["PATH"] ?? "",
+            fallback: fallbackSearchDirectories
+        )
+        guard let cosignURL = Self.locateCosign(in: searchDirs) else {
+            let searched = searchDirs.isEmpty ? "no directories" : searchDirs.joined(separator: ":")
             throw UpdateApplierError.cosignVerificationFailed(
                 "cosign CLI not found — searched \(searched); install from https://docs.sigstore.dev"
             )
