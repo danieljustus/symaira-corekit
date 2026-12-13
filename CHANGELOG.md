@@ -4,6 +4,9 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Swift GUI guidelines: the review checklist adds a rendered Dynamic Type and
+  accessibility-fallback check with a recorded evidence format (#550).
+
 ## v0.31.2 — 2026-12-09
 
 - Rust: the workspace pins `serde` 1.0.230, with `serde_core` and

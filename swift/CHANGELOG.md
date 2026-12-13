@@ -11,6 +11,13 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Changed
+- GUIDELINES.md section 13: the manual checklist gains a rendered
+  accessibility check for A11Y-4/A11Y-5 with an evidence format (size
+  category, width, visible text, VoiceOver, Reduce Transparency, Increase
+  Contrast, passed/failed/not run/not applicable); a clean `gui-review.py`
+  report no longer stands in for runtime compliance (#550).
+
 ## [0.31.2] - 2026-12-09
 
 ### Changed
