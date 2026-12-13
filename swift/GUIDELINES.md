@@ -536,6 +536,37 @@ do not fail `--fail-on error`. Project-level absences cannot be allowed.
 11. A11Y-1: labels on every control.
 12. Both appearances and Reduce Motion checked in a running build; say what
     was not run.
+13. A11Y-4 and A11Y-5: the rendered accessibility check below, once per
+    stateful tile, row or card.
+
+**Rendered accessibility check.** A clean `gui-review.py` report covers only
+the mechanical rules; it never implies runtime compliance with A11Y-4 or
+A11Y-5. A full `accessibilityLabel` does not prove the caption beside it is
+visible either. In a running build, at the largest accessibility size the
+platform offers and at the narrowest supported width, record one line per
+screen element:
+
+```text
+RequestsView row (iOS 26 sim, iPhone SE width, AX5, dark, de):
+  visible: "Fortsetzen · 1:42:05 verbleibend" - passed (wraps to 2 lines, no overlap with progress or actions)
+  state change: paused -> playing - passed
+  VoiceOver name/value/action - passed; Reduce Transparency - passed; Increase Contrast - passed
+  keyboard (Mac) - not applicable; TV focus - not run (no tvOS target in this build)
+Continue tile (iOS 26 sim, iPhone SE width, AX3, light, en):
+  visible: "1:42:05 left" - failed (clipped to "1:4…" by a fixed tile height; VoiceOver still reads the full value)
+```
+
+- Record platform, actual size category, width, appearance and language. Use
+  the longest localized string and at least one state change.
+- Name the text that must stay visible and state whether text, progress and
+  actions overlap or clip. A timestamp truncated to "1:4…" or hidden behind a
+  progress bar is `failed`, even when VoiceOver reads the full value.
+- Check VoiceOver name, value and action, Reduce Transparency and Increase
+  Contrast where the platform supports them, plus the target's own input:
+  keyboard access on macOS, focus on tvOS.
+- Each check is `passed`, `failed`, `not run` or `not applicable`; never leave
+  one out. Evidence is sanitized: fixture data only, no personal libraries,
+  accounts or paths.
 
 ## 14. Anti-patterns (flag on sight)
 
