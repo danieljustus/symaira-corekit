@@ -4,6 +4,8 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+## v0.31.3 — 2026-12-13
+
 - Swift update check: `CosignCLIVerifier` also searches `/opt/homebrew/bin`,
   `/usr/local/bin` and `~/.local/bin` after the process `PATH`, so signed
   updates verify in apps started from the Finder or the Dock (#547).

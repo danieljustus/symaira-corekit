@@ -10,6 +10,23 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## v0.31.3
+
+- **Rust consumers:** no change; the tag advances with the Swift package
+  (one tag series, ADR 0006).
+- **Swift consumers:** `CosignCLIVerifier` now searches `/opt/homebrew/bin`,
+  `/usr/local/bin` and `~/.local/bin` after the process `PATH`, so signed
+  updates verify in apps started from the Finder or the Dock. Its `init`
+  gains `fallbackSearchDirectories` (default
+  `CosignCLIVerifier.defaultFallbackSearchDirectories`); existing call sites
+  compile unchanged. An app that ships its own verifier only to add those
+  directories can switch back to `CosignCLIVerifier`. To keep the old
+  `PATH`-only lookup, pass `fallbackSearchDirectories: []`.
+- **GUI reviews:** `swift/GUIDELINES.md` section 13 adds a rendered
+  accessibility check (Dynamic Type, Reduce Transparency, Increase Contrast,
+  VoiceOver) with an evidence format; product reviews record it per stateful
+  tile, row or card.
+
 ## v0.31.2
 
 - **Rust consumers:** no API change. The workspace pins `serde` 1.0.230
