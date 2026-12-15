@@ -99,6 +99,7 @@ public struct SymairaBadge: View {
 
 public struct SymairaNotice: View {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private let title: String?
     private let message: String
@@ -119,34 +120,25 @@ public struct SymairaNotice: View {
 
     public var body: some View {
         let toneColor = tone.foreground(for: colorScheme)
-        HStack(alignment: .top, spacing: SymairaSpacing.medium) {
-            SymairaIconView(tone.symairaIcon, size: 20)
-                .foregroundStyle(toneColor)
-
-            // The message must take its width from the container rather than
-            // from `.fixedSize(horizontal: false, vertical: true)` next to a
-            // `Spacer`: that combination has no solution inside a
-            // NavigationSplitView detail column on macOS 26, and a message long
-            // enough to wrap leaves the whole window blank (#68).
-            VStack(alignment: .leading, spacing: SymairaSpacing.xSmall) {
-                if let title {
-                    Text(title)
-                        .font(SymairaTypography.subheading)
-                        .foregroundStyle(SymairaTheme.foregroundPrimary(for: colorScheme))
-                        .frame(maxWidth: .infinity, alignment: .leading)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                // At accessibility sizes the icon column and the dismiss button would leave the
+                // message narrower than one long word, which then breaks mid-word (A11Y-4, #555).
+                // They move into a row above, and the message gets the full width.
+                VStack(alignment: .leading, spacing: SymairaSpacing.small) {
+                    HStack(alignment: .top, spacing: SymairaSpacing.medium) {
+                        icon(toneColor)
+                        Spacer(minLength: 0)
+                        dismissButton
+                    }
+                    text
                 }
-                // Running text keeps a readable measure even in a wide notice (LAYOUT-2).
-                Text(message)
-                    .symairaText(.secondary)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: SymairaMetrics.proseMeasure, alignment: .leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-
-            if let onDismiss {
-                SymairaPlainIconButton(title: Text(SymairaStrings.dismiss), icon: .close, size: 16, action: onDismiss)
-                    .frame(minWidth: 24, minHeight: 24)
-                    .foregroundStyle(SymairaTheme.foregroundMuted(for: colorScheme))
+            } else {
+                HStack(alignment: .top, spacing: SymairaSpacing.medium) {
+                    icon(toneColor)
+                    text
+                    dismissButton
+                }
             }
         }
         .padding(SymairaSpacing.medium)
@@ -160,6 +152,42 @@ public struct SymairaNotice: View {
         )
         .accessibilityElement(children: onDismiss == nil ? .combine : .contain)
         .topoProtected(hill: true)
+    }
+
+    private func icon(_ toneColor: Color) -> some View {
+        SymairaIconView(tone.symairaIcon, size: 20)
+            .foregroundStyle(toneColor)
+    }
+
+    // The message must take its width from the container rather than
+    // from `.fixedSize(horizontal: false, vertical: true)` next to a
+    // `Spacer`: that combination has no solution inside a
+    // NavigationSplitView detail column on macOS 26, and a message long
+    // enough to wrap leaves the whole window blank (#68).
+    private var text: some View {
+        VStack(alignment: .leading, spacing: SymairaSpacing.xSmall) {
+            if let title {
+                Text(title)
+                    .font(SymairaTypography.subheading)
+                    .foregroundStyle(SymairaTheme.foregroundPrimary(for: colorScheme))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            // Running text keeps a readable measure even in a wide notice (LAYOUT-2).
+            Text(message)
+                .symairaText(.secondary)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: SymairaMetrics.proseMeasure, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    @ViewBuilder
+    private var dismissButton: some View {
+        if let onDismiss {
+            SymairaPlainIconButton(title: Text(SymairaStrings.dismiss), icon: .close, size: 16, action: onDismiss)
+                .frame(minWidth: 24, minHeight: 24)
+                .foregroundStyle(SymairaTheme.foregroundMuted(for: colorScheme))
+        }
     }
 }
 

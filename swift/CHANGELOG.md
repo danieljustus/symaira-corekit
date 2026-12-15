@@ -11,6 +11,22 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+### Fixed
+- `SymairaPrimaryButtonStyle` (also the destructive role) and the opaque
+  `SymairaSecondaryButtonStyle` fallback shift their fill while the pointer is
+  over them, on macOS and with the iPad pointer; animated with
+  `transitionFast`, without animation under Reduce Motion (POINTER-1, #553).
+- Accessibility text sizes (A11Y-4, #555): the `SymairaPage` subtitle wraps
+  instead of ending in "…"; `SymairaNotice` moves its icon and dismiss button
+  into a row above the message, so a long word is no longer broken in the
+  middle; `SymairaTypography.micro` (`.sectionLabel`) scales relative to
+  `.caption` instead of `.caption2`, which Apple's accessibility audit reports
+  as only partially supporting Dynamic Type.
+
+### Changed
+- GUIDELINES.md POINTER-1: shared buttons keep the system arrow pointer; the
+  pointing hand (`.pointerStyle(.link)`) is reserved for links.
+
 ## [0.31.3] - 2026-12-13
 
 ### Fixed

@@ -19,6 +19,7 @@ public struct SymairaPage<Toolbar: View, Content: View>: View {
     private let content: Content
     private let showsToolbar: Bool
     @ScaledMetric private var toolbarHeight = SymairaPageLayout.toolbarHeight
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     public init(
         title: String, subtitle: String? = nil, scrolls: Bool = true,
@@ -53,7 +54,9 @@ public struct SymairaPage<Toolbar: View, Content: View>: View {
                 Text(subtitle ?? " ")
                     .symairaText(.caption)
                     .foregroundStyle(SymairaTokens.ink3)
-                    .lineLimit(1)
+                    // One line keeps the header stable; at accessibility sizes it wraps instead of
+                    // ending in "…" (A11Y-4, #555).
+                    .lineLimit(symairaContentActionLineLimit(dynamicTypeSize))
                     .topoProtected()
                     .accessibilityHidden(subtitle == nil)
             }

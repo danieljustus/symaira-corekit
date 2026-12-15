@@ -64,7 +64,9 @@ public enum SymairaTypography {
         .lineHeight(1.4)
 
     /// Uppercase group labels. The smallest role that still has to stay legible. Figtree 11.5 / 600.
-    public static let micro = SymairaFont.font(size: 11.5, weight: 600, relativeTo: .caption2, family: .text)
+    /// Scales with `.caption` like ``caption``: Apple's accessibility audit reports text relative
+    /// to `.caption2` as only partially supporting Dynamic Type (#555).
+    public static let micro = SymairaFont.font(size: 11.5, weight: 600, relativeTo: .caption, family: .text)
         .lineHeight(1.4)
 
     /// Live value next to a control (brightness, fan speed). Figtree 18 / 700, tabular digits.

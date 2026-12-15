@@ -4,6 +4,13 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+- Swift GUI: the primary, destructive and opaque secondary page buttons show a
+  hover state on macOS; shared buttons keep the arrow pointer (#553).
+- Swift GUI: at accessibility text sizes the page subtitle wraps, a notice
+  gives its message the full width, and section labels scale relative to
+  `.caption` so Apple's accessibility audit no longer reports partial Dynamic
+  Type support (#555).
+
 ## v0.31.3 — 2026-12-13
 
 - Swift update check: `CosignCLIVerifier` also searches `/opt/homebrew/bin`,

@@ -634,9 +634,10 @@ extension View {
     }
 }
 
-/// Line limit of a content-action label (A11Y-4, #544): one line at standard text sizes so
-/// a row of actions keeps one height, no limit at accessibility sizes so the label wraps
-/// instead of truncating to "…". The capsule height is a minimum, so it grows with the text.
+/// Line limit of a content-action label (A11Y-4, #544) and the page subtitle (#555): one line
+/// at standard text sizes so a row of actions or the page header keeps one height, no limit at
+/// accessibility sizes so the text wraps instead of truncating to "…". The capsule height is a
+/// minimum, so it grows with the text.
 func symairaContentActionLineLimit(_ size: DynamicTypeSize) -> Int? {
     size.isAccessibilitySize ? nil : 1
 }
@@ -675,7 +676,10 @@ public struct SymairaPrimaryButtonStyle: ButtonStyle {
                 .frame(minHeight: SymairaMetrics.contentActionHeight)
                 .background(fill.color(for: colorScheme), in: shape)
                 .contentShape(shape)
-                .brightness(configuration.isPressed ? -0.05 : 0)
+                .modifier(
+                    SymairaHoverFeedback(
+                        isPressed: configuration.isPressed, fillIsDark: colorScheme == .light, isEnabled: isEnabled)
+                )
                 .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
                 .opacity(isEnabled ? 1 : 0.55)
                 .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
@@ -753,6 +757,37 @@ public struct SymairaSecondaryButtonStyle: ButtonStyle {
                 in: shape
             )
             .overlay(shape.stroke(SymairaTheme.raisedOutline(for: colorScheme), lineWidth: 1))
+            // Pressed swaps the fill instead, so hover only shifts the resting fill.
+            .modifier(
+                SymairaHoverFeedback(
+                    isPressed: false, fillIsDark: colorScheme == .dark, isEnabled: isEnabled && !isPressed)
+            )
+    }
+}
+
+/// Brightness step of a hovered drawn capsule (POINTER-1, #553): a dark fill lightens, a
+/// light fill darkens, so the step reads in both appearances. Pressed stays one step darker.
+func symairaHoverBrightness(isHovered: Bool, isPressed: Bool, fillIsDark: Bool) -> Double {
+    if isPressed { return -0.05 }
+    guard isHovered else { return 0 }
+    return fillIsDark ? 0.08 : -0.05
+}
+
+/// Pointer feedback of the drawn page capsules. The enclosing `SymairaIconHost` reports the
+/// hover (macOS and the iPad pointer), so the whole control reacts, not only its icon. Native
+/// glass draws its own response. The pointer keeps the system arrow (POINTER-1).
+struct SymairaHoverFeedback: ViewModifier {
+    @Environment(\.symairaIconInteraction) private var interaction
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let isPressed: Bool
+    let fillIsDark: Bool
+    let isEnabled: Bool
+
+    func body(content: Content) -> some View {
+        let hovered = isEnabled && (interaction?.hovered ?? false)
+        content
+            .brightness(symairaHoverBrightness(isHovered: hovered, isPressed: isPressed, fillIsDark: fillIsDark))
+            .animation(reduceMotion ? nil : SymairaTheme.transitionFast, value: hovered)
     }
 }
 

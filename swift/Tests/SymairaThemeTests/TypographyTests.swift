@@ -262,6 +262,23 @@ final class TypographyTests: XCTestCase {
         XCTAssertNil(family(SymairaTypography.mono))
     }
 
+    /// `performAccessibilityAudit` reports text scaling relative to `.caption2` as only partially
+    /// supporting Dynamic Type, while the same font relative to `.caption` passes (#555).
+    func testNoRoleScalesRelativeToCaption2() {
+        let roles = [
+            SymairaTypography.display, SymairaTypography.title, SymairaTypography.heading,
+            SymairaTypography.subheading, SymairaTypography.readout, SymairaTypography.stat,
+            SymairaTypography.body, SymairaTypography.bodyEmphasized, SymairaTypography.bodyMedium,
+            SymairaTypography.reading, SymairaTypography.readingEmphasized,
+            SymairaTypography.label, SymairaTypography.callout, SymairaTypography.caption, SymairaTypography.micro,
+        ]
+        for role in roles {
+            guard case .bundled(_, _, _, let textStyle) = role.source else { continue }
+            XCTAssertNotEqual(textStyle, .caption2)
+        }
+        XCTAssertEqual(SymairaTextRole.sectionLabel.font, SymairaTypography.micro)
+    }
+
     func testPackagedResourcesResolveWithoutTheBuildCache() throws {
         let resources = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)

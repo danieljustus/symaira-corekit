@@ -394,7 +394,12 @@ Six lines, kept in the pull request or issue:
 - **KEY-2** Tab order follows reading order; custom controls are
   `.focusable()` and show the 2 pt `focus` ring.
 - **POINTER-1** Interactive rows and cards have a hover state; the shared
-  styles provide it, a `.plain` button wrapper must add its own.
+  styles provide it, a `.plain` button wrapper must add its own. The drawn
+  `primary`, `destructive` and opaque `secondary` capsules shift their fill
+  while the pointer is over them; native glass draws its own response. Buttons
+  keep the system arrow pointer, as native macOS buttons do: the pointing hand
+  (`.pointerStyle(.link)`) belongs to links, so products do not add it to
+  controls.
 - **POINTER-2** Rows, cards and table cells have a `.contextMenu` with their
   relevant actions.
 - **POINTER-3** Icon-only and truncated controls have `.help` tooltips.
