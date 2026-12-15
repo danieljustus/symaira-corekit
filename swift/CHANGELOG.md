@@ -11,6 +11,8 @@ the releases of the former `symaira-appkit` repository.
 
 ## [Unreleased]
 
+## [0.31.4] - 2026-12-15
+
 ### Fixed
 - `SymairaPrimaryButtonStyle` (also the destructive role) and the opaque
   `SymairaSecondaryButtonStyle` fallback shift their fill while the pointer is

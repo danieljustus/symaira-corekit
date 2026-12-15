@@ -4,6 +4,8 @@ The GitHub Releases page is the authoritative source for complete release notes.
 
 ## Unreleased
 
+## v0.31.4 — 2026-12-15
+
 - Swift GUI: the primary, destructive and opaque secondary page buttons show a
   hover state on macOS; shared buttons keep the arrow pointer (#553).
 - Swift GUI: at accessibility text sizes the page subtitle wraps, a notice

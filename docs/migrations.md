@@ -10,6 +10,25 @@ also preserve historical removals, including `embedkit` in v0.12.0; those
 require migration. Otherwise "check" means a new capability to adopt or a
 behavior change worth confirming.
 
+## v0.31.4
+
+- **Rust consumers:** no change; the tag advances with the Swift package
+  (one tag series, ADR 0006).
+- **Swift consumers, macOS pointer:** `SymairaPrimaryButtonStyle` (also the
+  destructive role) and the opaque `SymairaSecondaryButtonStyle` fallback now
+  show a hover state. Shared buttons keep the system arrow pointer
+  (GUIDELINES.md POINTER-1); remove a per-call-site `.pointerStyle(.link)` on
+  controls, and drop a product-drawn hover on these styles so it does not
+  stack with the shared one.
+- **Swift consumers, accessibility sizes:** the `SymairaPage` subtitle wraps at
+  accessibility text sizes instead of truncating, so a page header can grow
+  there; `SymairaNotice` stacks its icon and dismiss button above the message
+  at accessibility sizes; `SymairaTypography.micro` (`.sectionLabel`) scales
+  relative to `.caption`, so section labels now track the `caption` role at
+  every text size: slightly smaller than before at accessibility sizes and
+  below the default size. Check screens that rely on a fixed header height at
+  accessibility sizes. No API changes.
+
 ## v0.31.3
 
 - **Rust consumers:** no change; the tag advances with the Swift package
